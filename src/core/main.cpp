@@ -74,7 +74,15 @@ void printUsage() {
         "                    replay runs anyway (a WARN is printed; the\n"
         "                    result may be wrong if the simulation\n"
         "                    differs) — the schema's strictness is kept\n"
-        "  --demo-speed <0.5|1|2>\n"
+
+        "  --probe\n"
+        "                    With --demo: the render-off's the physics's\n"
+        "                    the probe's the form (the SAME the replay's the\n"
+        "                    code's the path, the the demo_track's the\n"
+        "                    harness's the feed: the hhpos/hhaim's the the\n"
+        "                    truth's the lines; the the finished's the = the\n"
+        "                    the immediate's the exit). The screenshot's the\n"
+        "                    faces: the the named's the reject.\n"        "  --demo-speed <0.5|1|2>\n"
         "                    With --demo: start the replay at the audience's\n"
         "                    wheel-ladder's speed (the pacing only — the\n"
         "                    simulation is frame-locked verbatim, the\n"
@@ -288,6 +296,8 @@ bool parseArgs(int argc, char** argv, GameArgs& args, std::string& err) {
             args.demo = v;
         } else if (arg == "--demo-force") {
             args.demoForce = true;
+        } else if (arg == "--probe") {
+            args.probe = true;
         } else if (arg == "--demo-speed") {
             // 4.0 demo check: the audience's wheel-ladder's CLI twin
             // (the closed vocabulary — the off-ladder's named reject).
@@ -498,6 +508,22 @@ bool parseArgs(int argc, char** argv, GameArgs& args, std::string& err) {
         err = "--demo-speed requires --demo (it is the replay's "
               "pacing's CLI twin — the audience's wheel-ladder's "
               "closed vocabulary)";
+        return false;
+    }
+    // V3-26: --probe is the replay's render-off's form (it needs the
+    // replay's entry point — the --demo-speed's belt's twin) and it
+    // produces NO pixels (the screenshot's the faces' the silent's drop
+    // is never — the named's reject).
+    if (args.probe && args.demo.empty()) {
+        err = "--probe requires --demo (it is the replay's render-off's "
+              "physics probe — the hhpos/hhaim's the trace's the face)";
+        return false;
+    }
+    if (args.probe && (args.screenshotEvery.first > 0 ||
+                       !args.screenshotPath.empty())) {
+        err = "--probe renders nothing — the --screenshot/--screenshot-every"
+              "'s the combination's the named's the reject (the a render-off"
+              " with with the pixels wanted = run without --probe)";
         return false;
     }
     // 4.0 demo check: --screenshot-every hooks the GAMEPLAY + the

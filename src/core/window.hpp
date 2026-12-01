@@ -39,6 +39,15 @@ public:
     void setRelativeMouseMode(bool enabled);
     bool relativeMouseMode() const;
 
+    // V3-26: the probe's window visibility (the --probe run's face). The
+    // render-off replay needs the GL CONTEXT (the assets, the shaders and
+    // the chunk mesh uploads live in buildScene) but shows no pixels, so
+    // the window is hidden: an authoring-loop run neither covers the
+    // desktop nor grabs the pointer's area. A pure window-manager call —
+    // the SDL event pump and the Input's state are untouched, so the
+    // simulation is bit-identical with the window shown or hidden.
+    void setVisible(bool visible);
+
     // V3-11b: the typed-text delivery (the creative search's input).
     // SDL3's text input is DISABLED by default — enabling it only while
     // the creative panel needs it is the no-input run's
@@ -82,6 +91,9 @@ private:
     std::string m_title;
     bool m_vsync = true;
     bool m_sdlActive = false;
+    // V3-26: the probe's hidden-window face (set by setVisible; suppresses
+    // the pointer grab too - see setRelativeMouseMode).
+    bool m_hidden = false;
     // V3-11b: the typed-text delivery state (mirrors the SDL side —
     // setTextInputEnabled is a no-op when the flag is unchanged).
     bool m_textInputEnabled = false;

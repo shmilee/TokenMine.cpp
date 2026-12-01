@@ -2254,6 +2254,9 @@ TEST(BlockRegistryTest, Craft3SoundMaterialContent) {
         {"spruce_trunk", "wood"},
         {"birch_trunk", "wood"},
         {"planks", "wood"},
+        // Gate 247 (the house re-shoot's user ask): the door (the wood
+        // sound like its planks).
+        {"door", "wood"},
         // V2-12: the bookshelf (the wood sound, the design).
         {"bookshelf", "wood"},
         {"gravel", "gravel"},

@@ -3,7 +3,31 @@
 > Phase 30 文档整理：从 `SESSION_CONTEXT.md` **原样**移入（未改写）。文中路径引用
 > （如 `KNOWN_ISSUES.md`、`/tmp/opencode/*.zsh`）指向当时状态；当前文档布局见
 > `README.md`「文档地图」。
-> pre-3.x 条目（PITS 1–384）→ `docs/archive/PITS_PRE3X.md`；本文件 = 3.x 时代 PITS 385–441，新条目继续前插于尾部块首。
+> pre-3.x 条目（PITS 1–384）→ `docs/archive/PITS_PRE3X.md`；本文件 = 3.x 时代 PITS 385–464，新条目继续前插于尾部块首。
+
+- **index.json 重序列化格式漂移（PITS 464，门 246 ⑦-v2 装门装窗）**——`json.dump` 重写 index 时 ensure_ascii/indent 与 committed 格式不一致 = diff 全文件刷屏，且差点冲掉同文件里未提交的 build 章重组（house v2 落树时实证捕获）。纪律：index 编辑用**格式保真**（改完 `git diff` 必须只见目标行；或字符串级手术），改完 `--list-demos` 交叉检。
+- **装玻璃期 debris 被磁吸进库存 = 终态实体口径须 magnet 化（PITS 463，门 246 ⑦-v2）**——house 装窗玻璃时 builder 站在窗上方 2 m（< 磁吸 2.5 m 范围）⇒ 5 块挖窗 debris **被吸进库存**（inv 13）而非 120 s 消散——终态断言按"消散"口径写必假红。纪律：终态实体/守恒式按**实际机制**写（磁吸化 vs 消散化 vs 点名留存），写前先 probe 实证 debris 去向。
+- **门（封入口类块）必须 post-teardown 装（PITS 461，门 246 ⑦-v2）**——house v2 初稿把木门放在窗段后（slab 前）：实体门封住门洞 ⇒ builder 被困平台南侧，slab 拍 `NO candidate aim` 拒编。纪律：**任何"封入口/封走道"的放置拍，编译期须验证 builder 对其后所有工作区仍可达**（出口不变式对世界封闭的推广：不变式防"站进去出不来"，这条防"把路封死"）。
+- **door 上扇只能自下经底扇 +Y 放（PITS 462，门 246 ⑦-v2）**——crown（ring header）遮挡门洞缺口列的上方视线，上扇 (4,55,−4) 自屋顶族全 belt 0.00；唯一活形 = 自平台瞄底扇 (4,54,−4) 的 +Y 顶面（依赖序：底先上后）。同类标本：任何"被上层结构盖住开口"的目标格，瞄准面集合要在放置前实测枚举，别按"应该有侧目"假设。
+- **零级联证书按**相位**切，不按 cell 切（PITS 460，门 246 ⑦-v2）**——v2 插入窗玻璃拍后，证书边界若按"cell 是否变化"切，会切到 t2 墙的窗格（p20：窗格 = 挖+装双放置，cell 终态不变但拍变了）⇒ 证书错位。纪律：位级证书的切分单位 = **相位（世界集合不变的最大段）**，cell 级 diff 只作相位内部的检查。
+- **跨轮两份状态不可互比；标定数值必须机器算（PITS 459，门 246 v3.52.0 demo 重拍批 ⑦ guide_house）**——每轮的 compile log/spec/save 是该轮树状态（代码+场景+config+缓存）的产物，引用上轮数字必带产物路径+编译口径；标本 = v66 报告的手算「3.9cm 穿缝余量」（两目标点分数混用）被 v67 的裁定采为前提，几何上根本不可能（真值 = 穿缝点在门缝东缘外 9.8cm）——编译期 loud 门 42s 抓住；纪律：交裁的数值一律出自脚本/编译打印，手算只做初筛。
+- **场景静态资产是碰撞 actor 非装饰（PITS 458，门 246 重拍批 ⑦）**——scene 的 table (1,54,−1) 角部把 x2.2 列的南落 DOL 物理夹死（wall-sweep z=−1.0 命中 + landing seat_ok 双拒 = 正确拒收，别绕）；micro 标定的「干净列」（x3.5/4.5/5.5）与 scene 实际列不是一套坐标；纪律：任何 drop/landing 候选列先对 scene 静态物跑 sweep，再对 micro 标定列取交集。
+- **路线 cost 帽 = 搜索预算非正确性门；改动须报冷缓存代价（PITS 457，门 246 重拍批 ⑦）**——MAX_COST_ROUTE 27.0 = 最长实证认证路线（S2top 27.0 恰过）；cap 入 reach_cache 键（6 元组），改动 = 全池冷重建（标本 v61：81 世界 × ~40s/世界）；纪律：任何 cache-key 失效改动开工前先报冷缓存代价（用户定案）；cap 调大只扩搜索、不放宽任何门。
+- **场景库存按 dict 读 = 去重误读（PITS 456，门 246 重拍批 ⑦）**——spec/scene 的 inventory slots 列表按 {item:count} dict 读：planks 两槽 64+19 读成 19（后者覆前者），配方算术整体错；纪律：库存一律 `sum(count for slot)`，永不 dict 化（守恒断言 83 = 65+7+8+3 是它的执法面）。
+- **step-up 分支悬崖：0.02m 起点偏移可翻转 step-up 帧量化 = 0.2m 到位错位（PITS 455，门 246 重拍批 ⑦）**——v68 标本：sleep 走位的级联把 b38 起点挪 0.02，爬上 S1 脚手架的 step-up clamp 事件翻帧，游戏实到 (1.70,55,−5.321) vs 模型 claim (1.50,55,−5.31)（0.204 > 0.12 belt），下游 40 拍全脱轨（35 屋顶格缺 + 8 地面 stray + 2 平台破格）；防御（现行）= 零级联位级证书（后缀 claim vs 游戏实证参照 spec ≤ 逐拍 belt，编译期 loud 拒收）；根治（walk-model 分支稳定性）未做 = KNOWN_ISSUES 已立。
+- **sleep/open/capture 拍的 pose 判定恒真 = 审计盲点（PITS 454，门 246 重拍批 ⑦）**——pose（站位）与交互成败无关：v63 标本 = sleep no-op（射线中横梁）仍「ok 84」，终态的 respawn/time 才暴露；纪律：任何状态变更型 beat 的 judge 必须断效果（Slept 日志行 / respawn = 床中心 / time = 睡后公式 1e-4——hh_audit 三断言，缺一 = FAIL），pose 只是第一层。
+- **交互几何 = reach + clearance + 邻近门三者独立，全查（PITS 453，门 246 重拍批 ⑦）**——bed gate b（feet→床格中心 ≤3.0，量脚不量射线，MC「within 3 blocks」）：v67 标本 = 射线全绿（hit=床 d2.97 + 穿缝 4.7cm + belt 0.03）游戏仍静默 no-op（脚 3.157 > 3.0，超 15.7cm）；纪律：每个 RMB 交互 beat 编译期过四门 = 眼原 DDA hit==目标（slab-aware box 穿越）+ 门缝 clearance ≥0.02 + gate b 脚距 + belt ≥0.03；游戏日志行是终审。
+- **picker ∩ 可创作性：排序空间 ≠ 发射空间（PITS 452，门 246 重拍批 ⑦）**——final_close 选取器按图价排序但不校验赢家从 claim 姿的可创作性：v65/v68 标本 14.75 源 (2.7,57,−6.5) 的 +z press 踏上 y57 带格（climbs=True）只在发射时被 leg_plan 拒收；进一步（v68 内捕获）：谓词输入必须 = **claim 族**（节点 + 末腿轴 ±0.15m 残差 4 偏移最坏情形）而非裸节点——裸节点处 body 东缘 x3.0 与带格西面贴面（严格不等式过），任意东向残差即跨界；纪律 = 共享谓词 dol_press_ok（leg_plan raise / picker 跳过，一函数两用）。
+- **final_close rest 网格的悬崖成员（n_post=0）不得唯一匹配（PITS 451，门 246 重拍批 ⑦）**——图边在 node 处用 rest₀ 匹配 seat（带内 0.04），leg_plan 从 claim 姿（transit 残差 0.2）重解 → 最小 rest 北移 0.11 = seat 物理不可达（v62 标本 (2.8,54,−0.7) loud refuse）；纪律 = 选取器要求内点 n_post ≥ 1（v63 修），且内点候选仍须过 452 的可创作性门。
+- **出口不变式要区域判定，不要度数（PITS 450，门 246 重拍批 ⑦）**——「out-degree ≥1 即非陷阱」被 6 节点互撑口袋证伪（每节点度 1，整口袋封闭，站位困死）；纪律 = region_has_hub：从站位走图全出邻接到首个 hub（真区域 ∩ hub），tree-subtree 近似 = 假 PASS 源（v46 straddle 口袋同族）。
+- **测量仪器本身有系统偏差（PITS 449，门 246 重拍批 ⑦）**——抛物线 solver（混合斜率 + 漏落地帧的 z-move）量出 −1.0900 vs 真值 −0.9836（0.1m 级）；纪律：落地类标定用游戏自身 hhpos 帧序列（帧精确）终裁，solver 只作初筛；标定表每个常数注测量仪器与其模型。
+- **帧相位错配：游戏全帧离散 vs 模型连续混合体（PITS 448，门 246 重拍批 ⑦）**——open-fall 必须逐帧镜像游戏 tick 序（v58 (A) 整数帧 ledger）：跨界帧整帧移动 / k*=26 Euler 步 / 重力先于 y-move / 每帧 air-steer 2.0 进 claim / air = k*−1；max|signed_land| = 0.0000 帧精确（n=4）；纪律：任何 fall 类模型按游戏 tick 序构建，连续积分混入 = 1 帧错（落地帧的 z-move 是最常漏的一段）。
+- **stepUp 需按住 wish（hold_to_press）；push-in = 恰 1 tick（PITS 447，门 246 重拍批 ⑦）**——单帧 tap 不 step（游戏 stepUp 在该 tick 重放整个 tick 位移，wish 须在场）；push-in 标定值 = 恰 1 tick 0.0717m（K_TICK_TRAVEL，hh_legcal 13 腿 11 个 ≤0.001m 实证）；纪律：所有 climb 类腿按 hold_to_press 发射（press 窗覆盖 step 帧）。
+- **coast 必须积分到真停（kGroundDecelRate=12 衰减段 ~42f）（PITS 446，门 246 重拍批 ⑦）**——9f 截断标本 = −0.040/+0.075 两符号残差同一机制（coast 尾段漏积，符号随接近方向）；纪律 = walk_model 积分到 v<0.01 全滑止（hold + complete slide to rest），残差表 RESID 每档 n 次实测重钉。
+- **候选池截断 = 静默过滤器（R6 三现形）（PITS 445，门 246 重拍批 ⑦）**——射线长 top-1200 / cost 帽 1200 / tier 配额：任何截断都在选择期判据之前跑，可把唯一可行站位静默滤掉（beat-81 标本：全池 belt 0.000 = 池里没有它，不是站位错）；纪律：池 cap 改动先枚举「截掉了多少候选、其中多少本可过门」，或证明 cap 是 cost 纯 top-k（有 cost 余量带）。
+- **搜索空间 = 解空间（R7）：候选在可达集上生成（PITS 444，门 246 重拍批 ⑦）**——全格点生成把池灌满不可达站位（cost ∞）再触发 445 的截断；纪律 = 只在 reach() 可达集（与定价同源的 prev 图）上生成候选。
+- **负坐标列中心 = c+0.5（PITS 409 族第三次现形）（PITS 443，门 246 重拍批 ⑦）**——本次伤及 DOL perch 判活（−X 侧词表偏 1 格，判活读了邻格静默放过）；纪律：一切整数格词表负侧 -N+0.5（非 -N-0.5），单测必含负列样本（409 首现 = 10d2 面晶词表，408/409 两族先例）。
+- **悬挑块（脚格空 ∧ 头格实）= 墙，不是台阶（PITS 442，门 246 重拍批 ⑦）**——初版走位模型允许穿越（只查脚行）；游戏 stepUp 需脚行 = 台阶基底 + 其上两格全空，否则纯墙（entity.cpp:564 实测，v11 lift 两挑悬挑标本）；纪律 = hh_geom press 的 overhang case：c2（头）实 ∧ c（脚）空 → clamp，no climb、no walk-through。
 
 - **回血门槛是饥饿 ≥6 不是「吃饱」+ 落地 drift 随走位模型版本漂（PITS 441，门 245 v3.52.0 demo 重拍批 ⑥ guide_regen）**——① 16b 原版顺序（摔 → 长观看 → 吃面包 → 等回血）里，`regen_hunger_threshold = 6`（config）+ 10s 门 → 两跳回血在吃面包**之前**就完成（探针 f3600 满血 vs f4212 进食）= 面包纯道具、叙事断裂——demo 教学 beat 的机制前置假设（「吃饱才回血」）必须探针实证，不能按 MC 印象写；本支重排 = 摔 → 落地即吃 → 看回血（tick1 落进食道内/后）。② 坠落类 beat 的 landing pin 随走位模型版本漂：16b 的 -10.04 是 pre-v3.36 标量模型 author 的 hold 时长，v3.36 矢量模型 hold 差 → 实落 -10.087（0.05m）——honest re-anchor 必须**本树探针重读**，跨版 pin 不搬运（PITS 436 续篇）。③ 静止观看段的长度 = 最后一个可见事件（tick2）+ ~5s 确认，不是「覆盖」思维的大 margin（初稿 1400f = tick2 后 20s 发呆，用户第四轮点名）。
 

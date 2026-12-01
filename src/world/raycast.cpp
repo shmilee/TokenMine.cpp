@@ -317,13 +317,24 @@ std::optional<BlockPos> raycastFluid(const World& world,
 }
 
 bool canPlaceAt(const World& world, const BlockRegistry& blocks, BlockPos cell,
-                const Vec3& playerMin, const Vec3& playerMax) {
-    if (cell.y < 0 || cell.y >= kWorldHeight) {
+                const Vec3& playerMin, const Vec3& playerMax,
+                const char** reason) {
+    // V3-26: the rejection's NAME for the audit (the gates stay silent in
+    // the game — the Minecraft convention; only the caller that asks gets
+    // the reason). The predicates below are the single source: the log
+    // never re-derives them (a mirror's reason is a second truth).
+    auto refuse = [&](const char* why) {
+        if (reason) {
+            *reason = why;
+        }
         return false;
+    };
+    if (cell.y < 0 || cell.y >= kWorldHeight) {
+        return refuse("y-range");
     }
     const BlockID id = world.getBlock(cell.x, cell.y, cell.z);
     if (id != BlockID::air() && blocks.at(id).properties.solid) {
-        return false;
+        return refuse("occupied");
     }
 
     // Strict per-axis overlap test (same convention as the player's
@@ -335,7 +346,10 @@ bool canPlaceAt(const World& world, const BlockRegistry& blocks, BlockPos cell,
     if (playerMin.x < cx + 1.0f && playerMax.x > cx &&
         playerMin.y < cy + 1.0f && playerMax.y > cy &&
         playerMin.z < cz + 1.0f && playerMax.z > cz) {
-        return false;
+        return refuse("player-overlap");
+    }
+    if (reason) {
+        *reason = nullptr;
     }
     return true;
 }

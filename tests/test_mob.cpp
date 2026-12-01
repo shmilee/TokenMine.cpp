@@ -1972,8 +1972,10 @@ TEST(MobContent, V215WoolAssetsPinned) {
     // V3-10c re-pin: the enderman's two tiles (the row-11 free run
     // [2..3, 11] — the 174-tile zero-shift red line, the test_atlas
     // census).
+    // Gate 247 re-pin: the door tile (the [0, 13] free cell — the
+    // 180-tile zero-shift red line, the test_atlas census).
     EXPECT_EQ(fnv1a64(readAll("assets/data/textures/block_atlas.json")),
-              "2d34549180e8ab18");
+              "b0b33e3e3d314c08");
 }
 
 // -- V2-15: the wool instance state (MobEntity — the frame discipline) ----

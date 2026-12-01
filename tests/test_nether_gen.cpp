@@ -2754,8 +2754,9 @@ TEST(NetherContentTest, AtlasLayoutGrewTo179) {
     // two tiles (the row-11 free run [2..3, 11] — the 174-tile
     // zero-shift red line). V3-10d re-pin: the dragon arena's five
     // tiles (the row-6/7 free run + the row-12 face cell — the 179-
-    // tile zero-shift red line).
-    EXPECT_EQ(layout->tiles.size(), 179u);
+    // tile zero-shift red line). Gate 247 re-pin: the door tile (the
+    // [0, 13] free cell — the 180-tile zero-shift red line).
+    EXPECT_EQ(layout->tiles.size(), 180u);
     const char* newTiles[22] = {
         "nether_brick",    "magma_block",     "quartz_ore",
         "nether_gold_ore", "ancient_debris",  "soul_sand",

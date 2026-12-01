@@ -81,8 +81,13 @@ std::optional<BlockPos> raycastFluid(const World& world,
 //     same strict convention as the collision code (`min < c+1 && max > c`
 //     per axis), so a player standing flush on a face does not block the
 //     cell below, but a player whose feet are inside the cell does.
+// V3-26: `reason` (nullptr = the pre-V3-26 call sites, the bit-level red
+// line) names WHICH predicate refused, from the single source of the tests
+// above - the gates are silent by design (the Minecraft convention) and the
+// demo authoring's audit needs the cause (placeBlock logs it at DEBUG).
 bool canPlaceAt(const World& world, const BlockRegistry& blocks, BlockPos cell,
-                const Vec3& playerMin, const Vec3& playerMax);
+                const Vec3& playerMin, const Vec3& playerMax,
+                const char** reason = nullptr);
 
 // Planting placement restriction (Phase 53): true when the cell DIRECTLY
 // BELOW `cell` holds one of the blocks named in `plantOn` (the soil). An

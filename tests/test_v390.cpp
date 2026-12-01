@@ -500,8 +500,9 @@ TEST(V390BuildingContent, ContentCensusPinned) {
     // line). V3-10b re-pin: 131 -> 133 (the End content family's two
     // blocks — end_stone_bricks + chorus_plant). V3-10d re-pin:
     // 133 -> 135 (the dragon arena's two blocks — end_crystal +
-    // dragon_egg).
-    EXPECT_EQ(blockCount, 135);
+    // dragon_egg). Gate 247 re-pin: 135 -> 136 (the door — the house
+    // re-shoot's user ask, the wood-sound family).
+    EXPECT_EQ(blockCount, 136);
     int itemJson = 0;
     for (const auto& e :
          std::filesystem::directory_iterator("assets/data/items")) {
@@ -518,7 +519,7 @@ TEST(V390BuildingContent, ContentCensusPinned) {
             ++tilePng;
         }
     }
-    EXPECT_EQ(tilePng, 110 + 20 + 4 + 2 + 2); // 110 pre-V3-5 + the family's 20 + the V3-10a End's 4 + the V3-10b family's 2 + the V3-10d dragon arena's 2
+    EXPECT_EQ(tilePng, 110 + 20 + 4 + 2 + 2 + 1); // 110 pre-V3-5 + the family's 20 + the V3-10a End's 4 + the V3-10b family's 2 + the V3-10d dragon arena's 2 + the gate-247 door
     int iconPng = 0;
     for (const auto& e :
          std::filesystem::directory_iterator("assets/textures/items")) {

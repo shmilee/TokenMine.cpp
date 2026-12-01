@@ -1641,6 +1641,16 @@ void Game::placeBlock(Player& p, PlayerSession& s) {
     }
     const std::optional<BlockHit> hit = (m_players.size() == 1 ? targetBlock() : targetBlockFor(p));
     if (!hit) {
+        // V3-26: the rejection's tag (the demo authoring's face). Every
+        // gate below is SILENT by design (the Minecraft convention: a
+        // rejected placement consumes nothing and says nothing), which
+        // made a mis-aimed authored beat indistinguishable from a
+        // working one - 615 click edges produced 14 placement logs. The
+        // lines name WHICH gate fired (no predicate is re-derived here),
+        // at the DEBUG level (the info-level gate runs and the canary
+        // outputs stay verbatim; the E2E protocol's DEBUG convention).
+        MC_LOG_DEBUG("place rejected gate=no-target (the aim's ray hit "
+                     "nothing within the reach budget)");
         return;
     }
     // The target cell is the face neighbor of the hit block. The normal is a
@@ -1649,6 +1659,7 @@ void Game::placeBlock(Player& p, PlayerSession& s) {
         hit->block.x + static_cast<int>(hit->normal.x),
         hit->block.y + static_cast<int>(hit->normal.y),
         hit->block.z + static_cast<int>(hit->normal.z)};
+    const char* reject = nullptr;   // V3-26: the canPlaceAt reason (below)
     // V2-17: the slab placement state rule (the Phase-97 stair auto-orient
     // slot — the placement-state-rule extension point). A stateful slab
     // (the shape + the hasState data flag — no species switch) places by
@@ -1674,6 +1685,10 @@ void Game::placeBlock(Player& p, PlayerSession& s) {
         !m_blocks.at(currentWorld().getBlock(
             hit->block.x, hit->block.y, hit->block.z))
                  .properties.crystalBase) {
+        MC_LOG_DEBUG("place rejected gate=crystal-base target (" +
+                     std::to_string(target.x) + ", " +
+                     std::to_string(target.y) + ", " +
+                     std::to_string(target.z) + ")");
         return;
     }
     int slabPlaceState = -1;
@@ -1741,7 +1756,19 @@ void Game::placeBlock(Player& p, PlayerSession& s) {
         return;
     }
     if (!canPlaceAt(currentWorld(), m_blocks, target, p.aabbMin(),
-                    p.aabbMax())) {
+                    p.aabbMax(), &reject)) {
+        MC_LOG_DEBUG(std::string("place rejected gate=canPlaceAt reason=") +
+                     (reject ? reject : "?") + " target (" +
+                     std::to_string(target.x) + ", " +
+                     std::to_string(target.y) + ", " +
+                     std::to_string(target.z) + ") hit (" +
+                     std::to_string(hit->block.x) + ", " +
+                     std::to_string(hit->block.y) + ", " +
+                     std::to_string(hit->block.z) + ") n" +
+                     std::to_string(static_cast<int>(hit->normal.x)) +
+                     std::to_string(static_cast<int>(hit->normal.y)) +
+                     std::to_string(static_cast<int>(hit->normal.z)) +
+                     " d" + std::to_string(hit->distance));
         return;
     }
     // Planting placement restriction (Phase 53): if the placed block names a
@@ -1753,6 +1780,10 @@ void Game::placeBlock(Player& p, PlayerSession& s) {
     // rejected placement).
     if (!canPlantAt(currentWorld(), m_blocks, target,
                     m_blocks.at(item.block).properties.plantOn)) {
+        MC_LOG_DEBUG("place rejected gate=wrong-soil target (" +
+                     std::to_string(target.x) + ", " +
+                     std::to_string(target.y) + ", " +
+                     std::to_string(target.z) + ")");
         return;
     }
     // Game::setBlock (Phase 42): also releases any arrow stuck in the

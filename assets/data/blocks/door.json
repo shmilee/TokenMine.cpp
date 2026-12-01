@@ -1,0 +1,13 @@
+{
+  "id": "door",
+  "properties": {
+    "sound_material": "wood",
+    "hardness": 1.5,
+    "opaque": true,
+    "destroyable": true,
+    "drops": "door"
+  },
+  "model": {
+    "textures": { "top": "door", "side": "door", "bottom": "door" }
+  }
+}

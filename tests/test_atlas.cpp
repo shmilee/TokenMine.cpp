@@ -242,7 +242,9 @@ TEST(AtlasLayoutTest, ShippedV25AtlasFullCensus) {
     // needed, 174 < 256). V3-10d: 174 -> 179 (the dragon arena's five
     // tiles — end_crystal / dragon_egg / dragon_body / dragon_wing /
     // dragon_face, the row-6/7 + row-12 free cells, zero shift).
-    EXPECT_EQ(l.tiles.size(), 179u);
+    // Gate 247: 179 -> 180 (the door — the [0, 13] free cell, the
+    // zero-shift red line continued, 180 < 256).
+    EXPECT_EQ(l.tiles.size(), 180u);
     const struct {
         const char* name;
         int col;

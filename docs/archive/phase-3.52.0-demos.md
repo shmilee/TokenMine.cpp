@@ -109,9 +109,79 @@ per-dig 驻留解）⑥ `$((n+500))` bash 陷阱 ×2（python 变量 n 非 shell
 f1770 20）+ 终态钉 hp20/饥饿19/sat3/h0 面包×1/实体0 + 空闲审计 max 静帧
 0f + S2 ×2 RAW/savenorm EXACT + 0 错。PITS 441 三坑。
 
+## ⑦ guide_house 重拍（门 246，11-28/29）
+
+18875f（5:14，v3.34.0 16c 首版）→ **17396f（04:49）** = D2 施工序全重做（保尖顶）：
+t1 17 → t2 17 → **床链 3**（工作台 craft t 0.8914 夜窗前置 → 床 place → sleep 门中座
+t 0.9236 ∈ [0.5,1.0) 编译期 loud 断言）→ lift 脚手架 2 → ring 18（**窗洞：ring 后 slab 前**）
+→ 窗挖 5 → slab 12（屋内仰蒙）→ band 4 → ridge 2（尖顶 30+4+2 保）→ 脚手架拆 2（净零）
+→ **DOL 南落收**（终姿地面，crown 零 stray）。本支是**测量驱动建造编译的首支**：
+零手写坐标——一切瞄点/站位/走位由编译器生成、游戏当预言机（判据 = `--probe` 的状态
+判据非像素、逐拍审计对账）；架构/门 R1–R7/推导细节**全引
+`docs/V3-26-BUILD-AUTHORING-ARCHITECTURE.md`（§0–§24 = 权威）**，本节只记结论与数字。
+
+**走位档位表**（RESID = claim 的实测残差；tier 规则 = 自最近 pin 起链上最坏档；
+RANK：fixed < odometry < climbed_end < climbed_coast < dropped < dropped_open <
+fall_inplace < dropped_open_land【最坏】）：
+
+| 档 | RESID | 出处 |
+|---|---|---|
+| fixed | 0.0000 | clamp 写坐标 |
+| odometry | 0.0000 | 600/600 端口标定（模型↔游戏同 pose） |
+| climbed_end | 0.0005 | step 写坐标 |
+| climbed_coast | 0.0005 | step + coast |
+| dropped | 0.0000 | 撞墙 flush 写坐标 |
+| dropped_open | 0.0000 | hh_dropopen n=4（11-29） |
+| fall_inplace | 0.0000 | hh_inplace n=4（11-29） |
+| dropped_open_land | 0.0122 | hh_dropopen_land n=4（开放着陆 = 仅 final_close 消费） |
+
+**v69 终数（落树基准，`assets/demos/guide_house.{dmo,timeline.json}` + index 17396）**：
+84 拍 | 审计 84 OK / bad 0 / stray 0 / FINAL missing 0 extra 0 | **sleep 三效果断言绿**
+（Slept 行 f6249 / respawn = 床中心 (5.5,54.5,−5.5) / time 0.359611 = 睡后公式逐位）|
+终态 14/14（66 格层分 18/12/30/4/2、demo 域零 stray【地下 107 = 场景世界动力学，
+零事件 control 逐格恒等 = PITS 390 带】、7 teardown drops 逐个点名、守恒
+83 = 结构 65 + drops 7 + 库存 8 + 床配方 3【planks 3+wool 3，wool 3→0】、hp 20 /
+hunger 9 / 终姿 (2.7964,54,−0.522)）| 空闲审计 max 静帧 **0f**（549 拍 @30f）|
+**×2 RAW EXACT（457576 B，1362×744 同几何）+ savenorm EXACT（3763 B，845/18/5/36）**|
+**src canary 16/16 EXACT**（本批 9 个 src 诊断面 = 零 sim，worktree 619ca5f 旧树
+4 demo ×2 新≠旧）| **零级联证书 45/45**（后缀 claim vs v63 参照 max diff 0.0000 m，
+整族继承 v63 游戏实证）。
+
+**关键标本（轮史 v58–v69，推导全引架构文档）**：悬挑块 = 墙（模型曾允许穿越，
+PITS 442）/ 负坐标列中心 c+0.5（409 族第三次，伤及 perch 判活，PITS 443）/ 池截断 =
+静默过滤器（R6 三现形，PITS 445）/ 帧相位错配（open-fall 逐帧镜像 tick 序，
+(A) 整数帧 ledger max|signed| = 0.0000，PITS 448）/ **交互几何三门独立**（bed gate b：
+reach 4.09 与 clearance 全绿、脚距 3.157>3.0 仍静默 no-op，PITS 453）/
+**step-up 分支悬崖**（0.02 起点偏移翻转 clamp 事件 = 0.2m 错位，防御 = 零级联证书，
+PITS 455）/ 测量仪器偏差（PITS 449）/ picker ∩ 可创作性（PITS 452）。
+
+### ⑦-v2 装门装窗（11-29/30，用户实机验收轮）
+
+"门和窗户还没安装上去，直接初始就给这些物品" ⇒ 84 → **91 拍**，17396f → **19459f
+（05:24）**，终态 66 → **73 格**：
+- **内容面：新块 `door`（木门）**——数据驱动零核心：wood 声族 / hardness 1.5 /
+  opaque / drops door；程序化 16×16 纹理（既有 138 tile 字节恒等）；**atlas [0,13]
+  空格零移位 179→180**（禁扩 atlas = 字体 v-UV 重缩放白名单不开二度）；图标 = 块纹理
+  回落（项目惯例）；测试 re-pin 5 面（atlas×2/FNV/census/sound）净零 3040/3040；
+  canary example RAW+savenorm EXACT（door 不在 canary 世界 = 内容面冷，结构免疫）。
+- **场景手术**（幂等构建器）：+glass_pane ×5（h3）+door ×2（h4），木板 83 不动。
+- **demo +7 拍**：窗玻璃 5 拍插**窗挖后 / slab 前**（全程 ring 顶 feet-57，位级同族）；
+  门 2 拍（底扇 (4,54,−4) → 上扇 (4,55,−4)）**移到拆净之后殿后**自平台落位——
+  门先装 = 实体门封入口、builder 被困平台南侧（PITS 461）；上扇 crown 不可瞄
+  （ring header 遮挡缺口列）= 只能自下经底扇 +Y（PITS 462）。
+- **终态 73 格 = 54:19 + 55:18 + 56:30 + 57:4 + 58:2**；守恒 83 = 65+3+2+13——
+  **5 窗洞 debris 装玻璃时被磁力吸进库存**（builder 在窗上方 2 m < 磁吸 2.5 m；
+  终态实体口径 = magnet 化非 despawn 化，PITS 463）；地面余脚手架 drop ×1 件。
+- **验证全绿**：probe 91/91 OK / bad 0 / FINAL missing 0 extra 0 / sleep 三断言 PASS /
+  终态 14/14（73 口径）/ 空闲 max 0f / **×2 RAW EXACT（524502 B）+ savenorm EXACT** /
+  零级联证书 25/25（idx 38..62，max diff 0.0000）+ 28 拍脱离 loud 清单 /
+  `--list-demos` 交叉检 OK（index 19459）。
+- 门内捕获 5 坑 = **PITS 460-464**【证书按相位切非按 cell 切（窗格双放置标本）/
+  门先装困 builder / 上扇 +Y only / 磁吸 debris 口径 / index 重序列化格式漂移】。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
 - 逐支提交（验收后单独 commit，永不 `git add -A`，config 不入库）。
-- 下一支：⑥ guide_regen（受伤与回血）——重拍口径沿用本支纪律
-  （3f/step sweep + face= 走位 + 渐进瞄准 + _now() 同步 + 空闲审计 0 静帧）。
+- 重拍批 ①–⑦ 全完成（⑦ = 测量驱动建造编译首支，门 246；后续新 demo 走
+  `docs/V3-26-BUILD-AUTHORING-ARCHITECTURE.md` 底座，不重造工具链）。

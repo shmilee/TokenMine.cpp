@@ -110,8 +110,25 @@ void Window::shutdown() {
     }
 }
 
+void Window::setVisible(bool visible) {
+    if (m_window == nullptr) {
+        return;
+    }
+    m_hidden = !visible;
+    if (visible) {
+        SDL_ShowWindow(m_window);
+    } else {
+        SDL_HideWindow(m_window);
+    }
+}
+
 void Window::setRelativeMouseMode(bool enabled) {
-    if (m_window != nullptr) {
+    // V3-26: a hidden window neither grabs nor warps the desktop's cursor.
+    // The probe's run hides the window (the authoring loop must not steal
+    // the pointer), and the replay's `locked` state is forced true by the
+    // demo player (game_interaction's read) - so skipping the call has no
+    // simulation face at all, only the desktop's.
+    if (m_window != nullptr && !m_hidden) {
         if (!SDL_SetWindowRelativeMouseMode(m_window, enabled)) {
             MC_LOG_WARN(std::string("Failed to set relative mouse mode: ") +
                         SDL_GetError());

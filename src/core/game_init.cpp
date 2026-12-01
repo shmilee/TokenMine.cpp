@@ -2961,6 +2961,15 @@ Result<void> Game::init(const GameArgs& args) {
     }
     auto window = m_window.init(m_config);
     MC_TRY(window);
+    if (m_args.probe) {
+        // V3-26: the authoring loop runs the replay hundreds of times to
+        // ask the game's own raycast questions. The probe needs the GL
+        // context (the assets/meshes live behind it) but shows no pixels,
+        // so the window stays hidden and the pointer is never grabbed -
+        // the simulation reads identical (Window's own face, see
+        // setVisible), the desktop does not.
+        m_window.setVisible(false);
+    }
 
     const char* vendor = reinterpret_cast<const char*>(glGetString(GL_VENDOR));
     const char* glVersion = reinterpret_cast<const char*>(glGetString(GL_VERSION));
@@ -3712,6 +3721,10 @@ void Game::runDemoReplay() {
         // finished observation): the simulation freezes, the wall-
         // clock pacing stops, the orbit stays live (syncCamera).
         if (panelUp || m_demoFrame >= total) {
+            if (m_args.probe) {
+                MC_LOG_INFO("Demo probe: the finished state reached - exiting");
+                break;
+            }
             m_input.frameBegin(); // the stale edges are dropped (the
                                   // demo's events land on the next
                                   // SIMULATED frame, fresh)
@@ -3771,7 +3784,7 @@ void Game::runDemoReplay() {
         // moment (the anchor + the COMPLETED demo time / the speed; a
         // slow machine drops render frames — the simulation never
         // chases, the documented deviation).
-        {
+        if (!m_args.probe) {
             const double target = m_demoPacingAnchorWall +
                                   (m_demoTimeUs - m_demoPacingAnchorUs) /
                                       (kDemoUsPerSecond * m_demoSpeed);
@@ -3804,15 +3817,69 @@ void Game::runDemoReplay() {
             MC_LOG_ERROR("demo: the panel's click's problem at frame " +
                          std::to_string(m_demoFrame) + " — " + injErr);
         }
+        if (m_args.probe &&
+            (m_input.wasPressed(MouseButton::Left) ||
+             m_input.wasPressed(MouseButton::Right))) {
+            // V3-26 demo_probe: the interaction consumes EXACTLY this
+            // state - the frame's button edges, the PRE-update pose (the
+            // handleInteraction phase runs before the player's update in
+            // Game::update) and the current world. targetBlock()'s hit is
+            // the place/break targeting's truth (the Replay aim is the
+            // camera-free player yaw/pitch, aimForward's branch).
+            //
+            // panel= is the audit's filter: a panel_click event resolves
+            // through the REAL Input (the V3-16a closure), so every panel
+            // click also raises a button edge here - and while a panel is
+            // open the click is the UI's, not the world's (handleInter
+            // action never breaks/places). Without the flag the audit
+            // reads a UI click as a failed world action (6 false MISS
+            // lines in the bed's craft section, the gate-catch).
+            const auto hit = targetBlock();
+            std::string h = "-";
+            if (hit.has_value()) {
+                h = std::to_string(hit->block.x) + "," +
+                    std::to_string(hit->block.y) + "," +
+                    std::to_string(hit->block.z) + " n" +
+                    std::to_string(static_cast<int>(hit->normal.x)) +
+                    std::to_string(static_cast<int>(hit->normal.y)) +
+                    std::to_string(static_cast<int>(hit->normal.z)) +
+                    " d" + std::to_string(hit->distance);
+            }
+            MC_LOG_INFO(std::string("hhaim f=") +
+                        std::to_string(m_demoFrame) + " b=" +
+                        (m_input.wasPressed(MouseButton::Left) ? "L" : "-") +
+                        (m_input.wasPressed(MouseButton::Right) ? "R" : "-") +
+                        " panel=" + (panelOpen() ? "1" : "0") +
+                        " x=" + std::to_string(m_player->position().x) +
+                        " y=" + std::to_string(m_player->position().y) +
+                        " z=" + std::to_string(m_player->position().z) +
+                        " yaw=" + std::to_string(m_player->yaw) +
+                        " pitch=" + std::to_string(m_player->pitch) +
+                        " hit=" + h);
+        }
         const double dt = m_demoPlayer->dtForFrame(m_demoFrame);
         update(dt);
+        // V3-26 demo_probe: the per-15-f the post-update's the pose's
+        // (the the author's the track's vs the the GAME's the truth's the
+        // feed — the tools/demo_track.py; the same the site's the format's
+        // the --demo-speed's the run's the instrument's the twin's).
+        if (m_args.probe && m_demoFrame % 15 == 0) {
+            MC_LOG_INFO("hhpos f=" + std::to_string(m_demoFrame) +
+                         " x=" + std::to_string(m_player->position().x) +
+                         " y=" + std::to_string(m_player->position().y) +
+                         " z=" + std::to_string(m_player->position().z) +
+                         " yaw=" + std::to_string(m_player->yaw) +
+                         " pitch=" + std::to_string(m_player->pitch));
+        }
         if (dt > 0.0) {
             const double fps = 1.0 / dt;
             m_fpsSmoothed =
                 (m_fpsSmoothed <= 0.0) ? fps : (m_fpsSmoothed * 0.95 + fps * 0.05);
         }
-        render();
-        m_window.swapBuffers();
+        if (!m_args.probe) {
+            render();
+            m_window.swapBuffers();
+        }
         ++m_frameCount;
         // 4.0 demo check: the periodic's capture (the --screenshot's
         // one-frame-behind semantics' twin — the just-swapped frame;
@@ -3833,9 +3900,11 @@ void Game::runDemoReplay() {
         // The 0.5x hold (the render-only second — see the section
         // header; the same frame renders identically, the byte-
         // identity is trivial).
-        for (int r = 1; r < DemoPlayer::rendersPerFrame(m_demoSpeed); ++r) {
-            render();
-            m_window.swapBuffers();
+        if (!m_args.probe) {
+            for (int r = 1; r < DemoPlayer::rendersPerFrame(m_demoSpeed); ++r) {
+                render();
+                m_window.swapBuffers();
+            }
         }
         ++m_demoFrame;
         if (m_args.frames > 0 && m_frameCount >= m_args.frames) {

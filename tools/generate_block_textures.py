@@ -202,6 +202,28 @@ def wood_side(x, y):
             clamp(49 + stripe + noise(x, y, 13, 6)), 255)
 
 
+def door(x, y):
+    # The wooden door (gate 247 user ask: the house's door gap + the five
+    # window holes get real leaves instead of staying open). Dark-brown
+    # 1px frame, three vertical planks with separator lines, a bright
+    # handle dot at the right-mid edge (the V2-2/V2-5 pixel idiom: flat
+    # palette + h2 noise, no gradients).
+    if x == 0 or y == 0 or x == 15 or y == 15:
+        return (clamp(52 + noise(x, y, 1093, 5)),
+                clamp(35 + noise(x, y, 1093, 5)),
+                clamp(17 + noise(x, y, 1093, 4)), 255)
+    if x in (5, 10):  # the plank separators
+        return (clamp(68 + noise(x, y, 1094, 6)),
+                clamp(45 + noise(x, y, 1094, 6)),
+                clamp(22 + noise(x, y, 1094, 5)), 255)
+    if (x, y) == (13, 8):  # the handle
+        return (226, 194, 122, 255)
+    plank = 8 if (x // 5) % 2 == 0 else -6
+    return (clamp(112 + plank + noise(x, y, 1095, 7)),
+            clamp(78 + plank + noise(x, y, 1095, 6)),
+            clamp(41 + plank + noise(x, y, 1095, 5)), 255)
+
+
 def wood_top(x, y):
     # Concentric growth rings around the center.
     dx, dy = x - 7.5, y - 7.5
@@ -1440,6 +1462,10 @@ TEXTURES = {
     "terracotta": terracotta,
     **{"terracotta_" + c: make_terracotta_tile(c)
        for c in TERRACOTTA_DYE_COLORS},
+    # The door (the house re-shoot's user ask: the door gap + the window
+    # holes get leaves). New tile only - every existing PNG stays
+    # byte-identical (salts 1093..1095, the next free run).
+    "door": door,
 }
 
 

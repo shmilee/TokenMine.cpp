@@ -163,6 +163,26 @@ struct GameArgs {
     // belt). 0 = absent (the wheel owns the speed). Requires --demo
     // (the named reject).
     double demoSpeed = 0.0;
+    // V3-26: --probe = the demo_probe's the face (the 4.0's the re-shoot's
+    // the tool's the root fix: the AUTHORING's the verification's must the
+    // SHARE the game's the code, not the MIRROR it — the Python's walk/
+    // DDA's mirrors's the green's vs the the game's the red's the the
+    // house's the whole's the saga's the root). The replay's the SAME
+    // loop's the RENDER-OFF's form (init + buildScene + update's the
+    // verbatim; the render/swap/pacing's the only's skipped's = the
+    // presentation's the faces): the the physics's, the ray's, the
+    // panel's, the world's the edits's all all REAL. The hhpos (every
+    // 15 f's the post-update's the pose's — the --demo-speed's the run's
+    // the format's the twin's) + the hhaim (every's the world's the
+    // button's the edge's the: the the pre-update's the pose's + the
+    // targetBlock's the hit's = the the interaction's the consumes's
+    // the exactly's) the lines's the feed the tools/demo_track.py's the
+    // the author's the track's vs the the GAME's the truth's the
+    // second-scale's the diff's. Requires --demo; the the screenshot's
+    // the faces = the the named's the reject's (the render's the off
+    // has the no the pixels); the the finished's the state's the
+    // observation's the loop's the = the the immediate's the exit's.
+    bool probe = false;
     // Save slot (Phase 13): --save <slot>. At startup loads
     // data/saves/<slot>.json when it exists (unless newWorld); on a clean
     // exit writes it back. Unset = no save/load at all (the default —
