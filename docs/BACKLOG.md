@@ -19,8 +19,10 @@
 ## 3.x 任务矩阵（**11-05 原 11 项全完成 + 11-06 用户定案 7 项入表
 （V3-8b + 方向项 V3-10~V3-15）+ 11-07 用户实机诉求 2 项入表（V3-16 扩
 展指导 demo 族 + V3-17 主菜单系统）+ 11-08 用户诉求 2 项入表（V3-18 存
-档扩展名 + V3-19 死亡屏计时）+ 11-12 用户实机诉求 1 项入表（V3-20 菜单体验小批）+ 11-13 用户实机诉求 1 项入表（V3-21 菜单全景接缝 + demo 返回）+ 11-13 用户复验诉求 1 项入表（V3-22 全景定格布景 + 菜单键盘）+ 11-13 用户第三轮实机诉求 1 项入表（V3-23 全景混合带 + 选中高亮）+ 11-20/24 用户实机诉求 1 项入表（V3-24 4.0 预发布 demo 检查：重拍 + 缝 + 相机）= 28 项矩阵（21 ✅【含 V3-12 全 4 相位 a/b/c1/c2 + V3-16 10 主题全
-✅ + V3-19 死亡屏计时 v3.41.0 + V3-18 存档扩展名 v3.42.0】/ V3-17 主菜单全 4 相位 ✅（17a v3.43.0 + 17b v3.44.0 + 17c v3.45.0 + 17d v3.46.0）+ V3-20 菜单体验小批 ✅ v3.47.0（门 237）+ V3-21 菜单全景接缝 + demo 返回 ✅ v3.48.0（门 238）+ V3-21 续 全景读回修复 ✅ v3.49.0（门 239）+ V3-22 全景定格布景 + 菜单键盘 ✅ v3.50.0（门 240）+ V3-23 全景混合带 + 选中高亮 ✅ v3.51.0（门 241）+ V3-24 demo 重拍 + 检查缝 + 相机双修 = v3.52.0 门 242 试点 ✅（mining，用户实机验收）+ 批量 9 支进行中）**，
+档扩展名 + V3-19 死亡屏计时）+ 11-12 用户实机诉求 1 项入表（V3-20 菜单体验小批）+ 11-13 用户实机诉求 1 项入表（V3-21 菜单全景接缝 + demo 返回）+ 11-13 用户复验诉求 1 项入表（V3-22 全景定格布景 + 菜单键盘）+ 11-13 用户第三轮实机诉求 1 项入表（V3-23 全景混合带 + 选中高亮）+ 11-20/24 用户实机诉求 1 项入表（V3-24 4.0 预发布 demo 检查：重拍 + 缝 + 相机）+ 12-02 用户实机
+诉求 1 项入表（V3-27 demo 变速阶梯扩展 + N 捆绑 pacing 模型）= 29 项矩阵（21 ✅【含 V3-12 全 4 相位 a/b/c1/c2 + V3-16 10 主题全
+✅ + V3-19 死亡屏计时 v3.41.0 + V3-18 存档扩展名 v3.42.0】/ V3-17 主菜单全 4 相位 ✅（17a v3.43.0 + 17b v3.44.0 + 17c v3.45.0 + 17d v3.46.0）+ V3-20 菜单体验小批 ✅ v3.47.0（门 237）+ V3-21 菜单全景接缝 + demo 返回 ✅ v3.48.0（门 238）+ V3-21 续 全景读回修复 ✅ v3.49.0（门 239）+ V3-22 全景定格布景 + 菜单键盘 ✅ v3.50.0（门 240）+ V3-23 全景混合带 + 选中高亮 ✅ v3.51.0（门 241）+ V3-24 demo 重拍 + 检查缝 + 相机双修 = v3.52.0 门 242 试点 ✅（mining，用户实机验收）+ 批量 9 支进行中 + V3-27 ⬜ 待执行【12-02
+用户裁定，行序 = 门 247 WIP 后序】**，
 11-05 v3.11.0；11-04 定案：6 项全保留 + V3-7 先执 + 11-05 用户诉求 V3-8 手柄
 入 UX 行 + 11-05 用户定案 V3-9 demo 回放入 UX 行；**表格只留简写，详情见「完
 成项明细」节 +「待执行项明细」节（表外）**）
@@ -105,6 +107,65 @@
 
 ### 待执行项明细（表外；11-06 用户定案入表 + 大项相位拆分）
 
+- **V3-27 demo 变速阶梯扩展 3/4/6× + N 捆绑 pacing 模型**（⬜ 待执行，
+  **12-02 用户实机诉求**——「滚轮推最大只能 2×，希望还有 3×、4×、
+  6×」；**12-02 用户裁定模型 = N 捆绑**【热循环扩阶梯否决：4/6× 需
+  渲染 240/360 fps，门机 A（Mesa 软渲）物理不可达 = 实际倍数打折且
+  无执法面；PITS 434「2× vsync-on 不提速」同族】；**执行序 = gate
+  247 WIP（dmo world-spec speed 字段 + 2× 默认裁定）落地后顺接——
+  同一段 runDemoReplay 代码，开发会话此刻在改，并行写者不共享写域**
+  ）：**现状诊断（问答会话已核证到行号）** = 现行「墙钟 pacing
+  （target = anchorWall + (demoTime−anchorUs)/(us·speed)，game_init.
+  cpp runDemoReplay）+ 每真实帧 1 demo 帧 + 渲染 1:1」，speed>1 必须
+  vsync off——gate 247 WIP 的 m_demoVsyncOverride/setSwapInterval 族
+  刚加（**已提交代码无任何 vsync 切换** = 滚轮 2× 在 vsync 开时实际
+  仅 ~1.5×，「2× 有提速但不满」即此）；**N 捆绑模型（定案）**：每
+  真实帧（vsync 恒开 ≤60/s）按预算推进 K 个 demo 帧、渲一次——
+  ① 预算累积 `m_demoBudgetUs += (now−lastRealWall)·1e6·speed`【残余
+  结转不丢 = 6× 时 100 ms 预算/真实帧 恰吃 6 帧 16.7 ms 无欠交付】
+  ② K = 累计 dts 能吃的帧数，cap = kDemoMaxFramesPerRealFrame（12 =
+  2× 最高档，具名；超额预算丢弃重锚 = 「慢机掉渲染帧」偏离孪生）
+  ③ **子帧序列位级不变**：每 demo 帧 `m_input.frameBegin()` +
+  injectForFrame + update(dt) + ++m_frameCount + m_demoTimeUs += dt
+  ——同 dts 同序同逐帧边沿语义（frameBegin 清 wasPressed 边沿须逐
+  子帧调用，观众输入是另一 Input 实例每真实帧泵一次位置不动）= 门
+  201「任意倍率同终态」最强形泛化到全阶梯 ④ 捆末 render + swap 一
+  次；K=0 = 天然帧保持（0.5× 的 rendersPerFrame(2) 特例删除）
+  ⑤ **vsync 恒开 = gate 247 WIP 的 vsync-off 面被替换**（m_demo-
+  VsyncOverride/setSwapInterval 删除或留作未用面，窗口面去留 = 开发
+  会话裁）；**阶梯** kDemoSpeedLadder = {0.5, 1, 2, 3, 4, 6}
+  （kDemoSpeedMax 2.0→6.0）+ nextSpeed 表循环【off-ladder snap 语义
+  不变：低于 min = min / 档间 = 上档 / 超 max = wrap min】+ demo-
+  SpeedLabel 既有 %g 回落分支天然出 x3/x4/x6（零改）+ 变速仍落
+  「demo 帧之间」（新预算每真实帧结算 = 保证天然保持）；**三处词
+  表**：观众滚轮（nextSpeed，手柄 LB/RB 同款守卫自动泛化）/ CLI
+  --demo-speed 词表 <0.5|1|2|3|4|6>（main.cpp 解析 ~301-314 + help
+  行 ~85 + S6 off-ladder 拒收面扩）/ dmo world-spec speed 字段
+  （gate 247 WIP 面同 6 值封闭词表 strict 解析——「2× 默认」裁定不
+  变，门机 A 上首次真 2× = 附赠收益）；**确定性红线**：零 format /
+  零 config / **sim 不 bump**（pacing-only 先例 = V3-24「1×≡2×
+  savenorm EXACT」泛化）/ 双击窗已读 m_simTime（门 242 PITS 434B）
+  = 速度无关不冲突 / finished 面板·帧限额·--screenshot-every 语义
+  不变（真实帧口径，m_frameCount 仍逐 demo 帧递增）/ 观众轨道恒
+  60 fps【优于热循环】；预算计算提取**纯函数**（(speed, dts 段,
+  budgetUs)→K，test 孪生 = 布局/step 纯函数先例）；**门臂**：
+  ① **真倍数墙钟臂（新，模型判别面）**：短 demo（600 f 60 fps 录制）
+  6× 跑——finished 墙钟 ≤ (demo 时长/6)×1.2 + 日志无 vsync-off 行
+  【vsync-on 实证；热循环模型在门机 A 做不出此臂 = 两模型判据】
+  ② savenorm EXACT：canary 4 × {3×, 4×, 6×} ③ ×2 RAW 仅 1×【>1× 的
+  「哪帧被渲」= 墙钟表现层，表现面不入哈希先例】④ 20 fps 录制 demo
+  （guide_nether 族）6× 臂：savenorm EXACT + finished 日志【×2 RAW
+  豁免 = 录制 dt 面】⑤ gate 247 WIP world-spec speed 面回归（dmo
+  声明 2 → 初值真 2× 门机实证）；**性能 A/B 同档**【捆绑仅在 demo
+  replay 期作用，非 demo 结构免疫；门机 6× = K≤6·update + 1·render
+  ≈ 8 ms/真实帧 < 16.7 ms 恒达】；**影响面**：src/core/demo.
+  {hpp,cpp}（阶梯表 + nextSpeed + 预算纯函数 + kDemoSpeedMax）/
+  game_init.cpp（runDemoReplay demo 帧段 ~40 行局域重写 + WIP vsync
+  面替换）/ main.cpp（词表 + help + S6）/ tests/test_v3110_demo.cpp
+  （nextSpeed 6 档循环 re-pin + snap 新面 next(2.5)=3 / next(5)=6 /
+  next(6)=0.5 / next(0.3)=0.5 + label x3/x4/x6 + 预算纯函数 K 计算
+  含 cap 丢弃）/ gate 247 WIP（world-spec 词表 6 值）/ 文档
+  （MECHANICS demo 回放节 + GAMEPLAY 变速阶梯行 + PITS）
 - **V3-21 菜单全景接缝 + demo 返回** = **v3.48.0 门 238（11-13 完成，11-13 用户实机 2 条反馈）**：①全景接缝（根因 = 70° FOV × 8 向 = 560° wrap 200° 跳变 → **45° tile 精确**：kPanoramaFovDegrees 具名 + render FOV 覆写面 m_panoramaFovDegrees【-1 = 70° 位级】+ effectiveRenderFov 投影/天空像素双消费点；资产再生 384 KB ×2 恒等）②菜单 demo Q 返回教学菜单（**进程干净 re-exec** ~2s 重载形——架构裁决：就地重建世界 = 无先例大重构超诉求批；`--menu-open <page>` 封闭词表深链 seam【九形 bypass 旗互斥拒收】+ m_menuDemoReturn/m_demoQuitByAudienceKey 双旗区分【窗口关闭 = 进程退出形不变 + CLI --demo Q 位级红线】+ execRestartToMenu【teardown 序 + /proc/self/exe + 观察红线 save/record 跳过】）；PITS 430 三坑【tile 精确 / demo pacing = 录制机 dt / re-exec banner 计数判据 + 活捕 ≠ 帧锁定】+ **续 = v3.49.0 门 239（11-13，用户复验报接缝仍在 = 环带读回 45° 角度覆盖缺口）**【实证 tile 1 == tile 0 像素恒等 + 新 tile5/6 == 旧 tile6/7 位级 0.0——根因 = 零 glReadBuffer 调用（默认读缓冲 = GL_BACK）+ 旧序 render→swap→read 逐帧滞后一帧 = [v0][v0][v1]…[v6]，view 7 缺失；修 = 读回时序 render→read→swap + 角度覆盖门臂【相邻 tile 必异】+ in-code 恒等 WARN 腰带 + 资产再生 401 KB；PITS 431 两坑【swap 后读 = 上一帧 / 门的视觉验证须到内容完整性】】。
 - **V3-25 4.0 预发布实机反馈批：demo 固定第三人称近轨 + 主菜单 UI ×4 + 暂停面板** = **v3.52.0 后续批 门 243（11-24/25 用户实机 6 条报障，4 代码批 + 1 文档批提交，banner 维持 3.52.0）**：①「视角默认第三人称 / 4.0m 太远画面空旷」= demo 固定 ThirdBack + kDemoOrbitDistance 2.5m + 录制 C no-op【canary 4 savenorm ≡ 第一人称时代 = 表现层证明】②「宽窗教学条目偏左」= 行 rect (w−333+1)/2 任意宽居中（锚定值恒等 + 853 宽回归钉）③「设置页无返回钮」= 返回钮 id 33（六页唯一无可见返回收口）④「保存/返回字号不一致」= 子页操作按钮统一 1.5（标题页 2.0 保留）⑤「首页背景移动快」= 平移减半 171s/圈（帧锁定纯函数）⑥「ESC 直接退出无确认」= **游戏内暂停面板**【已暂停/继续/保存退出 + 字体 +2 停/暂 + 模拟全冻结【2s 墙钟两帧 RAW 恒等证明】+ 继续点击立即重捕获【MC 回游形】+ 联机 ESC 遗留退出保留【锁步偏离】+ 死亡/面板/捕获期三门前置不可达】；3031/3031（+3 暂停面）+ S1 ≡ base20 247963 B【re-cell 像素惰性免重锚】+ canary 4 ×2 RAW + savenorm ≡ 第三人称时代参照；PITS 438-439【xdotool tap 伪重复 + click --window 合成事件 / FNV 17 位变体】；详见 `docs/archive/phase-3.52.0-followup.md`。
 - **V3-24 4.0 预发布 demo 检查：重拍 + 检查缝 + demo 相机双修** = **v3.52.0 门 242（11-20/24 用户实机诉求批，试点 guide_mining 已用户验收，批量 9 支进行中）**：①「demo 等待时间没意义——一直做事直到任务完成」= 重拍纪律（空闲审计 >3s 静帧 = FAIL；杠杆 = 并行化/裁剪/填充；mining 3:09→3:01 最大静帧 22.5s→2.7s）②「旋转一卡一卡」= sweep 50 步（12 步楼梯）③「视角切换突兀」= DSL look_gradual/face_gradual 两档（动作重瞄 0.15–0.6s / 编排转身 0.5–1.5s；单一档 3:26 膨胀门内捕获）④「按 C/转镜头后旋转奇怪 + 面板错误日志」= **demo 相机双修**：观众 C 移除（与录制 C 撞 m_cameraMode + aimForward 前视翻转 = 注入交互射线被观众翻转 180°，T2 复现首错同用户 f4528）+ 真轨道（绝对角，base+offset 耦合根除）+ 热循环墙钟双击窗（2×/vsync-off 压缩 dmo 点击对 < 0.3s 收集窗 = 8 格环配方静默腐化，REPLAY 改读 m_simTime，T1 复现）；检查缝 = --screenshot-every + --demo-speed（S6 六面 rc 2）；批量 9 支口径 = 审计→重拍→author×2→瘦验证（~5 min/支）→sheet 交用户；**批量进度：⑤ guide_food 完成（门 244，11-25 用户验收）= 全链农耕重拍【挖土→耕地→播种→生长→收割→面包→进食，18262f→9717f】+ 新 demo 面 2 件【`growth_speed` 场景字段 1..8 strict【absent 位级/sim 不 bump】+ `hint` 逐 beat 底部提示事件【≤24 码点 + 字形 fail-fast + script 拒收 + 表现层不入哈希；replay 教学休眠 D12 扩展】】+ 相机双修【sweep 3f/拍 + walk_leg face= 平移【单帧 auto-face snap 根】+ 全瞄准插值【单帧 19-58° 低头根】+ _now() 重同步】；PITS 440 十坑**；⑥ guide_regen 完成（门 245，11-25/26 用户 4 轮反馈：5:05→0:42 + beat 重排修 16b 隐藏 bug【回血门槛 = 饥饿≥6 非「吃饱」→ 原版血在吃面包前回满】+ 落地 honest re-anchor -10.087）；余 7 支按序（③house→⑦皇宫→⑧材料→⑨河流→⑩night→①下界门→②末影龙）。
@@ -541,7 +602,9 @@
    demo 回放 = 矩阵尾部默认**【11-05 定案，用户可一句话提前】→
    **11-08 用户诉求 2 项：V3-18 存档扩展名（SAVE 行 ③，行序先于
    V3-17）+ V3-19 死亡屏计时（UX 行 ⑧，行序 V3-16 残余后）【均可
-   一句话提前，皆为小项】；立项
+   一句话提前，皆为小项】→ **12-02 用户实机诉求 1 项：V3-27 demo 变
+   速阶梯 3/4/6× + N 捆绑 pacing【12-02 用户裁定模型，行序 = 门 247
+   WIP 落地后顺接——同一段 runDemoReplay 代码；小项】；立项
    调研 `/tmp/opencode/v31_recon.md`，Phase A 设计稿
    `/tmp/opencode/v320_design.md`；实机报障项入 UX 行续编号）。
 2. 一任务一 phase，走标准阶段流程（详见 AGENTS.md）。
