@@ -179,9 +179,169 @@ PITS 455）/ 测量仪器偏差（PITS 449）/ picker ∩ 可创作性（PITS 45
 - 门内捕获 5 坑 = **PITS 460-464**【证书按相位切非按 cell 切（窗格双放置标本）/
   门先装困 builder / 上扇 +Y only / 磁吸 debris 口径 / index 重序列化格式漂移】。
 
+## ⑧ guide_palace 全修重拍 + 节奏族（门 247，12-01/03）
+
+15347f (04:16, v3.35 首版) → **v6h 17899f 04:58 + scene time 0.68 + dmo speed 6 默认**：
+
+- **四改点**（11-30 用户定案）：①塔去飞行（S1 脚手架入场净 0 + 墙顶环
+  pass-first-place-later：SW 2m 南绝对瞄 / NW·NE 过角后 1.3-3m 座位绝对瞄
+  180° one-off / SE 走落前座位 place_ahead——角塔挡通路实证 PITS 465）
+  ②t2 连续化 A 外侧线（11-30 裁决：连续外侧走位 + 逐块同形瞄 + 零逐格
+  重瞄；NW 角 = 1m 西侧偏 + 1m 南座位 detour——v5 "内核异常带" 复核 =
+  作者侧定案：'w' 步入角块 (1,54,-11) 北面楔死 1485f + 西列计划墙顶线
+  x1.52 但 builder 在地面 y54 + 朝西 'a' 横走 = 纯 +z = 角块封死；
+  "振荡" = dmo 自带 ±41px hunting burst 6 组等幅反号对（作者 yaw 模型
+  分叉）；内核逐事件精确忠实 k=0.0025 rad/px 算术级命中（−628px =
+  +π/2.0000 / +389px dy = pitch −1.500000）+ pv6≡pv8 savenorm EXACT
+  （用户游戏并行负载下位级恒等）= 内核 100% 无罪）③结尾航拍 ×2 + 四面
+  巡视 + SE 落地 ④门洞 4 door 双层 (8/9,54/55,-1)。
+- **v6→v6f 五轮测量驱动 probe**（pv9-pv14，游戏当预言机）：S1 入场 pin
+  实测 (0.441,-0.923)/(0.864,-0.923) + SW coast pin (1.168,-2.408) + 西列
+  线 x1.5→1.17（NW t3 player-overlap 0.047m 角 clip 根）+ 东走线 x14.7
+  内缘 support-0 坠根 → x15.5 + SE 座位 z−2.5→−2.25（ramp 过冲 +0.75
+  吸收 PITS 466）+ walk-off face 显式 + fall dwell 60f（door 首 chunk
+  空气重叠根）+ 落点 pin 实测 (17.447,-1.933) + 门线/S1 线 z0.5→1.0
+  （1mm flush 楔根 PITS 467）+ S1 挖 hold 4→1（穿透 3 格根 PITS 468）。
+  v6f 终态 11/11 PASS（104 块零 stray 净 0，终姿 d0.144，time 0.778861
+  精确）+ ×2 save RAW A==B + savenorm ≡ pv14 + 空闲 max 静帧 30f。
+- **节奏族**（用户 12-02/03 三轮裁决）：a) "120fps 烘进 dmo" → 否决
+  （PITS 471：dt = 移动积分时间步，首分叉 f960 实证）b) dmo world-spec
+  `speed` 字段（growth_speed 先例逐字：scene 形 only、strict 闭集、
+  absent=1 位级、消费 = 回放初值【CLI --demo-speed 保显式覆盖】、滚轮梯
+  从字段值起）+ **speed>1 ⇒ 演示循环 vsync-off 热循环**（window.cpp:79
+  唯一 swap-interval site 现状 = config-only；新 Window::setSwapInterval
+  运行时面 + 循环出口 config 值 restore；pacing-only sim 位级）c) 先决
+  实测：本机（DISPLAY :0 = 用户 session，eDP 1366×768 60Hz + BDW GT2）
+  demo 真实负载（1280×720 vd80 + 雨 + 运动相机）= **11.5fps
+  render-work-bound**（87ms/帧，远低于 vsync 面；用户 perf 1.2ms =
+  perf_gate_config 轻载面）⇒ 2× 本机 27.7min 任何 speed（渲染工作上限，
+  pacing 只等待不加速）d) **阶梯扩 {0.5,1,2,3,4,6} + N 捆绑 pacing**
+  （用户 12-03 裁：本机观看痛点只能 N 捆绑解）：整数 speed {3,4,6} =
+  每渲染帧 N 个 sim 帧（render/swap 移到每 N 帧 PITS 474；pacing 公式零
+  改自动正确）；2× 保热循环路径不动；0.5× 保原样（容量面，渲染瓶颈机
+  物理不可行，KNOWN_ISSUES）；**触摸板滚轮去抖**（用户实机追加：3-10
+  事件/1-2 帧突发 = 一划跳几档 → 接受步 sim 帧间隔 ≥9 窗内丢弃
+  PITS 475；纯函数 demoWheelStepAllowed 单测孪生）；**确定性门 = 6× 全
+  片 probe save 逐字节 ≡ 1× probe save（p18x/p18v RAW EXACT——机制命根
+  判据实证）**。
+- **呈现修**（用户 12-03 两项定案，收官轮）：scene time 0.25→0.68
+  （committed scene 字节级文本手术：gzip 容器孪生验证 + json diff =
+  /time 单字段 21323 B 同尺寸）：黄昏开工 t1 (0.705-0.861) → 夜砌墙 t2
+  (0.861-0.017) → 黎明装门 (0.083-0.110 ≥0.02 白天线) → 白天巡视 tour
+  (0.110-0.177 ⊂ [0.02,0.45] 整段)；save time 新终值 0.177194。结尾广角
+  （替 2.5m 贴墙近距航拍——"宫殿啥样"缺口）：fly 拉升 25m（feet
+  54→79，4m/s×375f）→ fly-out 23m 南到轨道点 (9.5,79,24)（宫殿中心
+  (8,-6) 的 30m 半径；102° 水平 FOV vs 宫殿 18.6m 对角 31° 角宽 = 71°
+  裕量，fly 弱转向 ±1m 抖动吸收）→ 360° 环绕 400f（100f/象限 = 用户
+  90-120 带，sweep 3f 拍）→ fly-in 23m 回平台正上方（降落必须落平台
+  y54——平台外地形高未知 9m 坠伤族 cut）→ 受控降落 25m vel 0 → SE 落地
+  (8.55,54,3.8) pin 不变；B 侧车 [20,15535,17274]；fly 腿
+  no-registration = walk_leg(fly=True) 不更新模型位，fly 腿后手动 pin。
+  总帧 19039→17899（结尾 3564f→2424f）。
+- **开放项（呈现修恢复轮）**：p17A（v6h + scene 0.68）终态 8/11——S1
+  挖净 tap 命中 S1 但 break 未执行（唯一变量 = 昼夜：夜态成功/晨态失败，
+  PITS 476 时间相关异常嫌疑）⇒ 当前树宫殿 dmo（speed 6, 17899f）带 S1
+  stray (0,54,-1)，恢复轮首查。
+- **测试 3043/3043**（speed 字段 +2：SpeedWorldSpec/SpeedSerializeRound
+  Trip；N 捆绑轮 +1：WheelDebounceAndBundle；PlayerNextSpeedCycle 6 档
+  重钉 / SpeedLabel x3/x4/x6 / 词表 {3,4,6} 接受 + {3.5,5} 拒收扩面）。
+  **canary 16 矩阵全 EXACT ×2 轮**（speed 字段轮：跨树 8ae7ba3；N 捆绑
+  轮：跨树 = 含 speed 面的 pre-bundle 二进制；canary 4 全 fresh 形 =
+  字段结构性不可达 = 位级冷）。
+- **本机墙钟表**（config_probe 320×240 vd8，1800f 短窗 + 6× 全片实跑，
+  BDW GT2 热态振荡——短窗 vs 持续 run 机速差 100× PITS 473）：1× 58.8 /
+  2× 90.0 / 3× 169.8 / 4× 222.2 / 6× 321.4 sim-fps（短窗；1× = 60Hz
+  vsync 封顶，2× = 热循环 >60，3/4/6 = N 捆绑线性）；**6× 全片 17899f
+  实跑 = 1318s ≈ 22min（13.6 sim-fps = 持续节流态）**——短态外推 0.9min
+  vs 持续实测 22min = 热振荡区间，报双值。
+- **落树**：三件套（guide_palace.dmo 15671 B world
+  `{"name":"guide_palace","speed":6,"type":"scene"}` dts 1/60 位级 +
+  timeline 2247 actions + fly_toggles [20,15535,17274]）+ scene 0.68
+  手术产物 + index length 17899 格式保真单行 + --list-demos 交叉检 OK。
+  src 面（未 commit，验收后归用户）：demo.hpp（rung 表 6 档 +
+  demoFramesPerRender + kDemoWheelStepMinGap/demoWheelStepAllowed 纯函数
+  + DemoWorldSpec.speed + worldSpeed()）/ demo.cpp（parse 闭集键 + 词表 +
+  serialize 缺省位级 / nextSpeed 6 档 / label 通用 %g）/ main.cpp（CLI
+  词表 + help）/ game.hpp（m_demoVsyncOverride + m_demoLastSpeedStepFrame）
+  / window.hpp+cpp（setSwapInterval + vsyncConfig）/ game_init.cpp（字段
+  初值消费 + vsync 条款 + 出口 restore + 观众去抖 + 每 N 帧 render 捆绑）；
+  tools：demo_author.py（speed 参 + 6 档 assert）+ build_guide_palace.py
+  （speed=6 + 广角结尾 + 全 pin）。
+
+## ⑧ Round 8（12-03）：v2 因子定案 + 保底路收官（门 248）
+
+- **因子定案 = (b) 物理路**：上游 key 帧审计 40/40 hold 的 dmo
+  key_down@A / key_up@U 与 timeline 逐帧精确一致（author 展开零 bug）
+  → hold 有效长度偏差全部 = 引擎物理（from-rest ramp / step-up /
+  release coast 1.75-m）× 走位模型误差（±0.4-1.2-m）。PITS 479。
+- **probe 三连**：pv2q 37/50（eave 21 全锁 = DDA 验证 aim ×3 行 ×7
+  站位 + ground 16）/ pv2q2 37/50（stale fall-rest pin 根 = pv2o 值，
+  真 fall rest z-8.3647 被 8-f 走位段吞没误认 -8.82，PITS 477）/
+  pv2q3 37/50（line B 踩上 z-7 檐行 = ridge walk 位结构不可达，
+  PITS 478）→ 37 < 45 = 保底路触发（用户预先授权）。
+- **保底路 = scene v2.1 + demo 37 块**：gen_palace_v2_scene.py
+  ridge 5 + cap 8 移入 spec 预建（gold_block 9 = 幂等 ×2 字节恒等
+  md5 133fbc5518000febe521e57f4c1f19b2）；demo 缩到实测锁定 37 块
+  （door 4 + glass 12 + eave 21）= **7572f 02:06**（903 actions /
+  RMB 37 / timeline md5 e76ce84fe8ee2596373b5cbc0bbed8b0）+ 屋顶
+  结尾（L1 顶起飞 18-m 升 + 360° 广角扫视 + shift 降落，零飞行
+  位移敏感腿）。终态 = 完整宫殿（scene 13 + demo 37 = 50/50）。
+- **pv2r 全链**：50/50 0-missing 0-stray 0-材料错；save 三连
+  ×2 RAW EXACT + 6×≡1× 逐字节 + ≡ 首 probe（12351 B）；空闲审计
+  252 张 0 同态对 ≥180-f PASS（太阳恒动）；交图 6 张
+  opencode-sessions/palace_v2_preview/（glass f1590 / door f1890 /
+  eave f4170 f6060 / aerial f7020 f7380 + references 3 参照）；落树
+  guide_palace.dmo 6370 B（fly patch 5 B taps）+ index length 7572
+  格式保真单行 + --list-demos 交叉检 OK。
+- **PITS**：476 标「路径随 v2 重设计移除」+ 477/478/479 三条新坑
+  （段吞短 hold / 檐行 step-up / flight 三因子 lottery + (b) 定案）。
+- **遗留（未来 50/50 全 demo 路若重启）**：ridge 只有 flight hover
+  （y56-58 侧位 2-m）或北侧越顶可行；cap 4 角 = coast lottery 须
+  per-leg probe re-pin；from-rest 走位标定表仅覆盖 chain-coast 入速
+  域（PITS 479 纪律）。
+- **vd32（960×540 world.view_distance=32，g139 perf 树手动镜像 demo 循环
+  三计时点——PITS 391⑤ 复现）**：短窗（f300-1200）upd med **0.120 ms** /
+  末段（f6900-7500）upd med **0.134 ms** / render med **0.60 ms**（6× 热
+  环 vsync-off，Mesa；540p vd32 = 轻渲染面，sim 位级与 1× 逐字节同）。
+- **Round 9 结尾机位重做（12-03 夜，用户验收：「最后视角太近看不到全貌，
+  停得远一点，必要时飞起来站高处某个角度」；基座银色不再换）**：中段
+  前缀逐字不动（judge 前 15 stable 段 pv2s≡pv2r 逐字 = 前缀位级最强形）；
+  结尾 = L1 起飞位（11.107,62,-8.364）**510-f 升 34-m 到 y96**（台基顶
+  y56 上 40-m）→ **东飞 22.6-m（203-f 含 FLY_RAMP）+ 南飞 24.8-m（209-f）**
+  （≥15-m 腿 = PITS 479 可靠域）→ 实测停驻 (34.5396, 95.999, 15.7837)
+  【SE 3/4 向，斜距 49-m，yaw 48.4°，pitch −48.9°，coast 漂移 +0.84/−0.62-m
+  由终 look 重瞄吸收】→ **135° 慢弧扫（sweep_gradual 81-f = 1.5-rad/s
+  档）滑入** → look 皇宫中心 (8.5,59,−6) 精瞄 → **420-f（7-s）静止尾**
+  （PITS 441③ 尾段纪律，空闲审计豁免）；**判据 = 精确投影验算**（8 角
+  点→屏幕）：bbox 363×265-px = **28.4% 帧宽**（≤70% ✓）四边留白
+  447/470/355/101-px 无裁边 ✓ 上下天/地余量 ✓；**新 length 8009-f
+  02:13**（index re-pin 格式保真单行 + --list-demos 交叉检 OK）；pv2s 全链：
+  50/50 0-stray 0-材料错 + save 三连 ×2 RAW + 6×≡1× 逐字节 + ≡probe
+  （52964 B）+ 空闲审计 266 张 0 同态 PASS【2 全黑帧 = Mesa 无头读回
+  竞态 PITS 411⑥ 族，排除后判】+ 交图重交（05_aerial_hold_f7740 新
+  全貌静止帧 + 06_slidein_f7290 滑入途中帧，01-04 保留）；零 C++ /
+  场景 md5 133fbc55 未动 / 3043 与 canary 维持。
+- **Round 10 机位高度减半（12-03 深夜，用户裁决：「高度太高了，同样的
+  位置高度减半 20m 试试」）**：水平位不动（东 22.6 + 南 24.8 腿逐字
+  沿用 = 停驻 xz 与 round 9 逐位同 (34.5396, 15.7837)——水平动力学
+  与 y 无关的铁证）；升空 510-f→**210-f**（14-m：62→76 = 台基顶 y56
+  上 **20.0-m**，space 恒速 0.06664-m/f 标定域零误差实测 75.9998）；
+  终 look 重瞄皇宫中心 → 实测 **pitch −28.9°**（yaw 48.4° 不变）；
+  扫弧 135°/81-f + 420-f 静止尾全沿用；**判据（精确投影，零微调轮
+  一次达标）**：bbox 534×292-px = **41.7% 帧宽**（40-60% 目标带内，
+  round 9 的 28.4% 翻倍）+ 8 角点全帧内 + 四边留白 360/386/274/154-px
+  无裁边 + 上下天/地余量 ✓；**新 length 7709-f 02:08**（index re-pin
+  + --list-demos 交叉检 OK）；pv2t 全链：50/50 0-stray + 前 15 stable
+  段 pv2t≡pv2s 逐字 + save 三连 ×2 RAW + 6×≡1× 逐字节 + ≡probe
+  （52951 B）+ 空闲审计 256 张 0 同态 PASS【1 全黑帧 f6480 = Mesa
+  读回竞态 PITS 411⑥ 族，排除后判】+ 交图替换（05_aerial_hold_f7290 +
+  06_slidein_f6930，01-04 保留）；零 C++ / 场景 md5 133fbc55 未动 /
+  3043 与 canary 维持。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
 - 逐支提交（验收后单独 commit，永不 `git add -A`，config 不入库）。
-- 重拍批 ①–⑦ 全完成（⑦ = 测量驱动建造编译首支，门 246；后续新 demo 走
-  `docs/V3-26-BUILD-AUTHORING-ARCHITECTURE.md` 底座，不重造工具链）。
+- 重拍批 ①–⑧ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
+  重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；后续新 demo
+  走 `docs/V3-26-BUILD-AUTHORING-ARCHITECTURE.md` 底座，不重造工具链）。

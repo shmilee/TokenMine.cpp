@@ -3206,6 +3206,11 @@ std::optional<MobHit> targetMob() const;
                                            // anchor (the int64 drift
                                            // guard)
     std::int64_t m_demoTimeUs = 0; // the completed demo frames' us
+    bool m_demoVsyncOverride = false; // the speed > 1's hot loop's
+                                      // vsync-off's (the restore's flag)
+    int m_demoLastSpeedStepFrame =
+        -kDemoWheelStepMinGap; // the last ACCEPTED audience's wheel's
+                               // step's sim frame (the debounce's basis)
                                    // (the llround(dt x 1e6) sum)
     // The audience camera's orbit (render-only — syncCamera re-resolves
     // around the eye; never saved, never touches the simulation; the

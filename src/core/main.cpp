@@ -82,7 +82,7 @@ void printUsage() {
         "                    harness's the feed: the hhpos/hhaim's the the\n"
         "                    truth's the lines; the the finished's the = the\n"
         "                    the immediate's the exit). The screenshot's the\n"
-        "                    faces: the the named's the reject.\n"        "  --demo-speed <0.5|1|2>\n"
+        "                    faces: the the named's the reject.\n"        "  --demo-speed <0.5|1|2|3|4|6>\n"
         "                    With --demo: start the replay at the audience's\n"
         "                    wheel-ladder's speed (the pacing only — the\n"
         "                    simulation is frame-locked verbatim, the\n"
@@ -300,19 +300,25 @@ bool parseArgs(int argc, char** argv, GameArgs& args, std::string& err) {
             args.probe = true;
         } else if (arg == "--demo-speed") {
             // 4.0 demo check: the audience's wheel-ladder's CLI twin
-            // (the closed vocabulary — the off-ladder's named reject).
+            // (the closed vocabulary — the off-ladder's named reject;
+            // gate 247: the 6's rungs's 0.5/1/2/3/4/6's the N-bundle's
+            // the 3/4/6's).
             const char* v = nextValue(i, "--demo-speed");
             if (!v) return false;
             const std::string s(v);
-            if (s == "0.5") {
-                args.demoSpeed = 0.5;
-            } else if (s == "1") {
-                args.demoSpeed = 1.0;
-            } else if (s == "2") {
-                args.demoSpeed = 2.0;
-            } else {
+            char buf[40];
+            bool rung = false;
+            for (int r = 0; r < kDemoSpeedRungCount; ++r) {
+                std::snprintf(buf, sizeof(buf), "%g", kDemoSpeedRungs[r]);
+                if (s == buf) {
+                    args.demoSpeed = kDemoSpeedRungs[r];
+                    rung = true;
+                    break;
+                }
+            }
+            if (!rung) {
                 err = "invalid --demo-speed: '" + s +
-                      "' (0.5/1/2 — the audience's ladder's twin)";
+                      "' (0.5/1/2/3/4/6 — the audience's ladder's twin)";
                 return false;
             }
         } else if (arg == "--list-demos") {

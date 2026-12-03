@@ -223,10 +223,49 @@ Result<DemoWorldSpec> parseWorldSpec(const Json& world) {
             }
             spec.growthSpeed = static_cast<int>(pv);
         }
-        if (world.memberCount() > 3) {
-            return MC_FAIL("demo world (scene) must have the keys "
-                           "'type', 'name' and the optional "
-                           "'growth_speed' only");
+        // gate 247 (the user's 12-02 ruling: the demo's 2x default):
+        // the playback's pace — the optional `speed` (the {0.5, 1,
+        // 2}'s the --demo-speed's ladder's twin closed vocabulary).
+        // The fresh/save's forms carry no speed (the scene's face only
+        // — the growth_speed's twin bound: the memberCount's belt's
+        // named reject). Absent = 1 = the nominal pace (the bit-level
+        // belt — the old dmo's verbatim form). Pacing-only: the speed
+        // NEVER touches the simulation (the dts are the time source).
+        const Json* paceSp = world.find("speed");
+        if (paceSp != nullptr) {
+            double sv = 0.0;
+            if (!isFiniteNumber(*paceSp, sv)) {
+                return MC_FAIL("demo world (scene): 'speed' must be a "
+                               "number (0.5, 1, 2, 3, 4 or 6)");
+            }
+            bool rung = false;
+            for (int i = 0; i < kDemoSpeedRungCount; ++i) {
+                if (sv == kDemoSpeedRungs[i]) {
+                    rung = true;
+                    break;
+                }
+            }
+            if (!rung) {
+                return MC_FAIL("demo world (scene): 'speed' must be one "
+                               "of 0.5, 1, 2, 3, 4 or 6 (the demo's "
+                               "playback's pace's ladder's twin); got " +
+                               std::to_string(sv));
+            }
+            spec.speed = sv;
+        }
+        // The closed's set's belt (the memberCount's raw's count's the
+        // 4th's unknown's key's the gate-247's test-catch — the
+        // growth_speed's the pre-'speed's 3-key's count's the same's
+        // hole's twin): every's key's named's the vocabulary's.
+        for (const auto& kv : world.members()) {
+            const std::string& key = kv.first;
+            if (key != "type" && key != "name" &&
+                key != "growth_speed" && key != "speed") {
+                return MC_FAIL("demo world (scene) must have the keys "
+                               "'type', 'name' and the optional "
+                               "'growth_speed'/'speed' only (the unknown "
+                               "key's '" + key + "')");
+            }
         }
     } else {
         return MC_FAIL("demo world: unknown type '" + type->asString() +
@@ -648,6 +687,12 @@ std::string serializeDemoJson(const DemoFile& file) {
             world["growth_speed"] =
                 Json(static_cast<long long>(file.world.growthSpeed));
         }
+        // gate 247: the scene's playback's pace (the optional's key —
+        // the absent's form when 1 (the nominal pace's belt: the old's
+        // dmo's the verbatim's serialize's twin)).
+        if (file.world.speed != kDemoSpeedDefault) {
+            world["speed"] = Json(file.world.speed);
+        }
     }
     root["world"] = std::move(world);
     Json dts = Json::array();
@@ -734,17 +779,9 @@ std::string demoFileName(const std::string& path) {
 }
 
 std::string demoSpeedLabel(double speed) {
-    if (speed == kDemoSpeedMin) {
-        return "x0.5";
-    }
-    if (speed == kDemoSpeedDefault) {
-        return "x1";
-    }
-    if (speed == kDemoSpeedMax) {
-        return "x2";
-    }
-    // Off-ladder (defensive — the game only holds the rungs): the
-    // shortest round-trip keeps the label honest.
+    // The rung's label (x0.5/x1/x2/x3/x4/x6); off-ladder (defensive —
+    // the game only holds the rungs): the shortest round-trip keeps the
+    // label honest.
     char buf[40];
     std::snprintf(buf, sizeof(buf), "%g", speed);
     return std::string("x") + buf;
@@ -855,20 +892,19 @@ int DemoPlayer::rendersPerFrame(double speed) {
 }
 
 double DemoPlayer::nextSpeed(double current) {
-    // The wheel's cycle (0.5 -> 1 -> 2 -> 0.5); an off-ladder value
-    // snaps FORWARD to the next rung (defensive — the game only holds
-    // the rungs: below the min = the min, between rungs = the higher
-    // rung, above the max = the wrap to the min).
-    if (current < kDemoSpeedMin) {
-        return kDemoSpeedMin;
+    // The wheel's cycle (0.5 -> 1 -> 2 -> 3 -> 4 -> 6 -> 0.5); an
+    // off-ladder value snaps FORWARD to the next rung (defensive — the
+    // game only holds the rungs: below the min = the min, between rungs
+    // = the higher rung, above the max = the wrap to the min).
+    if (current < kDemoSpeedRungs[0]) {
+        return kDemoSpeedRungs[0];
     }
-    if (current < kDemoSpeedDefault) {
-        return kDemoSpeedDefault;
+    for (int i = 1; i < kDemoSpeedRungCount; ++i) {
+        if (current < kDemoSpeedRungs[i]) {
+            return kDemoSpeedRungs[i];
+        }
     }
-    if (current < kDemoSpeedMax) {
-        return kDemoSpeedMax;
-    }
-    return kDemoSpeedMin;
+    return kDemoSpeedRungs[0];
 }
 
 // ---------------------------------------------------------------------------

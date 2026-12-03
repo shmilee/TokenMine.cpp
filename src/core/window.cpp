@@ -122,6 +122,12 @@ void Window::setVisible(bool visible) {
     }
 }
 
+void Window::setSwapInterval(bool on) {
+    SDL_GL_SetSwapInterval(on ? 1 : 0);
+    MC_LOG_INFO("swap interval -> " + std::string(on ? "1 (vsync on)"
+                                                     : "0 (vsync off)"));
+}
+
 void Window::setRelativeMouseMode(bool enabled) {
     // V3-26: a hidden window neither grabs nor warps the desktop's cursor.
     // The probe's run hides the window (the authoring loop must not steal

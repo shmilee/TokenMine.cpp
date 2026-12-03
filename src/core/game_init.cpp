@@ -3602,6 +3602,31 @@ void Game::runDemoReplay() {
         MC_LOG_INFO("Demo replay speed (the --demo-speed's CLI seam): " +
                     demoSpeedLabel(m_demoSpeed));
     }
+    // gate 247 (the user's 12-02 ruling: the demo's 2x default): the
+    // dmo's world-spec's speed's field (the scene's form's the
+    // optional's — the growth_speed's twin's): the replay's INITIAL
+    // value (the audience's wheel's ladder's nextSpeed's from here's —
+    // the 0.5/1/2's the closed's vocabulary's the same's). Pacing-only:
+    // the speed's NEVER touches's the simulation's (the dts's are the
+    // time's source's). The CLI's --demo-speed's seam (above) stays
+    // the explicit's override's face.
+    if (m_args.demoSpeed <= 0.0 &&
+        m_demoPlayer->worldSpeed() != kDemoSpeedDefault) {
+        m_demoSpeed = m_demoPlayer->worldSpeed();
+        MC_LOG_INFO("Demo replay speed (the dmo's world-spec's field): " +
+                    demoSpeedLabel(m_demoSpeed));
+        // The speed > 1's hot loop's: the vsync's OFF (the 60Hz's
+        // vsync's the 2x's physical's ceiling's — V3-24's the
+        // "2x's vsync-on's no-speedup's" face's remedy's). Pacing-only:
+        // the swap's interval's the render's face's — the sim's
+        // frame-locked's verbatim's.
+        m_demoVsyncOverride = m_demoSpeed > kDemoSpeedDefault;
+        if (m_demoVsyncOverride) {
+            m_window.setSwapInterval(false);
+            MC_LOG_INFO("Demo replay: vsync off (the speed > 1's hot "
+                        "loop's — pacing-only's, the sim's untouched's)");
+        }
+    }
 
     while (true) {
         const double frameStart = nowSeconds();
@@ -3667,9 +3692,20 @@ void Game::runDemoReplay() {
              (m_audienceInput.wasPressed(MouseButton::Left) ||
               m_audienceInput.wasPressed(MouseButton::Right)));
         if (audienceSpeed) {
-            m_demoSpeed = DemoPlayer::nextSpeed(m_demoSpeed);
-            m_demoPacingAnchorWall = nowSeconds();
-            m_demoPacingAnchorUs = m_demoTimeUs;
+            // gate 247: the trackpad's gesture's DEBOUNCE (the multi-finger's
+            // swipe's the 3-10 wheel's burst's the 1-2 sim frames's = the
+            // whole's gesture's the 1's step's): an ACCEPTED step's the min's
+            // 9-sim-frame's gap's from the last's accepted's (the sim-frame's
+            // basis's the gate-242's double-click's window's twin's
+            // discipline's — the wall clock's NEVER's). The in-window's
+            // burst's DROPPED's (the audience's pacing's only's face's — the
+            // sim's invisible's).
+            if (demoWheelStepAllowed(m_demoFrame, m_demoLastSpeedStepFrame)) {
+                m_demoSpeed = DemoPlayer::nextSpeed(m_demoSpeed);
+                m_demoLastSpeedStepFrame = m_demoFrame;
+                m_demoPacingAnchorWall = nowSeconds();
+                m_demoPacingAnchorUs = m_demoTimeUs;
+            }
         }
         // The audience's orbit (render-only — the mouse's delta + the
         // gamepad's sticks; the player's look convention: right = the
@@ -3876,7 +3912,18 @@ void Game::runDemoReplay() {
             m_fpsSmoothed =
                 (m_fpsSmoothed <= 0.0) ? fps : (m_fpsSmoothed * 0.95 + fps * 0.05);
         }
-        if (!m_args.probe) {
+        // gate 247: the N-bundle's pacing (the integer's speed's {3,4,6}'s
+        // the N's sim frames's per's render frame's — the render-bound's
+        // machine's the 11.5fps's mesa's the 6x's ~69-sim-fps's the wall's
+        // clock's the N's factor's the faster's; the sim's per-frame's dt's
+        // the dmo's verbatim's = the save's the 1x's byte-level's twin's the
+        // probe's gate's enforces's). The 0.5/1/2's = the 1-frame's cycle's
+        // the bit-level's unchanged's (the bundle's 1's the every-frame's
+        // render's). The final's frame's ALWAYS renders's (the finished's
+        // panel's the capture's face's).
+        const int bundle = demoFramesPerRender(m_demoSpeed);
+        if (!m_args.probe &&
+            ((m_demoFrame + 1) % bundle == 0 || m_demoFrame >= total - 1)) {
             render();
             m_window.swapBuffers();
         }
@@ -3923,6 +3970,12 @@ void Game::runDemoReplay() {
                               " FPS | " + std::to_string(m_renderer.stats().drawCalls) +
                               " draw calls");
         }
+    }
+    // gate 247: the vsync's restore (the config's value's — the demo's
+    // loop's the process-exit's before's the belt's twin's).
+    if (m_demoVsyncOverride) {
+        m_window.setSwapInterval(m_window.vsyncConfig());
+        MC_LOG_INFO("Demo replay: vsync restored (the config's value's)");
     }
 }
 

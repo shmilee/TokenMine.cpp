@@ -691,17 +691,51 @@ TEST(V3110Demo, PlayerRendersPerFrame) {
 }
 
 TEST(V3110Demo, PlayerNextSpeedCycle) {
-    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(kDemoSpeedMin),
-                     kDemoSpeedDefault);
-    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(kDemoSpeedDefault),
-                     kDemoSpeedMax);
+    // The 6-rung's ladder (gate 247: the 3/4/6's rungs's = the N-bundle's
+    // pacing's the framesPerRender's twin's).
+    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(kDemoSpeedMin), 1.0);
+    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(1.0), 2.0);
+    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(2.0), 3.0);
+    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(3.0), 4.0);
+    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(4.0), 6.0);
     EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(kDemoSpeedMax), kDemoSpeedMin);
     // The off-ladder's forward snap (defensive — the game holds the
     // rungs).
     EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(0.25), kDemoSpeedMin);
     EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(0.75), kDemoSpeedDefault);
-    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(1.5), kDemoSpeedMax);
-    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(3.0), kDemoSpeedMin);
+    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(1.5), 2.0);
+    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(2.5), 3.0);
+    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(5.0), 6.0);
+    EXPECT_DOUBLE_EQ(DemoPlayer::nextSpeed(6.5), kDemoSpeedMin);
+}
+
+TEST(V325Demo, WheelDebounceAndBundle) {
+    // The trackpad's gesture's debounce (the sim-frame's basis — the
+    // deterministic's the no-game's twin's): the 5-event's burst's the
+    // 2's frames's = the 1's accepted's step's; the 10-frame's gap's =
+    // the 2nd's accepted's step's.
+    int last = -kDemoWheelStepMinGap;
+    int accepted = 0;
+    for (const int frame : {100, 101}) { // the burst's the 2's frames's
+        if (demoWheelStepAllowed(frame, last)) {
+            ++accepted;
+            last = frame;
+        }
+    }
+    EXPECT_EQ(accepted, 1);
+    // the 10-frame's gap's (10 >= 9's) = allowed's; the 8-frame's not's.
+    EXPECT_TRUE(demoWheelStepAllowed(110, 100));
+    EXPECT_FALSE(demoWheelStepAllowed(108, 100));
+    EXPECT_TRUE(demoWheelStepAllowed(109, 100));
+    // The N-bundle's pure's twin's: the 3/4/6's = N's frames's per's
+    // render's; the 0.5/1/2's (the off-ladder's defensive's) = 1's.
+    EXPECT_EQ(demoFramesPerRender(3.0), 3);
+    EXPECT_EQ(demoFramesPerRender(4.0), 4);
+    EXPECT_EQ(demoFramesPerRender(6.0), 6);
+    EXPECT_EQ(demoFramesPerRender(0.5), 1);
+    EXPECT_EQ(demoFramesPerRender(1.0), 1);
+    EXPECT_EQ(demoFramesPerRender(2.0), 1);
+    EXPECT_EQ(demoFramesPerRender(1.5), 1);
 }
 
 // ---------------------------------------------------------------------------
@@ -1056,7 +1090,10 @@ TEST(V3110Demo, AudienceInjectionZeroLeak) {
 TEST(V3110Demo, SpeedLabel) {
     EXPECT_EQ(demoSpeedLabel(kDemoSpeedMin), "x0.5");
     EXPECT_EQ(demoSpeedLabel(kDemoSpeedDefault), "x1");
-    EXPECT_EQ(demoSpeedLabel(kDemoSpeedMax), "x2");
+    EXPECT_EQ(demoSpeedLabel(2.0), "x2");
+    EXPECT_EQ(demoSpeedLabel(3.0), "x3");
+    EXPECT_EQ(demoSpeedLabel(4.0), "x4");
+    EXPECT_EQ(demoSpeedLabel(kDemoSpeedMax), "x6");
     EXPECT_EQ(demoSpeedLabel(1.5), "x1.5");
 }
 
@@ -1982,4 +2019,95 @@ TEST(V325Demo, GrowthSpeedWorldSpec) {
         ASSERT_FALSE(r.ok());
         EXPECT_NE(r.error().message.find("optional"), std::string::npos);
     }
+}
+
+TEST(V325Demo, SpeedWorldSpec) {
+    auto parseWorld = [](const std::string& worldJson) {
+        const std::string root =
+            std::string(R"({"version": "v", "world": )") + worldJson +
+            R"(, "dts": [0.01], "events": []})";
+        return parseDemoJson(Json::parse(root).value());
+    };
+    {
+        // The absent's = 1 (the old's dmo's the verbatim's belt).
+        auto r = parseWorld(R"({"type": "scene", "name": "a"})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_DOUBLE_EQ(r->world.speed, 1.0);
+    }
+    for (const char* ok : {R"({"type": "scene", "name": "a", "speed": 0.5})",
+                           R"({"type": "scene", "name": "a", "speed": 1})",
+                           R"({"type": "scene", "name": "a", "speed": 2})",
+                           R"({"type": "scene", "name": "a", "speed": 3})",
+                           R"({"type": "scene", "name": "a", "speed": 4})",
+                           R"({"type": "scene", "name": "a", "speed": 6})",
+                           R"({"type": "scene", "name": "a", "growth_speed": 2, "speed": 2})"}) {
+        auto r = parseWorld(ok);
+        ASSERT_TRUE(r.ok()) << ok << " — " << r.error().describe();
+    }
+    {
+        auto r = parseWorld(R"({"type": "scene", "name": "a", "speed": 2})");
+        ASSERT_TRUE(r.ok());
+        EXPECT_DOUBLE_EQ(r->world.speed, 2.0);
+    }
+    {
+        // The fresh's form's no speed (the scene's face only's the
+        // memberCount's exact's named's reject's the growth_speed's twin's).
+        auto r = parseWorld(R"({"type": "fresh", "seed": 7, "speed": 2})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("exactly"), std::string::npos);
+    }
+    {
+        auto r = parseWorld(R"({"type": "save", "slot": "s1", "speed": 2})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("exactly"), std::string::npos);
+    }
+    for (const char* bad : {R"({"type": "scene", "name": "a", "speed": 1.5})",
+                            R"({"type": "scene", "name": "a", "speed": -1})",
+                            R"({"type": "scene", "name": "a", "speed": 2.5})",
+                            R"({"type": "scene", "name": "a", "speed": 3.5})",
+                            R"({"type": "scene", "name": "a", "speed": 5})",
+                            R"({"type": "scene", "name": "a", "speed": "fast"})"}) {
+        auto r = parseWorld(bad);
+        ASSERT_FALSE(r.ok()) << bad;
+        EXPECT_NE(r.error().message.find("speed"), std::string::npos) << bad;
+    }
+    {
+        // The 5th's key's reject (the closed's set's — the growth's
+        // speed's + the speed's the co-exist's legal's, the rest's not's).
+        auto r = parseWorld(
+            R"({"type": "scene", "name": "a", "growth_speed": 2, "speed": 2, "bogus": 1})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("optional"), std::string::npos);
+    }
+}
+
+TEST(V325Demo, SpeedSerializeRoundTrip) {
+    // The speed-2's emit's + the round-trip's; the absent's (1.0's) =
+    // the old's form's verbatim's (the no-key's belt).
+    DemoFile f;
+    f.sim = kDemoSimVersion;
+    f.recordedWith = kDemoFileVersion;
+    f.world.type = DemoWorldSpec::Type::Scene;
+    f.world.slot = "a";
+    f.world.speed = 2.0;
+    f.dts = {0.01, 0.01, 0.01};
+    const std::string js = serializeDemoJson(f);
+    EXPECT_NE(js.find("\"speed\""), std::string::npos);
+    auto r = parseDemoJson(Json::parse(js).value());
+    ASSERT_TRUE(r.ok()) << r.error().describe();
+    EXPECT_DOUBLE_EQ(r->world.speed, 2.0);
+    f.world.speed = 1.0;
+    const std::string js1 = serializeDemoJson(f);
+    EXPECT_EQ(js1.find("\"speed\""), std::string::npos);
+    auto r1 = parseDemoJson(Json::parse(js1).value());
+    ASSERT_TRUE(r1.ok());
+    EXPECT_DOUBLE_EQ(r1->world.speed, 1.0);
+    // The 6-rung's serialize's twin's (the int's emit's the "6's" the
+    // shortest's round-trip's).
+    f.world.speed = 6.0;
+    const std::string js6 = serializeDemoJson(f);
+    EXPECT_NE(js6.find("\"speed\":6"), std::string::npos);
+    auto r6 = parseDemoJson(Json::parse(js6).value());
+    ASSERT_TRUE(r6.ok()) << r6.error().describe();
+    EXPECT_DOUBLE_EQ(r6->world.speed, 6.0);
 }

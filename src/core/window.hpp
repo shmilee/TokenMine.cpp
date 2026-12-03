@@ -38,6 +38,12 @@ public:
     // event queue); Window only manages context, swap and mode.
     void setRelativeMouseMode(bool enabled);
     bool relativeMouseMode() const;
+    // The runtime's swap-interval's override (the demo's speed > 1's
+    // hot loop's the pacing-only's face — the sim's untouched): the
+    // config's m_vsync's value's preserved (vsyncConfig's = the
+    // restore's twin).
+    void setSwapInterval(bool on);
+    bool vsyncConfig() const { return m_vsync; }
 
     // V3-26: the probe's window visibility (the --probe run's face). The
     // render-off replay needs the GL CONTEXT (the assets, the shaders and

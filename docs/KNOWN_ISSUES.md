@@ -723,6 +723,26 @@ V3-5 建筑族 stone_bricks·bricks + terracotta 染色 14 = 34→58；其余 =
   n=4 微标定（hh_dropopen_land.py）；其他落差（2 级/4 级）与方向
   （东/西/北落）未标定，RESID 表值不外推。消费该档前须新形 micro
   重测 + 重钉 RESID（R6/R7 门纪律不变）。
+ - **demo 变速阶梯 = pacing-only，破不了渲染上限**【v3.52.0 重拍批 ⑧，
+  门 247】— {0.5,1,2,3,4,6} 阶梯（dmo `speed` 字段 + `--demo-speed` +
+  滚轮梯）只减少等待帧/合并渲染（整数档 = 每渲染帧 N 个 sim 帧，N
+  捆绑），不减少渲染工作量：渲染瓶颈机（本机 BDW GT2，demo 真实负载
+  1280×720 vd80+雨+运动相机 = 11.5fps）6× 全片 17899f 持续实跑 =
+  13.6 sim-fps ≈ 22min（vsync-off 热循环持续节流态 PITS 473；短窗
+  1800f 外推 321 sim-fps ≈ 0.9min——双值报，勿以短窗当全片）；轻载机
+  6× 接近 60Hz×6 名义封顶。用户提速杠杆 = 自降 view_distance
+  （`config/config.json` 用户自调面，P32 永不代动）。speed 永不触 sim
+  （dts = 唯一时间源，6× 全片 save ≡ 1× p18x/p18v RAW EXACT = 命根判
+  据）；0.5× = render-hold 容量面（渲染瓶颈机物理不可行但构造安全）；
+  2× 保 vsync-off 热循环路径；触摸板滚轮 9 帧去抖（PITS 475）。
+ - **guide_palace S1 挖净时间相关异常（开放，PITS 476）**【门 247，
+  呈现修恢复轮首查】— 同帧同态（pose/yaw/hit 逐字节同：hit=0,54,-1
+  d=1.623104），LMB hold=1 射线命中执行但 creative instant-mine 的
+  break 不执行：夜态（scene time 0.25，pv14）成功 vs 晨态（time 0.68，
+  p17A）失败，唯一变量 = 场景起始昼夜 ⇒ 断块执行存在时间相关门（光照/
+  昼夜面嫌疑）。**当前树宫殿 demo（speed 6，17899f）带 S1 stray
+  (0,54,-1)**——修好前 v6h 内容（scene 0.68 手术 + 广角结尾）不得当
+  「全绿」交付；恢复轮先查 creative 即挖断块的昼夜/光照面门。
 
 ## 实机报障阴影缩尺（v3.12.0，门 202）
 

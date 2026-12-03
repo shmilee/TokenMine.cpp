@@ -50,6 +50,38 @@ _WALK_FD = math.exp(-K_WALK_DECEL * _WALK_DT)
 _WALK_EPS = 0.001      # the kVelocityStopEps's (player.hpp's)
 _WALK_COAST = 9        # the release's frames per leg: the up's frame's + the 8-f's settle's pause (the next leg's face frame = the 9th's, the W-up's)
 
+# THE FROM-REST CALIBRATION TABLE (the 12-03's palace v2's round-6's
+# probe's, the /tmp/opencode/calib_full.log's the 6-leg's ground truth's):
+# the _walk_hold_for's model's is calibrated on the CHAINED-COAST legs'
+# (the gate-226's 0.0005-m's, the entry-velocity's regime's) — the
+# FROM-REST legs' (the pin()'s velocity-zeroed's, the palace v2's
+# discipline's) the model's H's the 21-33 %'s OVER (the 1-m's leg's the
+# 1.55-m's measured's) + the 8-f's min hold's the 0.0001-m's (the ramp's
+# the 4-f's unmodeled's). The table = the hold's frames → the distance's
+# meters' from a full rest's (the 90-f's dwell's, the flat's, the 4.3
+# m/s's no sprint's):
+WALK_FROM_REST = {8: 0.456, 10: 0.585, 12: 0.717, 14: 0.852, 20: 1.267,
+                  30: 1.974}  # the calib's rests' verbatim's
+_WALK_CRUISE = (WALK_FROM_REST[30] - WALK_FROM_REST[20]) / 10.0  # the 0.0707 m/f's cruise slope's
+
+
+def rest_hold_walk(d):
+    """The hold's frames for a FROM-REST flat leg's distance d (the
+    table's interpolation's, the cruise's extrapolation's above 30-f's).
+    The caller's pass hold=rest_hold_walk(d) to walk_leg's — the model's
+    _walk_hold_for's the chained-regime's only's (the pin()'s the
+    velocity-zeroed's legs' the from-rest's, the palace v2's root ①'s
+    the twin's)."""
+    d = abs(d)
+    hs = sorted(WALK_FROM_REST)
+    if d <= WALK_FROM_REST[hs[0]]:
+        return hs[0]
+    for lo, hi in zip(hs, hs[1:]):
+        if d <= WALK_FROM_REST[hi]:
+            t = (d - WALK_FROM_REST[lo]) / (WALK_FROM_REST[hi] - WALK_FROM_REST[lo])
+            return int(round(lo + t * (hi - lo)))
+    return int(round(30 + (d - WALK_FROM_REST[30]) / _WALK_CRUISE))
+
 
 def _walk_dd(n, vx, vz, axis):
     """The n-f's W hold's + the 9-f's coast's (the game's per-frame's the
@@ -168,7 +200,7 @@ def _hint_text_ok(text):
 
 class Guide:
     def __init__(self, scene=None, seed=None, pos=(0.5, 54, 0.5),
-                 yaw=0.0, pitch=0.0, growth_speed=None):
+                 yaw=0.0, pitch=0.0, growth_speed=None, speed=None):
         assert (scene is None) != (seed is None), \
             "the world's spec: a scene name XOR a fresh seed"
         # V3-25: the scene's growth's pace (the dmo's world-spec's
@@ -176,9 +208,18 @@ class Guide:
         # world's own pace — every non-paced demo's bit-identity).
         assert scene is not None or growth_speed is None, \
             "the growth_speed's rides the scene's form only"
+        # gate 247: the scene's playback's pace (the dmo's world-spec's
+        # optional `speed`, the {0.5, 1, 2}'s closed vocabulary's the
+        # --demo-speed's ladder's twin; None = absent = the nominal's
+        # 60fps's pace — every non-2x demo's bit-identity).
+        assert scene is not None or speed is None, \
+            "the speed's rides the scene's form only"
+        assert speed is None or speed in (0.5, 1, 2, 3, 4, 6), \
+            "the speed's vocabulary's {0.5, 1, 2, 3, 4, 6}"
         self.scene = scene
         self.seed = seed
         self.growth_speed = growth_speed
+        self.speed = speed
         self.x, self.y, self.z = float(pos[0]), float(pos[1]), float(pos[2])
         self.yaw = float(yaw)
         self.pitch = float(pitch)
@@ -733,6 +774,8 @@ class Guide:
             world = {"type": "scene", "name": self.scene}
             if self.growth_speed is not None:
                 world["growth_speed"] = self.growth_speed
+            if self.speed is not None and self.speed != 1:
+                world["speed"] = self.speed
         else:
             world = {"type": "fresh", "seed": self.seed}
         doc = {"world": world,

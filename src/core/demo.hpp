@@ -129,7 +129,34 @@ using PanelClickResolver = std::function<
 // speed NEVER touches the simulation (the dts are the time source).
 inline constexpr double kDemoSpeedMin = 0.5;
 inline constexpr double kDemoSpeedDefault = 1.0;
-inline constexpr double kDemoSpeedMax = 2.0;
+inline constexpr double kDemoSpeedMax = 6.0;
+// The audience's wheel-ladder's closed set (0.5 -> 1 -> 2 -> 3 -> 4 -> 6
+// -> 0.5; gate 247: the 3/4/6's rungs's = the N-bundle's pacing's the
+// framesPerRender's below's).
+inline constexpr double kDemoSpeedRungs[6] = {0.5, 1.0, 2.0, 3.0, 4.0, 6.0};
+inline constexpr int kDemoSpeedRungCount = 6;
+// The N-bundle's pacing (gate 247): the integer's speed's {3, 4, 6}'s =
+// N's sim frames's per's render frame's (the render-bound's machine's the
+// 11.5fps's the 6x's ~69-sim-fps's the wall clock's halved's quad's the
+// twin's; the sim's per-frame's dt's the dmo's verbatim's the save's the
+// 1x's byte-level's twin's the probe's gate's enforces's). 0.5/1/2 = the
+// 1-frame's cycle's the bit-level's unchanged's (the 2x's = the hot
+// loop's the vsync-off's the existing's clause's).
+inline int demoFramesPerRender(double speed) {
+    return (speed == 3.0 || speed == 4.0 || speed == 6.0)
+               ? static_cast<int>(speed)
+               : 1;
+}
+// The audience's wheel's gesture's debounce (gate 247: the trackpad's
+// multi-finger's swipe's the 3-10 wheel's burst's the 1-2 sim frames's —
+// the whole's gesture's = 1 step): the min's sim-frame's gap between two
+// ACCEPTED speed steps (~150ms at the 60fps's nominal). The sim-frame's
+// basis (the gate-242's double-click's window's twin's discipline — the
+// wall clock's NEVER's).
+inline constexpr int kDemoWheelStepMinGap = 9;
+inline bool demoWheelStepAllowed(int frame, int lastStepFrame) {
+    return frame - lastStepFrame >= kDemoWheelStepMinGap;
+}
 
 // The replay's SYNTHETIC gamepad device's which (SDL ids are 1-based):
 // a demo's gamepad events reach the player's Input through the
@@ -188,6 +215,13 @@ struct DemoWorldSpec {
     // OPTIONAL `growth_speed` (1..8 strict); 1 = the world's own pace
     // (every other form / the absent key — the bit-level's belt).
     int growthSpeed = 1;
+    // gate 247 (the user's 12-02 ruling: the demo's 2x default): the
+    // playback's pace — the Scene-form's OPTIONAL `speed` (the
+    // {0.5, 1, 2}'s the --demo-speed's ladder's twin closed vocabulary);
+    // 1 = the nominal 60fps pace (absent = the bit-level belt — the old
+    // dmo's verbatim form). Pacing-only: the speed NEVER touches the
+    // simulation (the dts are the time source).
+    double speed = kDemoSpeedDefault;
 };
 
 // One recorded / authored input event: the demo frame index (0-based,
@@ -379,6 +413,9 @@ public:
     explicit DemoPlayer(const DemoFile& file);
     int frameCount() const { return static_cast<int>(m_file.dts.size()); }
     bool hasGamepadEvents() const { return m_file.hasGamepadEvents; }
+    // gate 247: the world-spec's speed (the replay's initial value —
+    // kDemoSpeedDefault = the absent's bit-level twin).
+    double worldSpeed() const { return m_file.world.speed; }
     // The frame's events, injected in file order. A frame without
     // events = zero calls (the no-op is structural). frame outside
     // [0, frameCount) is a caller bug (asserts). The panelClick's
