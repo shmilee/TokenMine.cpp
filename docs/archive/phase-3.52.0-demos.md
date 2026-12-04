@@ -338,10 +338,59 @@ PITS 455）/ 测量仪器偏差（PITS 449）/ picker ∩ 可创作性（PITS 45
   06_slidein_f6930，01-04 保留）；零 C++ / 场景 md5 133fbc55 未动 /
   3043 与 canary 维持。
 
+## ⑨ guide_materials v2（门 249，12-03/04：宫殿 v2 范式重做——场景 = 完整参考，demo = 最后部分）
+
+- **规格**：场景 = 7 biome 床（allium/wood/cactus/snow/iron_ore/wool/
+  glowstone，x9..21 交替 z−15/−13）+ 标本墙（stone_bricks x11..17 ×
+  y54..56 × z−8，21 格）+ 7 槽 air (11..17,55,−7)；demo = 7 循环（破 1
+  件 → 磁吸 → 上墙，列 1:1）+ 结尾（完工墙第三人称缓巡 + 近景静止 +
+  「收集成了」）；SURVIVAL + 木镐 h0；真实挖掘时长（1.5×H/speed，错工
+  具 ×0.1——裸手挖非 fast 族 + 镐只挖 fast 族 = PITS 484）。
+- **probe 谱系（mm2a→mm2j 八轮）**：mm2a/b/c 走位根因族（via 贴墙/正交
+  腿干扰/凸起）→ mm2c 部分收敛（1/7 破 1/7 上墙）→ **mm2d 死腿定性 =
+  场景无 journal 格 = worldgen 默认非 air**（PITS 483：走道显式 carve，
+  场景 v2.1.1 md5 9186c948）+ 挖掘时长错（PITS 484）→ mm2e（wleg 诚实
+  重同步 = 证伪，PITS 485①：rest 移位 0.1-0.48-m 杀收敛）→ mm2f（旧
+  wleg 回 + 西廊 10.5：5/7 破 + 2/7 对位 + 转向 clamp 1.2-rad 错向腿
+  根 = PITS 486③）→ mm2g（6/7 破 + 4/7 对位 + **iron_ore drops =
+  iron_ingot 规格矛盾** = PITS 486①）→ **用户裁 (c) 合并案**：场景
+  v2.2 slot 5 预置 iron_ore 块（md5 1c0bcfe6）+ L5 手持 ingot 展示拍
+  （不放置）+ 教学点「矿石变锭」并排 + 动态选槽（PITS 486②：pickup 恒
+  落首空——L1-4 '2'/L6 '3'/L7 '3'）→ mm2h/mm2i（6/7：L7 '4' 选空索
+  引静默门）→ **mm2j 全绿**。
+- **终态（mm2j，13912-f 03:51）**：7/7 槽 material-exact（6 放置 + 1
+  预置）+ 7/7 床破 + 墙 21 完好 + 平台零误破 + 零 stray + 零实体 +
+  0 ERROR + iron_ingot 手持 + time 逐位 0.6364444444445723；save 三连
+  A/B/C（6×）+ D（--demo-speed 1）+ probe = **五向 RAW 字节恒等 51451
+  B**（6×≡1× 最强形）；空闲审计 463 张 0 同态段（户外日恒动；1 张
+  f60 平帧 = Mesa 读回竞态 PITS 411⑥ 族排除）；3043/3043 + 构建零警
+  告（零 C++ 内容相位）+ --list-demos 交叉检 OK（index 行手术格式保真
+  单行）。
+- **走位终定**：via 西廊 x10.0（墙余量 0.45-m）+ face_to 拆分预转
+  （Δ>1.1-rad）+ 挖掘 stance zb+1.4（磁吸 1.03-m 域内 + 床列 flush 夹
+  北漂）+ 瞄点 ON 床面 (xb+0.5, 54.5, zb+1.0)（t≈1 = 漂移 1×）+ z 末段
+  0.5-m 收口 + 上墙 z 0.5-m 收口 + x 二段（中点 + 末 1-m）+ 上墙瞄点
+  列中心 (xs+0.5, 55.3, −7.0)（槽面 cross 余量保上一槽 clip 净）+ RMB
+  hold=3-f（边沿 1 次 + 抖动吸收）；绕行行 z−12.2（整 chunk 消微残差
+  断言）。
+- **开场/结尾定案（用户裁）**：aerial 升空砍（SURVIVAL 支结构性不可
+  达——双击 Space 飞行硬面，PITS 485⑤；螺旋台阶留日后）；P0 环扫/走位
+  全砍 = 静止 60-f 全貌（初始姿 yaw 0 = 床排 13-m 正面 + 墙 6.5-m 同
+  框）；结尾 = 完工墙 close 80-f + C 135° 缓巡 + 近景 re-aim + 「收集
+  成了」+ 5-s 静止尾 + 240-f 扩展。
+- **交图**：opencode-sessions/materials_v2_preview/ 5 张（01 开场全貌
+  f90 / 02 木破 f2520 / 03 铁展示 ingot f8310 / 04 上墙 glowstone
+  f13020 / 05 完工墙近景 f13620）。
+- **落树**：guide_materials.dmo 覆盖（62ea15d8 = timeline dmo）+
+  scene v2.2（1c0bcfe6）+ index length 13912；fly_toggles 缺位（零飞
+  行 = 无 patcher，格式纪律）；timeline 对（guide_materials_timeline.
+  json/.dmo = 482800c6/62ea15d8）；PITS 483-486。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
 - 逐支提交（验收后单独 commit，永不 `git add -A`，config 不入库）。
-- 重拍批 ①–⑧ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
-  重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；后续新 demo
+- 重拍批 ①–⑨ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
+  重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
+  materials v2 场景参考范式重做 + (c) 合并案，门 249；后续新 demo
   走 `docs/V3-26-BUILD-AUTHORING-ARCHITECTURE.md` 底座，不重造工具链）。
