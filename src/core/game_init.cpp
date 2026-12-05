@@ -3602,6 +3602,21 @@ void Game::runDemoReplay() {
         MC_LOG_INFO("Demo replay speed (the --demo-speed's CLI seam): " +
                     demoSpeedLabel(m_demoSpeed));
     }
+    // gate 250: the scene's mob spawn's pin (the `mobs`'s strict
+    // bool's the growth_speed's twin's): present = the replay's
+    // SESSION's mobs.enabled's override (the night-window's hostile's
+    // spawn's the demo's player's kill's the rv1's gate's catch).
+    // The spawn's gate's only's (the mobsEnabled's twin's — all's
+    // three's dimensions's), the save's face's untouched's (the flag's
+    // not's saved's); absent = the config's value's verbatim's (the
+    // old's dmo's belt's).
+    if (m_args.demoFile->world.mobsPresent) {
+        m_mobs.mobsEnabled = m_args.demoFile->world.mobs;
+        m_nether.mobs.mobsEnabled = m_mobs.mobsEnabled;
+        m_end.mobs.mobsEnabled = m_mobs.mobsEnabled;
+        MC_LOG_INFO("Demo replay mobs pin (the dmo's world-spec's field): " +
+                    std::string(m_mobs.mobsEnabled ? "on" : "off"));
+    }
     // gate 247 (the user's 12-02 ruling: the demo's 2x default): the
     // dmo's world-spec's speed's field (the scene's form's the
     // optional's — the growth_speed's twin's): the replay's INITIAL

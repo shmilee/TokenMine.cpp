@@ -253,6 +253,25 @@ Result<DemoWorldSpec> parseWorldSpec(const Json& world) {
             }
             spec.speed = sv;
         }
+        // gate 250 (the river v2's night window's: the hostile spawn's
+        // off-script's the death's the rv1's gate catch): the demo's
+        // MOB SPAWN's pin — the optional `mobs` (a strict bool):
+        // present = the replay session's mobs.enabled's override (the
+        // config's independence's the determinism's twin's belt),
+        // absent = the session's config's value (the bit-level's — the
+        // old's dmo's the verbatim's form's). Session-scoped: the
+        // spawn's gate's only's (the mobsEnabled's twin's), the
+        // save's the face's untouched's.
+        const Json* mobs = world.find("mobs");
+        if (mobs != nullptr) {
+            if (!mobs->isBool()) {
+                return MC_FAIL("demo world (scene): 'mobs' must be a "
+                               "boolean (the replay's mob spawn's pin — "
+                               "true = the config's on's, false = off)");
+            }
+            spec.mobsPresent = true;
+            spec.mobs = mobs->asBool();
+        }
         // The closed's set's belt (the memberCount's raw's count's the
         // 4th's unknown's key's the gate-247's test-catch — the
         // growth_speed's the pre-'speed's 3-key's count's the same's
@@ -260,11 +279,12 @@ Result<DemoWorldSpec> parseWorldSpec(const Json& world) {
         for (const auto& kv : world.members()) {
             const std::string& key = kv.first;
             if (key != "type" && key != "name" &&
-                key != "growth_speed" && key != "speed") {
+                key != "growth_speed" && key != "speed" &&
+                key != "mobs") {
                 return MC_FAIL("demo world (scene) must have the keys "
                                "'type', 'name' and the optional "
-                               "'growth_speed'/'speed' only (the unknown "
-                               "key's '" + key + "')");
+                               "'growth_speed'/'speed'/'mobs' only (the "
+                               "unknown key's '" + key + "')");
             }
         }
     } else {
@@ -692,6 +712,12 @@ std::string serializeDemoJson(const DemoFile& file) {
         // dmo's the verbatim's serialize's twin)).
         if (file.world.speed != kDemoSpeedDefault) {
             world["speed"] = Json(file.world.speed);
+        }
+        // gate 250: the scene's mob spawn's pin (the optional's key —
+        // the absent's form when not pinned (the config's value's
+        // belt: the old's dmo's the verbatim's serialize's twin)).
+        if (file.world.mobsPresent) {
+            world["mobs"] = Json(file.world.mobs);
         }
     }
     root["world"] = std::move(world);

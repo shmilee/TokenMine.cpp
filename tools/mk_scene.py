@@ -199,11 +199,20 @@ def main():
     cfg = cfg if os.path.isabs(cfg) else os.path.join(ROOT, cfg)
 
     # 1) the base world (the fresh run, no input).
-    base = os.path.join(ROOT, 'data', 'saves', TMP_SLOT + '.json')
     subprocess.run(
         [BIN, '--config', cfg, '--frames', str(spec.get('base_frames', 90)),
          '--new', '--save', TMP_SLOT],
         cwd=ROOT, check=True, capture_output=True)
+    # V3-18 (gate 250's repair): the write's the new form's
+    # (.json.gz) — the read's the two-stage's find's AFTER the run's
+    # (the game's slotReadPath's twin: the .json.gz's first, the
+    # legacy's .json's after — the pre-run's probe's would hit a
+    # STALE's slot's the false's PASS's the twin's). The 0b45caf-era's
+    # single form's = the v3.42's rename's the missed face (the
+    # base's the FileNotFoundError's).
+    base = os.path.join(ROOT, 'data', 'saves', TMP_SLOT + '.json.gz')
+    if not os.path.exists(base):
+        base = os.path.join(ROOT, 'data', 'saves', TMP_SLOT + '.json')
     doc = load_save(base)
 
     # 2) the mutations.

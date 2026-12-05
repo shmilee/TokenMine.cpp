@@ -222,6 +222,17 @@ struct DemoWorldSpec {
     // dmo's verbatim form). Pacing-only: the speed NEVER touches the
     // simulation (the dts are the time source).
     double speed = kDemoSpeedDefault;
+    // gate 250 (the river v2's night window's: the hostile spawn's
+    // off-script's the death's the rv1's gate catch): the demo's MOB
+    // SPAWN's pin — the Scene-form's OPTIONAL `mobs` (a strict bool):
+    // present = the replay SESSION's mobs.enabled's override (the
+    // config's INDEPENDENCE: the demo's determinism never rides the
+    // user's config), absent = the session's config's value (the
+    // bit-level belt — the old dmo's verbatim form). Session-scoped:
+    // the spawn gate only (mobsEnabled's twin), the save's face is
+    // untouched.
+    bool mobsPresent = false;
+    bool mobs = true;
 };
 
 // One recorded / authored input event: the demo frame index (0-based,

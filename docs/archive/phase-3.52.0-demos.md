@@ -386,11 +386,73 @@ PITS 455）/ 测量仪器偏差（PITS 449）/ picker ∩ 可创作性（PITS 45
   行 = 无 patcher，格式纪律）；timeline 对（guide_materials_timeline.
   json/.dmo = 482800c6/62ea15d8）；PITS 483-486。
 
+## ⑩ guide_river 重拍（门 250，12-05：场景参考范式——西半预挖 + 裸手东 7 格 + 夜窗 + bookend）
+
+19841f（5:30，v3.37.0 16f 首版）→ **9635f（2:40）**——用户 12-05 裁定
+(b) + time 0.6 黄昏→夜 + **mobs pin**（rv1 门内捕获：夜窗 4 僵尸围攻
+杀 demo 玩家 = config 域 hostile 生成 dmo 不可表达 → 新 C++ 面）：
+
+- **场景 v2 = 完整参考**（gen_guide_river_v2.py → spec → mk_scene →
+  .json.gz，md5 8e218390 幂等 ×2）：西半水沟 8 格预挖（x2..x9 y53 z-7
+  → air）+ 营火 LIT (10,53,-7)（cross 非实体 = 踏过 + 水力凹口）+ 池
+  4×4 十六源 1-deep 密封（x18..21 z-13..-10，v1 的 1-deep 律）+ dirt
+  表层（裸手 0.75-s 挖掘面）+ SURVIVAL + P0 (1.5,54,-4.5) yaw -π/2
+  pitch -0.25 朝东；v1→v2 字节手术（gen_river_v2_scene.py one-shot，
+  恰好 11 面 diff 验证）+ **mk_scene 基线输入 .json.gz 漏改面修**
+  （V3-18 漏改，PITS 487①）。
+- **dmo `mobs` 严格 bool**（growth_speed/speed 先例逐字）：scene 形
+  only、absent = 位级、present = 会话覆写（m_mobs + nether/end 双子
+  三处，仅 spawn 门，零 format）+ MobsPinWorldSpec parse/拒收族/
+  round-trip 单测——**本支 = 带 C++ 的内容相位**（3044/3044，+1）。
+- **16 拍**（测量驱动：编译器生成全部瞄点/站位/走位，游戏当预言机
+  --probe 逐拍 re-pin，不看像素）：P0 静止 1.5-s 全貌 → 入沟 → 沟底
+  行走踏营火 → 裸手挖东 7 格 x11..x17（真时长 + 磁吸）→ 上东堤 →
+  舀 1 (18,53,-13) → 倒水 W (2,53,-7)【营火熄灭 T0+22 律 verbatim】
+  → 观西坡级联 8→1 → 舀 2 (18,53,-12) → 倒水 E (17,53,-7) → 观东坡
+  8→2（V 形合拢）→ 火把 (14,54,-5) 水火对比 → **17-m 1-deep 趟水横
+  渡**【脚 y54 = 水面 = 平台齐，走速 0.071-m/f 非游速——PITS 487③】
+  → 第三人称双行巡视【北行 z-4.76 俯瞰全沟 / 南行 z-8.52 观池，东端
+  21.26 = 平台缘 2.2-m margin PITS 418 族】→ **bookend：x1 干路直走
+  回 P0**【x1 未挖 = 结构性干路不经沟】yaw -π/2 pitch -0.25 = 开场
+  视点，5-s 静止尾 + finished dwell；11 提示全 471 字形表内。
+- **终态钉**（rv15 + S2 双臂逐字）：沟水 [8,7,6,5,4,3,2,1,营火,
+  2,3,4,5,6,7,8] 对称 V + 池 14 源 + 2 痕（x18 列）+ 火把 (14,54,-5)
+  + 营火 ext + 玩家 P0 ±5cm (1.525,-4.545) yaw ≡ -π/2 + hp20 +
+  dirt×7 + 空桶 + 实体 0 + fires [] + y54 零溢水 + time 0.8676。
+- **门 250 全 PASS**：3044/3044（含 MobsPinWorldSpec）+ **五向 RAW
+  字节恒等**（A/B/C 6× + D --demo-speed 1 + rv15 probe，vd24，214302
+  B = 6×≡1× 最强形）+ **S2 双臂（vd80 默认 config = mobs pin E2E
+  首考）**：save RAW EXACT（1635332 B）+ savenorm EXACT + 实体 0
+  【config mobs ON × pin false】+ 截图 289/321 RAW + 32 = 读回相位
+  竞态【PITS 411⑥ 扩展：N 捆绑 6× + vd80 下运动窗竞态 ~10%，
+  B(9630)≡A(9570) 60-f 相位实例 = 仅太阳差，世界态零 diff 由 save
+  权威】+ 空闲审计双臂 PASS（321 张 max interior 静帧 0f——户外太
+  阳恒动）+ **canary 4 矩阵**：新 a==b RAW ×4 + 跨树（tm_river_old
+  8adff8f）savenorm EXACT ×4 + 跨树 RAW EXACT ×4【mobs pin absent
+  = 位级结构免疫】+ **S1 ≡ base20 247963 B ×2 RAW EXACT**【banner
+  3.52.0 不变免重锚】+ 性能 A/B 同档【OW 900f：upd med
+  0.703/0.737/0.743 vs 0.698/0.761/0.730 median 交错 + render
+  0.86-0.97 同档 + swap 14.7-14.8 同档 + changesApplied 9/2/1 vs
+  9/3/1 real-dt 域 + 跨树终档 savenorm EXACT】+ --list-demos 交叉检
+  OK（9635f 02:40）。
+- **门内捕获 PITS 487 九坑**：① mk_scene .json.gz 漏改面 ② 夜窗
+  mobs → dmo mobs pin 新面 ③ 1-deep 沟水 = 走速非游速 ④ honest-
+  track 轴翻转 = 180° 前转 + 反向推进【explicit-hold leg 后必 pin
+  诚实重锚】⑤ canPlaceAt 自重叠静默拒收【torch rv13 库存不变零日
+  志 = 门盲点】⑥ 顶面中心 aim = 站位无关【t≡1.0，格边距四向 0.5-m】
+  ⑦ 边缘起步效率 53% ⑧ chunk GAP 边界损失 0.3-0.9-m/边界（不系
+  统）⑨ probe config vd24 = 迭代面非正式门。
+- **交图**：opencode-sessions/river_v2_preview/fullres/ 9 张（01 开场
+  P0 黄昏全貌 f90 / 02 裸手挖 f660 / 03 西坡级联 f3450 / 04 舀 2
+  f4980 / 05 东坡 V 形 f5610 / 06 火把水火 f6600 / 07 趟水 f7020 /
+  08 巡视 f7710 / 09 bookend 终帧 f9630——六张目检实证）。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
 - 逐支提交（验收后单独 commit，永不 `git add -A`，config 不入库）。
-- 重拍批 ①–⑨ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
+- 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
-  materials v2 场景参考范式重做 + (c) 合并案，门 249；后续新 demo
+  materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river
+  场景参考范式 + mobs pin 首个带 C++ 内容相位，门 250；后续新 demo
   走 `docs/V3-26-BUILD-AUTHORING-ARCHITECTURE.md` 底座，不重造工具链）。

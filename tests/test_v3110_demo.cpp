@@ -2111,3 +2111,85 @@ TEST(V325Demo, SpeedSerializeRoundTrip) {
     ASSERT_TRUE(r6.ok()) << r6.error().describe();
     EXPECT_DOUBLE_EQ(r6->world.speed, 6.0);
 }
+
+TEST(V325Demo, MobsPinWorldSpec) {
+    // gate 250: the scene's mob spawn's pin (the `mobs`'s strict
+    // bool's the growth_speed's twin's): the parse's faces + the
+    // round-trip's + the absent's verbatim's belt.
+    auto parseWorld = [](const std::string& worldJson) {
+        const std::string root =
+            std::string(R"({"version": "v", "world": )") + worldJson +
+            R"(, "dts": [0.01], "events": []})";
+        return parseDemoJson(Json::parse(root).value());
+    };
+    {
+        // The absent's = the config's value's (the mobsPresent's
+        // false's the old's dmo's the verbatim's belt).
+        auto r = parseWorld(R"({"type": "scene", "name": "a"})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_FALSE(r->world.mobsPresent);
+    }
+    {
+        auto r = parseWorld(R"({"type": "scene", "name": "a", "mobs": false})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_TRUE(r->world.mobsPresent);
+        EXPECT_FALSE(r->world.mobs);
+    }
+    {
+        auto r = parseWorld(R"({"type": "scene", "name": "a", "mobs": true})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_TRUE(r->world.mobsPresent);
+        EXPECT_TRUE(r->world.mobs);
+    }
+    {
+        // The co-exist's (the speed's + the growth's speed's + the
+        // mobs' the 5-key's legal's the closed's set's).
+        auto r = parseWorld(R"({"type": "scene", "name": "a", "growth_speed": 2, "speed": 2, "mobs": false})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_FALSE(r->world.mobs);
+    }
+    {
+        // The fresh's / the save's forms' no mobs (the scene's face
+        // only's the memberCount's exact's named's reject's the
+        // growth_speed's twin's).
+        auto r = parseWorld(R"({"type": "fresh", "seed": 7, "mobs": false})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("exactly"), std::string::npos);
+        r = parseWorld(R"({"type": "save", "slot": "s1", "mobs": false})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("exactly"), std::string::npos);
+    }
+    for (const char* bad :
+         {R"({"type": "scene", "name": "a", "mobs": 1})",
+          R"({"type": "scene", "name": "a", "mobs": "false"})",
+          R"({"type": "scene", "name": "a", "mobs": null})"}) {
+        auto r = parseWorld(bad);
+        ASSERT_FALSE(r.ok()) << bad;
+        EXPECT_NE(r.error().message.find("boolean"), std::string::npos)
+            << bad;
+    }
+    {
+        // The serialize's round-trip's (the false's emit's) + the
+        // absent's the no-key's verbatim's (the old's dmo's belt).
+        DemoFile f;
+        f.sim = kDemoSimVersion;
+        f.recordedWith = kDemoFileVersion;
+        f.world.type = DemoWorldSpec::Type::Scene;
+        f.world.slot = "a";
+        f.world.mobsPresent = true;
+        f.world.mobs = false;
+        f.dts = {0.01, 0.01, 0.01};
+        const std::string js = serializeDemoJson(f);
+        EXPECT_NE(js.find("\"mobs\":false"), std::string::npos);
+        auto r = parseDemoJson(Json::parse(js).value());
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_TRUE(r->world.mobsPresent);
+        EXPECT_FALSE(r->world.mobs);
+        f.world.mobsPresent = false;
+        const std::string js1 = serializeDemoJson(f);
+        EXPECT_EQ(js1.find("\"mobs\""), std::string::npos);
+        auto r1 = parseDemoJson(Json::parse(js1).value());
+        ASSERT_TRUE(r1.ok());
+        EXPECT_FALSE(r1->world.mobsPresent);
+    }
+}

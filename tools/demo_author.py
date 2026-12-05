@@ -200,7 +200,8 @@ def _hint_text_ok(text):
 
 class Guide:
     def __init__(self, scene=None, seed=None, pos=(0.5, 54, 0.5),
-                 yaw=0.0, pitch=0.0, growth_speed=None, speed=None):
+                 yaw=0.0, pitch=0.0, growth_speed=None, speed=None,
+                 mobs=None):
         assert (scene is None) != (seed is None), \
             "the world's spec: a scene name XOR a fresh seed"
         # V3-25: the scene's growth's pace (the dmo's world-spec's
@@ -216,10 +217,20 @@ class Guide:
             "the speed's rides the scene's form only"
         assert speed is None or speed in (0.5, 1, 2, 3, 4, 6), \
             "the speed's vocabulary's {0.5, 1, 2, 3, 4, 6}"
+        # gate 250: the scene's mob spawn's pin (the dmo's world-spec's
+        # optional `mobs`, a strict bool; None = absent = the
+        # session's config's value — every non-pinned demo's
+        # bit-identity; False = the night-window's demo's
+        # config-independence's the determinism's twin's belt).
+        assert scene is not None or mobs is None, \
+            "the mobs' pin rides the scene's form only"
+        assert mobs is None or isinstance(mobs, bool), \
+            "the mobs' pin is a bool (True/False)"
         self.scene = scene
         self.seed = seed
         self.growth_speed = growth_speed
         self.speed = speed
+        self.mobs = mobs
         self.x, self.y, self.z = float(pos[0]), float(pos[1]), float(pos[2])
         self.yaw = float(yaw)
         self.pitch = float(pitch)
@@ -776,6 +787,8 @@ class Guide:
                 world["growth_speed"] = self.growth_speed
             if self.speed is not None and self.speed != 1:
                 world["speed"] = self.speed
+            if self.mobs is not None:
+                world["mobs"] = self.mobs
         else:
             world = {"type": "fresh", "seed": self.seed}
         doc = {"world": world,
