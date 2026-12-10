@@ -188,7 +188,7 @@ f += 20
 f = g.look_point(f, 19.5, 53.5, -12.5)
 f += 20
 g.click(f, "right")
-f += 120
+f += 60
 
 # -- s7 the pour's W (the rv4's MEASURED's the route's verbatim's: the
 #    north's 6-m's the trench's row's + the west's 15-m's + the jog's) --
@@ -211,7 +211,7 @@ f = g.look_point(f, 2.3, 53.05, -6.5)     # the RV8's re-derived's
 f += 25
 g.click(f, "right")
 F_POUR_W = g.cursor
-f += 120
+f += 90
 # the campfire's out's law's (the v1's probe A's verbatim's):
 T0 = F_POUR_W + ((3 - F_POUR_W % 3) % 3)
 CAMPFIRE_OUT = T0 + 22
@@ -223,7 +223,7 @@ f = g.look_point(f, 7.5, 53.5, -6.5)
 f += 15
 g.hint(f, "水来了")
 g.sweep_gradual(f, 240, 1.05)
-f += 240 + 300
+f += 240 + 60
 
 # -- s9 the scoop's 2 (the rv6's MEASURED's the jog-back's the -5.73's
 #    the bank's row's + the east's 15.8-m's the split's the comp-less's) --
@@ -232,18 +232,24 @@ f += 15
 g.tap(f, "c")
 f += 20
 f = xleg(f, 1.6, hold=14)            # the jog-back's x's (the 0.7-m's
-pin(1.6, 54.0, -7.03)                 # the rv10's 0.22-m's the 14-f's)
+pin(1.53, 54.0, -7.39)          # the rv16's MEASURED's
                                      # full-support's bank's x1's column's)
 f = zleg(f, -5.5, ty=54, hold=27)    # the jog-back's z's (the 1.5-m's the
-pin(1.6, 54.0, -5.5)                  # the bank's row's the DRY's)
+pin(1.53, 54.0, -5.63)          # the rv16's MEASURED's
 f = face_to(f, YAW_E)                 # the rv11's 14.73-m's the 226-f's
 f = g.walk_leg(f, 17.8, g.z, face=YAW_E, hold=229)
 f += GAP + DRAIN
-pin(17.55, 54.0, -5.27)           # the 229-f's the 16-m's the)
+pin(17.76, 54.0, -5.62)      # the rv16's MEASURED's
                                    # 2-boundary's loss's the scoop2's miss's
                                    # the root's fix's)
-f = zleg(f, -11.5, ty=54, hold=105) # the 6.2-m's south's (the rv11's
-pin(17.55, 54.0, -11.5)           # the 6.92-m's the -10-f's prior's)
+f = zleg(f, -6.1, ty=54, hold=8)    # the hop 1's (the row's entry's the fall's in the DRAIN's)
+pin(17.76, 54.0, -6.1)               # the z-6's bank's the 0.4-m's in's)
+f = zleg(f, -6.6, ty=53, hold=8)    # the hop 2's (the FLOOR's y53's the fall's DONE's)
+pin(17.76, 53.0, -6.6)
+f = zleg(f, -7.05, ty=53, hold=8)   # the hop 3's (the row's exit's the step-up's)
+pin(17.76, 54.0, -7.05)
+f = zleg(f, -11.75, ty=54, hold=68) # the 4.7-m's leg D's (the DRY's z-8..-12's x17's)
+pin(17.76, 54.0, -11.75)            # the scoop2's stand's the rv22's LOCKED's)
 g.hint(f, "舀起一桶水")
 f += 20
 f = g.look_point(f, 18.5, 53.5, -11.5)   # the RV8's re-derived's (the
@@ -253,45 +259,53 @@ f = g.look_point(f, 18.5, 53.5, -11.5)   # the RV8's re-derived's (the
                                           # column's the twin's)
 f += 20
 g.click(f, "right")
-f += 120
+f += 60
 
 # -- s10 the pour's E (the rv7's MEASURED's the -11.8's start's the
 #    north's the 5.3-m's the rv7's 0.067-m/f's + the step-up's) ---------
-f = zleg(f, -6.3, ty=53, hold=93)
-pin(17.8, 53.0, -6.03)          # the rv13's MEASURED's the -0.27's
-                                   # the air's the floor's y53's)
-f = xleg(f, 18.5, ty=54, hold=14)  # the 0.95-m's east's (the step-up's
-pin(18.5, 54.0, -6.03)             # the pour-E's row's the rv14's)
+f = zleg(f, -8.55, ty=54, hold=44)  # the 3.2-m's north's leg A's (the DRY's z-9..-11's)
+pin(17.76, 54.0, -8.55)
+f = zleg(f, -7.0, ty=54, hold=20)   # the 1.5-m's leg B's (the row's entry's at the END's)
+pin(17.76, 54.0, -6.98)
+f = zleg(f, -6.5, ty=53, hold=8)    # the hop 1's (the floor's y53's the fall's done's)
+pin(17.76, 53.0, -6.5)
+f = zleg(f, -6.05, ty=53, hold=8)   # the hop 2's (the row's exit's the step-up's)
+pin(17.76, 54.0, -6.05)
+f = xleg(f, 18.5, ty=54, hold=14)   # the 0.74-m's east's (the embankment's (18,53,-7)'s solid's)
+pin(18.5, 54.0, -6.05)
+f = zleg(f, -6.6, ty=54, hold=8)    # the 0.5-m's south's (the pour's STAND's the window's center's)
+pin(18.5, 54.0, -6.7)               # the window's [-7.05,-5.95]'s the rv23's)
 g.hint(f, "倒水")
 f += 20
-f = g.look_point(f, 17.6, 53.05, -6.3)   # the STRAIGHT-DOWN's (the
+f = g.look_point(f, 17.6, 53.05, -6.7)
                                           # crossing's x's the 17.23's the
                                           # band's the z's the 1-m's the
                                           # rv9's the in-trench's root's)
 f += 25
 g.click(f, "right")
-f += 240                          # the cascade's dwell's (the v1's twin's)
+f += 120
 
 # -- s11 the watch's E ----------------------------------------------------
 f = g.look_point(f, 12.5, 53.5, -6.5)
 f += 15
 g.hint(f, "水来了")
 g.sweep_gradual(f, 240, 1.05)
-f += 240 + 300
+f += 240 + 60
 
 # -- s12 the torch's (the rv7's MEASURED's the -1.6's the stand's the
 #    band's the [-2.1,-1.1)'s the verbatim's + the v1's aim's point's) --
 g.select(f, 2)
 f += 20
-f = wleg(f, 14.5, None)            # 4-m's west's (the)
-pin(14.5, 54.0, -6.03)           # the pour-E's row's the torch's STAND's)
+f = face_to(f, YAW_W)               # the rv16's 1.67-m's drift's fix's
+f = wleg(f, 14.5, None)            # 4-m's west's (the rv15's form's)
+pin(14.5, 54.0, -6.7)
 g.at(f + 20)
 g.hint(f, "火把不怕水")
 f += 20
 f = g.look_point(f, 14.5, 54.0, -4.5)    # the top-face's CENTER's aim's (the
 f += 20                                    # stand's the -1.6's the cell's
 g.click(f, "right")                         # the (14,53,-5)'s the v1's
-f += 120                                     # torch's the (14,54,-5)'s)
+f += 60
 g.select(f, 1)
 f += 20
 
@@ -299,8 +313,8 @@ f += 20
 #    the v1's probe B's pinned's holds's the 15/252/space25/30's) ------
 g.hint(f, "过河")
 f += 15
-f = wleg(f, 18.5, None)            # 4-m's east's (the bank's row's the
-pin(18.5, 54.0, -6.03)             # the ENTRY's the rv13's MEASURED's)
+f = wleg(f, 18.5, None)            # 4-m's east's (the rv15's form's the
+pin(18.5, 54.0, -6.7)
 f = g.face_gradual(f, math.pi / 2)
 f += 15
 sx = g.x - 1.0
@@ -308,8 +322,8 @@ f = g.walk_leg(f, sx, g.z, y=53, hold=15)   # the step-in's the water's
 f += 10
 
 f = g.walk_leg(f, 1.4, g.z, y=53, hold=227)  # the 16-m's WADE's the SINGLE's (the
-f += 60
-pin(1.4, 54.0, -6.17)              # the rv13's MEASURED's the row's z's
+f += 30
+pin(1.4, 54.0, -6.7)
                                    # the rv8's the -6.5's the prior's
 
 # -- s14 the third person's the 2-row's patrol (the rv7's MEASURED's the
@@ -317,22 +331,22 @@ pin(1.4, 54.0, -6.17)              # the rv13's MEASURED's the row's z's
 g.tap(f, "c")
 f += 25
 f = zleg(f, -5.2, ty=54, hold=20)
-pin(1.5, 54.0, -4.76)
+pin(1.4, 54.0, -5.4)
 f = face_to(f, YAW_E)
 f = g.walk_leg(f, 21.5, g.z, face=YAW_E, hold=278)
-pin(21.26, 54.0, -4.76)
+pin(21.4, 54.0, -5.4)
 f = g.look_point(f, 9.5, 53.0, -6.5)
 f += 15
 g.sweep_gradual(f, 240, 1.6)
 f += 240
-f = zleg(f, -9.0, ty=54, hold=55)
-pin(21.26, 54.0, -8.52)            # the rv14's MEASURED's the -0.48's
+f = zleg(f, -8.4, ty=54, hold=46)
+pin(21.4, 54.0, -8.4)
 f = face_to(f, YAW_W)
 f = g.walk_leg(f, 12.5, g.z, face=YAW_W, hold=128)
-pin(12.3, 54.0, -8.52)
+pin(12.4, 54.0, -8.4)
 f = face_to(f, YAW_W)
-f = g.walk_leg(f, 1.5, g.z, face=YAW_W, hold=152)
-pin(1.5, 54.0, -8.52)
+f = g.walk_leg(f, 1.4, g.z, face=YAW_W, hold=150)
+pin(1.4, 54.0, -8.4)
 f = g.look_point(f, 15.5, 53.5, -11.0)
 f += 15
 g.sweep_gradual(f, 240, 1.6)
@@ -344,7 +358,7 @@ f += 20
 g.tap(f, "c")
 f += 15
 f = zleg(f, -4.5, ty=54, hold=58)
-pin(1.5, 54.0, -4.5)   # the P0's z's the rv15's 4.0-m's)
+pin(1.4, 54.0, -4.5)
 f = face_to(f, -math.pi / 2)
 ax = 1.5 + 5.0 * math.cos(0.25)
 ay = 54.0 + 1.62 - 5.0 * math.sin(0.25)
@@ -358,5 +372,5 @@ g.at(f + 240)                     # the finished's dwell's (the sim's
 here = os.path.dirname(os.path.abspath(__file__))
 g.dump(os.path.join(here, "..", "..", "assets", "demos",
                     "guide_river_timeline.json"))
-print(f"guide_river v2 rv15: {g.cursor}f = {g.cursor // 3600}:{(g.cursor % 3600) // 60:02d} "
+print(f"guide_river v2 rv24: {g.cursor}f = {g.cursor // 3600}:{(g.cursor % 3600) // 60:02d} "
       f"| F_POUR_W {F_POUR_W} | campfire_out {CAMPFIRE_OUT}")
