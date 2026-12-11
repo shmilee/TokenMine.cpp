@@ -476,6 +476,83 @@ PITS 455）/ 测量仪器偏差（PITS 449）/ picker ∩ 可创作性（PITS 45
   005640/006240/007050/007800/009210）。零 C++ / 零 format / banner
   3.52.0 不变 / 3044 不破。
 
+## ⑪ guide_night 黑夜历险 v2（门 251，12-11：场景参考范式 + 全预置 + 短夜 150s + 场景 seed 采纳）
+
+18301f（5:03，v3.38.0 16g 首版）→ **4800f（1:20）**——用户 12-11 定案
+（全预置 + day_length 150s）+ 无效时间审计（timeline 无事件 gap >3s =
+11532f = **192s，占 63%**：黎明静止 pad 57s + E 面板展示 25s + 站桩 20s +
+sweep 静观 75s——v1 的 `g.sweep` = 单次瞬时 400-px 旋转 + 900-f 静观 =
+平滑纪律违例的 legacy 形，重拍批门 242 的修复早于本支未覆盖）：
+
+- **场景 v2 = v1 字节手术**（gen→mk_scene 全量构建否决：fires remaining
+  real-dt 噪声 = 幂等破坏源，PITS 385 的场景资产面；**seed 重猎否决**：
+  config seed 123456789 下首批 = zombie/cow/**skeleton**/zombie（帧绝对
+  roll，P0/夜长不可改）→ 保留 seed 7 + **场景 seed 采纳 C++ 面**修用户
+  面）：预置 bow (damage 0) h0 + arrow×4 h1 + torch×4 h2【用户「全预置」
+  定案——house door/glass「直接初始就给」先例】+ table (38,54,-2)
+  block+tables 双条目【journal 须 air→crafting_table 替换非追加——
+  追加 = 「duplicate block edits」命名拒收门内捕获】+ fires×12 remaining
+  3.0 钉 + **seed 7 保留 = spawn pin 逐位保真**（f60 sheep/f90 chicken/
+  f120 chicken/f150 lone zombie (20.5,-17.5)——帧绝对 roll 与场景起始
+  time / day_length 无关【夜窗 light gate 恒定实证：smoke 4/4 逐字】）+
+  md5 a68d9680 幂等 ×2（pin 链 = gen spec → mk_scene → fires 钉 →
+  gzip_pin → double-build byte compare）。
+- **C++ 三面 + 一修（3047/3047，+3）**：① dmo world-spec `day_length`
+  60..86400 strict（夜 18000f→4050f = 「活到天亮」的等待→结局；absent =
+  位级；mobs pin 逐字先例 + DayCycle setDayLengthSeconds/dayLengthSeconds
+  纯参数面）② **demo scene seed 采纳**（applyDemoArgs 场景分支 pre-read
+  场景文件 seed——demoSceneSeed 纯 IO 面【gzip 魔数探测孪生】→
+  m_config.set("world.seed") = net WELCOME-seed 单源先例 → buildScene 以
+  场景 seed 生世界——**修 v1 场景 seed 7 vs 用户 config 123456789 =
+  parseSave 硬检命名拒收的用户面 bug**【v1 门跑全用专用 config 未暴露】；
+  其余 10 个 config-seed 场景 = no-op 带【跨树 canary EXACT = 结构免疫】）
+  ③ hhmob probe 面（每 15-f mob 名+位置，combat re-pin feed——/tmp
+  arrow_sim/aim_from_log 重启清空的 in-tree 重建，probe-gated 零 sim）
+  + **day_length re-anchor 读序修**【先读 timeOfDay()（旧 scale）再改
+  长度重锚——改后读 = 场景锚 180-s 按新 scale 读成 0.45 非 0.55 → 全夜
+  时钟漂 900-f（终帧 t0.9834 夜未尽 vs 0.0834 日出）；用户 config
+  day600 才触发、探针 config day150 侥幸正确 = TDD 双 config A/B
+  捕获，PITS 489①】。
+- **8 拍**（测量驱动 + probe 4 轮 nn1→nn4）：P0 静止 90-f 全貌【spawn
+  pin 入画】→ kite E 19-m（zombie f150 追，gap 3.5-b/s 开 零伤）→
+  **4 箭 full-draw combat**【v1 pin 全 miss 根 = v2 zombie 路径 = 追
+  站点的直线（非 v1 的 kite 曲线），z 偏 3.3-m——night_aim 弹道求解器
+  （水平 15-b/s 自眼 55.62 + drop 10t² + AABB 盒检）从 hhmob 轨迹重解
+  3.78-m/1.59-m×3 → **kill f1775 = 安全窗 f1741-1859**（post-kill tick
+  f1800 = 帧绝对 roll 预测 sheep = 实测逐字；f1890/2130 skeleton 危险
+  tick 避开——roll 预测器 Python 镜像验证 4/4）】→ SE 11.5-m → **火把
+  环 ×4**【顶面中心 aim y54.0——y53.5 = 1-cm 格边界抽奖 4 把全 z+1 行
+  捕获，PITS 489④】→ sweep 240-f ×1（夜火把全景，v1 5×900-f 的裁）→
+  **bookend 回 P0**（19.68,-12.82 = P0±0.26-m）+ 地平线 pitch -0.035
+  【face_gradual 只转 yaw 的终帧盯地捕获】+ 日出 t0.0834 静止帧；5 提示
+  全 471 字形表内（夜晚来了/怪物来了/射箭/火把照亮黑夜/活到天亮——
+  看/跑/短/程/武/站/住/守/日 全缺 = 措辞规避）+ 末提示 = 活到天亮
+  【m_demoHint 持有至下一提示——缺失则终帧继承火把行，交图目检捕获；
+  提示 = 零 sim 面实证：加提示后 S2C2 save ≡ S2D 字节恒等】。
+- **终态钉**（pacing 四向逐字）：火把 (26/19/13,-13)+(19,-19) 精确 /
+  player P0±0.26-m yaw -π/2 pitch -0.035 / **hp 20**（zombie 1.6-m 处
+  先死 = 近战零）/ bow dmg 4 + **rotten_flesh ×1（磁吸入库存 = 教学
+  点：怪掉东西）**/ arrow 0 / entities 0 / time 0.0834（dawn ramp 进行
+  中 = 日出可见）。
+- **门 251 全 PASS**：3047/3047（+3：DayLengthWorldSpec /
+  DemoSceneSeedPeek / SetDayLengthPreservesAnchor）+ **pacing 四向 RAW
+  字节恒等**（A/B 6× + D --demo-speed 1 + probe，vd24）+ S2 双臂用户
+  默认 config（vd80/day600/seed123456789 = **seed 采纳 + day_length
+  pin 双 E2E**：「123456789 -> 7」+「150 s」日志行 + save RAW EXACT
+  + save RAW EXACT **1182629 B** + savenorm + 截图 128/160 RAW（32 =
+  运动窗读回相位竞态 PITS 411⑥ 族，save 权威）+ 空闲审计 0 静帧）+
+  canary 4 跨树（tm_night_old 6a35889）树内 + 跨树 RAW/savenorm EXACT ×4
+  【day_length absent + 采纳 no-op + hhmob probe-gated = 结构免疫】+ S1
+  重锚 **249765 B @f180** ×2 RAW
+  EXACT【用户 ui.scale 2.0 时代——247963 锚 = ui 变更前面，PITS 426②
+  菜单期重锚先例；f60 warp 竞态 → f180 + warp 验证纪律】+
+  --list-demos 交叉检 OK 4801f 01:20 + 交图 9 张。
+- **门内捕获 PITS 489 六坑**：① re-anchor 读序 ② 场景 seed 用户面拒收
+  + 采纳面 ③ DSL 返回值形族（at/click/sweep_gradual 返回 self；
+  look_point/face_gradual/walk_leg 返回 landed——四连捕获）④ 火把顶面
+  中心 aim ⑤ kill 帧安全窗（帧绝对 roll 预测）⑥ hhmob in-tree + sweep
+  legacy 形。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。

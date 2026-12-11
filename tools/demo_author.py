@@ -201,7 +201,7 @@ def _hint_text_ok(text):
 class Guide:
     def __init__(self, scene=None, seed=None, pos=(0.5, 54, 0.5),
                  yaw=0.0, pitch=0.0, growth_speed=None, speed=None,
-                 mobs=None):
+                 mobs=None, day_length=None):
         assert (scene is None) != (seed is None), \
             "the world's spec: a scene name XOR a fresh seed"
         # V3-25: the scene's growth's pace (the dmo's world-spec's
@@ -226,11 +226,22 @@ class Guide:
             "the mobs' pin rides the scene's form only"
         assert mobs is None or isinstance(mobs, bool), \
             "the mobs' pin is a bool (True/False)"
+        # gate 251: the scene's day's length's pin (the dmo's world-
+        # spec's optional `day_length`, the 60..86400-s's strict's the
+        # settings' page's twin bound; None = absent = the session's
+        # config's value — every non-pinned demo's bit-identity).
+        assert scene is not None or day_length is None, \
+            "the day_length's pin rides the scene's form only"
+        assert day_length is None or (
+            isinstance(day_length, (int, float))
+            and 60 <= day_length <= 86400), \
+            "the day_length's pin is a number 60..86400"
         self.scene = scene
         self.seed = seed
         self.growth_speed = growth_speed
         self.speed = speed
         self.mobs = mobs
+        self.day_length = day_length
         self.x, self.y, self.z = float(pos[0]), float(pos[1]), float(pos[2])
         self.yaw = float(yaw)
         self.pitch = float(pitch)
@@ -789,6 +800,8 @@ class Guide:
                 world["speed"] = self.speed
             if self.mobs is not None:
                 world["mobs"] = self.mobs
+            if self.day_length is not None:
+                world["day_length"] = self.day_length
         else:
             world = {"type": "fresh", "seed": self.seed}
         doc = {"world": world,

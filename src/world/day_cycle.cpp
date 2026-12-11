@@ -68,6 +68,14 @@ void DayCycle::setTimeOfDay(double t) {
     m_totalSeconds = delta * m_params.dayLengthSeconds;
 }
 
+void DayCycle::setDayLengthSeconds(double seconds) {
+    m_params.dayLengthSeconds = std::max(seconds, 1.0);
+}
+
+double DayCycle::dayLengthSeconds() const {
+    return m_params.dayLengthSeconds;
+}
+
 double DayCycle::timeOfDay() const {
     double t = m_params.startTimeOfDay + m_totalSeconds / m_params.dayLengthSeconds;
     t = std::fmod(t, 1.0);

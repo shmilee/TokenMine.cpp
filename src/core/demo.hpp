@@ -233,6 +233,16 @@ struct DemoWorldSpec {
     // untouched.
     bool mobsPresent = false;
     bool mobs = true;
+    // gate 251 (the night v2's: the 18000-f's the night's the WAIT's the
+    // dead-time's the 63-percent's the audit): the demo's DAY's LENGTH's
+    // pin — the Scene-form's OPTIONAL `day_length` (a strict finite
+    // seconds, the settings' page's 60..86400's twin bound): present =
+    // the replay SESSION's world.day_length_seconds's override (the
+    // night's window = the content's length — the "survive to the dawn's
+    // the" the wait's the cut's the), absent = the config's value's
+    // verbatim (the bit-level belt — the old dmo's unchanged).
+    bool dayLengthPresent = false;
+    double dayLength = 0.0;
 };
 
 // One recorded / authored input event: the demo frame index (0-based,
@@ -392,6 +402,12 @@ std::filesystem::path demoScenePath(const std::string& name);
 std::filesystem::path demoSceneReadPath(
     const std::string& name,
     const std::filesystem::path& dir = "assets/demos/scenes");
+
+// gate 251: the scene's SEED peek — the asset's on-disk world seed
+// (the demo's seed adoption's pure IO face: the gzip's magic probe's
+// twin + the strict decode + the root's numeric 'seed'; every corrupt
+// asset named). The tests pass a scratch path.
+Result<std::int64_t> demoSceneSeed(const std::filesystem::path& path);
 
 // The index's strict parse (the closed keys / the vocabularies / the
 // charsets / the seq's contiguity / the uniqueness — every violation

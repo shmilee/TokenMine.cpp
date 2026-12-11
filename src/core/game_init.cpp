@@ -227,7 +227,27 @@ Result<void> Game::applyDemoArgs() {
                                "guide asset is missing)");
             }
             m_demoSceneName = spec.slot;
+            // gate 251: the scene's seed's adoption (the world's
+            // generated with the scene's seed BEFORE buildScene — the
+            // parseSave's seed's check's pass's the twin's the net
+            // WELCOME's seed's the m_config.set's single-source's).
+            MC_TRY(adoptDemoSceneSeed(spec.slot));
         }
+    }
+    return {};
+}
+
+Result<void> Game::adoptDemoSceneSeed(const std::string& sceneName) {
+    const std::filesystem::path path = demoSceneReadPath(sceneName);
+    auto sceneSeed = demoSceneSeed(path);
+    MC_TRY(sceneSeed);
+    const std::int64_t cfgSeed = m_config.getInt64("world.seed", 0);
+    if (*sceneSeed != cfgSeed) {
+        m_config.set("world.seed", static_cast<long long>(*sceneSeed));
+        MC_LOG_INFO("Demo scene seed adoption (the scene asset defines "
+                    "the terrain — the user config's independence): " +
+                    std::to_string(cfgSeed) + " -> " +
+                    std::to_string(*sceneSeed));
     }
     return {};
 }
@@ -3617,6 +3637,32 @@ void Game::runDemoReplay() {
         MC_LOG_INFO("Demo replay mobs pin (the dmo's world-spec's field): " +
                     std::string(m_mobs.mobsEnabled ? "on" : "off"));
     }
+    // gate 251: the scene's day's length's pin (the `day_length`'s
+    // strict seconds' the mobs' pin's twin's): present = the replay's
+    // SESSION's clock's rate's override (the night's the 18000-f's the
+    // wait's the dead-time's the structural's remedy's the — the night's
+    // the window's the = the content's the length's the). The re-anchor's
+    // setTimeOfDay (the scene's time's was applied at the load's — the
+    // mapping's re-solve's the same t's under the new's length's, the
+    // at-most 1-ulp's the night's ramp's smooth's belt's). Session-
+    // scoped: the clock's rate's only's, the save's face's untouched's.
+    if (m_args.demoFile->world.dayLengthPresent) {
+        const double newLen = m_args.demoFile->world.dayLength;
+        // The READ is BEFORE the length change: timeOfDay() scales the
+        // stored total-seconds by the CURRENT dayLength — reading after
+        // setDayLengthSeconds rescales the scene's anchor to the wrong
+        // t (the user-config-day-600's the t2's catch: the 180-s's the
+        // stored's the 150-s's read's the 0.45's the 0.55's the 900-f's
+        // the clock's drift's).
+        const double t = m_dayCycle.timeOfDay();
+        m_dayCycle.setDayLengthSeconds(newLen);
+        m_dayCycle.setTimeOfDay(t);
+        const std::string ds = (newLen == std::floor(newLen))
+                                   ? std::to_string(static_cast<long long>(newLen))
+                                   : std::to_string(newLen);
+        MC_LOG_INFO("Demo replay day length (the dmo's world-spec's "
+                    "field): " + ds + " s");
+    }
     // gate 247 (the user's 12-02 ruling: the demo's 2x default): the
     // dmo's world-spec's speed's field (the scene's form's the
     // optional's — the growth_speed's twin's): the replay's INITIAL
@@ -3921,6 +3967,20 @@ void Game::runDemoReplay() {
                          " z=" + std::to_string(m_player->position().z) +
                          " yaw=" + std::to_string(m_player->yaw) +
                          " pitch=" + std::to_string(m_player->pitch));
+            // gate 251: the mobs' positions' feed (the night's combat's
+            // re-pin's the aim_from_log's the /tmp's lost-tool's rebuild's
+            // the — the probe's gate's only's, the zero-sim's the
+            // hhpos's twin's the read-only's).
+            for (const auto& ent : currentEntities()) {
+                if (const MobEntity* mob =
+                        dynamic_cast<const MobEntity*>(ent.get())) {
+                    MC_LOG_INFO("hhmob f=" + std::to_string(m_demoFrame) +
+                                 " '" + mob->def().name + "' x=" +
+                                 std::to_string(mob->position().x) +
+                                 " y=" + std::to_string(mob->position().y) +
+                                 " z=" + std::to_string(mob->position().z));
+                }
+            }
         }
         if (dt > 0.0) {
             const double fps = 1.0 / dt;

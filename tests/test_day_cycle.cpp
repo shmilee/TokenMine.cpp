@@ -365,3 +365,27 @@ TEST(DayCycleTest, ClockStringMinuteFloorAndWrap) {
     // day; at the 600 s shipped day that is 25 frames).
     EXPECT_EQ(DayCycle::clockString(0.8 + 1.5 / 1440.0), "00:01");
 }
+
+TEST(DayCycleTest, SetDayLengthPreservesAnchor) {
+    // gate 251: the demo scene's day_length pin — the re-anchor's the
+    // read-before-change's the discipline's (the config day-600's the
+    // scene anchor's 180-s's the stored's the 150-s's read's the 0.45's
+    // wrong-t's the t2's catch's).
+    DayCycle::Params p;
+    p.dayLengthSeconds = 600.0;
+    p.startTimeOfDay = 0.25;
+    DayCycle c(p);
+    c.setTimeOfDay(0.55); // the scene's load (the config's 600-s cycle)
+    const double t = c.timeOfDay(); // the read BEFORE the change
+    c.setDayLengthSeconds(150.0);
+    c.setTimeOfDay(t); // the re-anchor
+    EXPECT_NEAR(0.55, c.timeOfDay(), 1e-9);
+    for (int i = 0; i < 150 * 60; ++i) { // one full NEW cycle
+        c.update(1.0 / 60.0);
+    }
+    EXPECT_NEAR(0.55, c.timeOfDay(), 1e-9);
+    for (int i = 0; i < 75 * 60; ++i) { // half of the new cycle (wraps)
+        c.update(1.0 / 60.0);
+    }
+    EXPECT_NEAR(0.05, c.timeOfDay(), 1e-9);
+}

@@ -71,6 +71,14 @@ public:
     // constant or smooth there, so the presentation is unaffected).
     void setTimeOfDay(double t);
 
+    // The session override of the cycle length (gate 251: the demo's
+    // world-spec `day_length` — the night window = the content's length).
+    // Params-only: the total-seconds state is untouched, so a caller
+    // that re-anchors (setTimeOfDay(timeOfDay())) after a scene time was
+    // already applied keeps the same time of day under the new length.
+    void setDayLengthSeconds(double seconds);
+    double dayLengthSeconds() const;
+
     double timeOfDay() const; // [0, 1)
     float dayFactor() const;  // 0..1 sky-light multiplier (0 = deep night)
     float starAlpha() const;  // 0..1 star visibility (1 = deep night)

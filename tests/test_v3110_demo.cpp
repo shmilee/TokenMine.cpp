@@ -2193,3 +2193,136 @@ TEST(V325Demo, MobsPinWorldSpec) {
         EXPECT_FALSE(r1->world.mobsPresent);
     }
 }
+
+TEST(V325Demo, DayLengthWorldSpec) {
+    // gate 251: the scene's day's length's pin (the `day_length`'s
+    // strict seconds' the mobs' pin's twin's): the parse's faces + the
+    // round-trip's + the absent's verbatim's belt.
+    auto parseWorld = [](const std::string& worldJson) {
+        const std::string root =
+            std::string(R"({"version": "v", "world": )") + worldJson +
+            R"(, "dts": [0.01], "events": []})";
+        return parseDemoJson(Json::parse(root).value());
+    };
+    {
+        // The absent's = the config's value's (the dayLengthPresent's
+        // false's the old's dmo's the verbatim's belt).
+        auto r = parseWorld(R"({"type": "scene", "name": "a"})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_FALSE(r->world.dayLengthPresent);
+    }
+    for (const char* ok : {R"({"type": "scene", "name": "a", "day_length": 150})",
+                           R"({"type": "scene", "name": "a", "day_length": 60})",
+                           R"({"type": "scene", "name": "a", "day_length": 86400})"}) {
+        auto r = parseWorld(ok);
+        ASSERT_TRUE(r.ok()) << ok << " — " << r.error().describe();
+        EXPECT_TRUE(r->world.dayLengthPresent);
+    }
+    {
+        auto r = parseWorld(R"({"type": "scene", "name": "a", "day_length": 150})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_TRUE(r->world.dayLengthPresent);
+        EXPECT_DOUBLE_EQ(r->world.dayLength, 150.0);
+    }
+    {
+        // The co-exist's (the growth's speed's + the speed's + the
+        // mobs' + the day's length's the 6-key's legal's the closed's
+        // set's).
+        auto r = parseWorld(
+            R"({"type": "scene", "name": "a", "growth_speed": 2, "speed": 6, "mobs": false, "day_length": 150})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_TRUE(r->world.dayLengthPresent);
+        EXPECT_FALSE(r->world.mobs);
+    }
+    {
+        // The fresh's / the save's forms' no day_length (the scene's
+        // face only's the memberCount's exact's named's reject's the
+        // mobs' pin's twin's).
+        auto r =
+            parseWorld(R"({"type": "fresh", "seed": 7, "day_length": 150})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("exactly"), std::string::npos);
+        r = parseWorld(R"({"type": "save", "slot": "s1", "day_length": 150})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("exactly"), std::string::npos);
+    }
+    for (const char* bad : {R"({"type": "scene", "name": "a", "day_length": 59.9})",
+                            R"({"type": "scene", "name": "a", "day_length": 86401})",
+                            R"({"type": "scene", "name": "a", "day_length": -150})",
+                            R"({"type": "scene", "name": "a", "day_length": "150"})",
+                            R"({"type": "scene", "name": "a", "day_length": null})"}) {
+        auto r = parseWorld(bad);
+        ASSERT_FALSE(r.ok()) << bad;
+        EXPECT_NE(r.error().message.find("60..86400"), std::string::npos)
+            << bad;
+    }
+    {
+        // The 7th's key's reject (the closed's set's — the day's
+        // length's co-exist's legal's, the rest's not's).
+        auto r = parseWorld(R"({"type": "scene", "name": "a", "day_length": 150, "bogus": 1})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("optional"), std::string::npos);
+    }
+    {
+        // The serialize's round-trip's (the 150's emit's) + the
+        // absent's the no-key's verbatim's (the old's dmo's belt).
+        DemoFile f;
+        f.sim = kDemoSimVersion;
+        f.recordedWith = kDemoFileVersion;
+        f.world.type = DemoWorldSpec::Type::Scene;
+        f.world.slot = "a";
+        f.world.dayLengthPresent = true;
+        f.world.dayLength = 150.0;
+        f.dts = {0.01, 0.01, 0.01};
+        const std::string js = serializeDemoJson(f);
+        EXPECT_NE(js.find("\"day_length\""), std::string::npos);
+        auto r = parseDemoJson(Json::parse(js).value());
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_TRUE(r->world.dayLengthPresent);
+        EXPECT_DOUBLE_EQ(r->world.dayLength, 150.0);
+        f.world.dayLengthPresent = false;
+        const std::string js1 = serializeDemoJson(f);
+        EXPECT_EQ(js1.find("\"day_length\""), std::string::npos);
+        auto r1 = parseDemoJson(Json::parse(js1).value());
+        ASSERT_TRUE(r1.ok());
+        EXPECT_FALSE(r1->world.dayLengthPresent);
+    }
+}
+
+TEST(V325Demo, DemoSceneSeedPeek) {
+    // gate 251: the scene's SEED peek (the demo's seed adoption's pure
+    // IO face's unit twin): the gzip's + the plaintext's + the corrupt's
+    // family — the night's scene's seed-7's the user-config-seed's
+    // reject's the fix's belt.
+    const std::filesystem::path dir =
+        std::filesystem::temp_directory_path() / "tm_scene_seed_peek";
+    std::filesystem::remove_all(dir);
+    std::filesystem::create_directories(dir);
+    {
+        const std::filesystem::path p = dir / "a.json.gz";
+        writeAll(p.string(), gzipEncode(R"({"seed":7,"format":33})").value());
+        auto r = demoSceneSeed(p);
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_EQ(*r, 7);
+    }
+    {
+        const std::filesystem::path p = dir / "b.json";
+        std::ofstream(p) << R"({"seed":123456789})";
+        auto r = demoSceneSeed(p);
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_EQ(*r, 123456789);
+    }
+    {
+        const std::filesystem::path p = dir / "c.json";
+        std::ofstream(p) << R"({"format":33})";
+        auto r = demoSceneSeed(p);
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("seed"), std::string::npos);
+    }
+    {
+        auto r = demoSceneSeed(dir / "missing.json.gz");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("unreadable"), std::string::npos);
+    }
+    std::filesystem::remove_all(dir);
+}

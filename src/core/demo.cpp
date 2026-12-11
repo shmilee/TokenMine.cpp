@@ -9,6 +9,7 @@
 #include <filesystem>
 #include <fstream>
 #include "ui/font.hpp" // V3-20: the title's font-safety's face
+#include "core/save.hpp" // gate 251: the scene's seed peek's gzip's twin
 #include <iterator>
 #include <sstream>
 
@@ -272,6 +273,26 @@ Result<DemoWorldSpec> parseWorldSpec(const Json& world) {
             spec.mobsPresent = true;
             spec.mobs = mobs->asBool();
         }
+        // gate 251 (the night v2's: the dawn's the pad's the 57-s's the
+        // dead-time's the structural's remedy): the demo's day's length's
+        // pin — the optional `day_length` (a strict finite seconds, the
+        // settings' page's 60..86400's twin bound): present = the replay
+        // session's clock's rate's override (the night's window = the
+        // content's length's), absent = the config's value's (the
+        // bit-level belt — the old's dmo's the verbatim's form's).
+        const Json* dayLen = world.find("day_length");
+        if (dayLen != nullptr) {
+            double dv = 0.0;
+            if (!isFiniteNumber(*dayLen, dv) || dv < 60.0 ||
+                dv > 86400.0) {
+                return MC_FAIL("demo world (scene): 'day_length' must be "
+                               "a number 60..86400 (the demo's day's "
+                               "length's seconds, the settings' page's "
+                               "twin bound)");
+            }
+            spec.dayLengthPresent = true;
+            spec.dayLength = dv;
+        }
         // The closed's set's belt (the memberCount's raw's count's the
         // 4th's unknown's key's the gate-247's test-catch — the
         // growth_speed's the pre-'speed's 3-key's count's the same's
@@ -280,11 +301,12 @@ Result<DemoWorldSpec> parseWorldSpec(const Json& world) {
             const std::string& key = kv.first;
             if (key != "type" && key != "name" &&
                 key != "growth_speed" && key != "speed" &&
-                key != "mobs") {
+                key != "mobs" && key != "day_length") {
                 return MC_FAIL("demo world (scene) must have the keys "
                                "'type', 'name' and the optional "
-                               "'growth_speed'/'speed'/'mobs' only (the "
-                               "unknown key's '" + key + "')");
+                               "'growth_speed'/'speed'/'mobs'/'day_"
+                               "length' only (the unknown key's '" +
+                               key + "')");
             }
         }
     } else {
@@ -718,6 +740,12 @@ std::string serializeDemoJson(const DemoFile& file) {
         // belt: the old's dmo's the verbatim's serialize's twin)).
         if (file.world.mobsPresent) {
             world["mobs"] = Json(file.world.mobs);
+        }
+        // gate 251: the scene's day's length's pin (the optional's key —
+        // the absent's form when not pinned (the config's value's
+        // belt: the old's dmo's the verbatim's serialize's twin)).
+        if (file.world.dayLengthPresent) {
+            world["day_length"] = Json(file.world.dayLength);
         }
     }
     root["world"] = std::move(world);
@@ -1678,6 +1706,31 @@ std::filesystem::path demoSceneReadPath(
     // V3-18: the two-stage find (the committed .json.gz first, the
     // legacy .json after — a checkout mid-rename still boots).
     return slotReadPath(dir, name);
+}
+
+Result<std::int64_t> demoSceneSeed(const std::filesystem::path& path) {
+    std::ifstream in(path, std::ios::binary);
+    if (!in) {
+        return MC_FAIL("scene '" + path.string() + "': unreadable");
+    }
+    std::ostringstream ss;
+    ss << in.rdbuf();
+    std::string raw = ss.str();
+    std::string text = raw;
+    if (looksLikeGzip(raw)) {
+        auto decoded = gzipDecode(raw, path.string());
+        MC_TRY(decoded);
+        text = std::move(*decoded);
+    }
+    auto parsed = Json::parse(text);
+    MC_TRY(parsed);
+    const Json* seedField = parsed->find("seed");
+    if (!seedField || !seedField->isNumber()) {
+        return MC_FAIL("scene '" + path.string() +
+                       "': no numeric 'seed' field (the asset is "
+                       "corrupt)");
+    }
+    return seedField->asInt64();
 }
 
 namespace {

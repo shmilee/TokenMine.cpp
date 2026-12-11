@@ -390,6 +390,15 @@ public:
     // the menu's tutorial launch's re-use: m_demoMode/Replay + the
     // m_demoPlayer's emplace + the save/scene's existence rejects).
     Result<void> applyDemoArgs();
+    // gate 251: the demo scene's SEED adoption — the committed scene
+    // asset carries its own world seed (the spawn pin's: the night's
+    // lone-zombie's seed-7's the user-config-seed's reject's the fix).
+    // The demo's world is generated with the SCENE's seed (the
+    // fresh-form's dmo-seed + the net WELCOME-seed twins: the demo's
+    // world spec is the terrain's authority — the determinism never
+    // rides the user's config). The config-seed scenes (the other
+    // 10's) = the no-op belt (the equal seed, the verbatim run).
+    Result<void> adoptDemoSceneSeed(const std::string& sceneName);
     // V3-17c: the tutorial page's demo launch (the main.cpp --demo's
     // headless parse replicated in-menu: the strict load — never the
     // force, the world spec's args application, then applyDemoArgs).
