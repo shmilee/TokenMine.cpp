@@ -705,17 +705,100 @@ speed 1 + P --probe）+ canary 4 跨树 EXACT ×4（与 ⑫① 共跑——canar
 iron_pickaxe（全链消耗干净）+ 炉残态（fuel 空 / fuel_substeps 3845
 = 预点 80-s 余火）+ 实体 0。PITS 492 五坑。
 
+### ⑫① v3 guide_nether 手建传送门重拍（门 255，12-13）
+
+12-13 用户实机复验报「**下界传送门的搭建没体现出来**」（v2 2817f 0:46
+场景预置 14 格黑曜石环，demo 仅点火+传送+巡视）。v3 = demo 亲手搭整框：
+10865f → 2817f → **6748f（1:52 @1× sim 时；speed 6 回放 ~21s 墙钟）**，
+banner 3.53.0 不变（纯内容相位）。
+
+**物理根（无脚手架不可建的证明，设计期 DDA 全枚举 + pn1 实证双定案）**：
+顶面命中（柱体堆叠唯一面）须**眼高于面平面**（射线自面上方入支撑顶面；
+1 宽柱的侧面链被生长中的柱自截——地面眼 55.62 瞄 (4,56) 顶面必中
+(4,55) 的 +Z/+X 面 → stray 邻格，house「中链 +X 面」范式的失败镜像）；
+引擎跳（v0 8.5 b/s、g 32、entity.cpp 注释 ~1.125m 类，pn1 实测顶点升
+**1.2m**）自 1 高底行台（feet 55、眼 56.62、峰 57.75-57.82）距 y58
+封顶面差 **0.18-0.25m**；2 高台（feet 56、峰眼 **58.82**）过 0.82 裕量
+⇒ 4×5 帧（core scanPortalFrames 最小帧，不可缩小）的封顶 4 格
+(4,58)(7,58)(5,58)(6,58) **无 2 高台结构性不可建**。定案 = **场景预置 4
+泥土 2 高脚手架**（(3,54/55,−4)+(8,54/55,−4)，scene 参考范式 =
+materials/river v2 先例）+ demo 结尾**裸手挖回**（0.75s/格 = 教学挖掘面）
+→ 终世界 = 干净 14 格帧（journal 净 +14 obsidian，脚手架净零）。
+
+**场景 v3**（`tools/scenes/patch_guide_nether_v3_scene.py`，gzip_pin 幂等
+×2，md5 **d4486e32**，2692 B）= v2 −14 obsidian 环 + 库存 h1
+obsidian×14（selected 0 = h0 flint 不动）+ 4 泥土高台；其余逐字节
+（seed 123456789 / time 0.25 / SURVIVAL / 12×11 平台 / 玩家
+(5.5,54,−2.0) yaw 0 pitch −0.1 / nether 266 格表层 patch）。
+
+**拍序 17 段（测量驱动建造范式：编译器生成全部瞄点/站位/走位，游戏当
+预言机，零手写坐实；pin 全出 pn1-pn6 + micro）**：
+
+| 段 | f | 内容 | 站位/关键 pin |
+|---|---|---|---|
+| s1 | 31 | P0 静止 90f，hint「建造传送门」f30 | (5.50,−2.00) |
+| s2 | 96 | select 2（h1 obsidian，1-based） | (5.50,−2.00) |
+| s3 | 589 | 底行 4：(5)(6)(4,54) 出生点 ±1 对角 + 走 (7.5,−2.0) 直南 (7,54)【493①】 | (7.55,−2.00) |
+| s4 | 701 | 左高台爬：(4,54)顶 feet55（头格 air 窗）→ 平台顶 feet56，reanchor | (3.68,−3.24) |
+| s5 | 1051 | 左柱 (4,55)(4,56)(4,57) 站瞄（眼 57.62，margin 2.62/1.62/0.62）+ **(4,58) 跳放 apex**（pre-look pitch-only 9f < 16f 窗，493③） | (3.63,−3.24) |
+| s6 | 1109 | 左 2m 落（无坠伤），reanchor（漂移 +0.8m，493②） | (3.68,−1.85) |
+| s7 | 1388 | 右爬：直南 (7.5,−2.0) + **hold=35 长持 step-up 腿**（493② micro 形）+ x-leg 平台顶，reanchor | (8.45,−3.78) |
+| s8 | 1846 | **(5,58) 右跳长射线 3.5m 先**（(4,58) +X 面，(7,58)(6,58) air 列过顶——序先于 (7,58) 否则角截）+ (7,55)(7,56)(7,57) 站瞄 + (7,58) 跳放 apex | (8.50,−3.78) |
+| s9 | 1912 | 右 2m 落，reanchor | (8.45,−1.49) |
+| s10 | 2215 | (6,58) 地面陡瞄（(5,58) +X 面，pitch 1.20 < 1.5 钳，stance (6.5,−2.5)，493④） | (6.45,−2.56) |
+| s11 | 2528 | 门已建成：sweep 180f 0.9 + 回转 | (6.45,−2.56) |
+| s12 | 3656 | 收回高台：直南列站位挖 4（493⑤a/b）+ 150f 磁吸驻留（493⑦） | (8.52,−2.56) |
+| s13 | 4307 | **回出生点站位点火**（493⑤c razor 裁决）+「传送门亮了」+ sweep 180f | (5.46,−2.56) |
+| s14 | 4569 | 走进传送门（v2 pin 逐字：step-up 底行 + 150f 窗）→ 落 (1,55,−0.5) reanchor +「来到下界」 | (1.00,−0.55) |
+| s15 | 4684 | 下界 step-off（v2 逐字） | (1.00,3.52) |
+| s16 | 6307 | 下界巡视 4×300f 缓扫（v2 逐字：玄武岩柱/熔岩海/返程门/红天） | (0.93,3.48) |
+| s17 | 6747 | bookend 返程门正脸 90f +「下界之旅」（v2 逐字） | (0.93,3.43) |
+
+**hint 8 条（字形权威 = replay init fail-fast，author 侧 471 表 twin）**：
+建造传送门 → 先上高台 → 门已建成 → 收回高台 → 传送门亮了 / 走进传送门 /
+来到下界 / 下界之旅（v2 五条原样）——12-13 主会话核证定案措辞
+（搭 U+642D/框 U+6846/曜 U+66DC/脚 U+811A/架 U+67B6/跳 U+8DF3/拆
+U+62C6/站 U+7AD9 全缺；先上高台/收回高台 全码点在可用池且运行实证）。
+
+**门 255 全 PASS**：probe pn1→pn6 五轮（pn5/pn6 = 0 place-rejected +
+14/14 + Portal activated + Traveled + finished；门内捕获全入 PITS
+493①-⑦ + micro 对照实验 1 形）+ **S2 双臂用户 config**（save RAW
+**A==B EXACT 4164 B**，706 block edits / 18 fluid / 0 entities；主会话
+独立重跑 + 子 agent 档交叉 RAW EXACT）+ **pacing 四向 RAW 字节恒等**
+（A/B 6× + D --demo-speed 1 + P --probe）+ 空闲审计 224 张 30f **0
+静帧**（主会话独立复算：零同态对）+ author ×2 字节恒等 + **canary 4
+跨树全 EXACT + S1 双锚（title 249750 B ×2 + game f60 跨树 EXACT）=
+零字体/零 C++ 门面延续**（主会话复核）+ --list-demos 交叉检 OK 6748f
+01:52（index re-pin 2817→6748 单行，PITS 464 格式保真）+ 交图 7 帧
+（f000060 P0 带 hint【493⑥】/ f001050 左柱中期 / f002220 (6,58) 封顶 /
+f003660 门已建成 / f004320 点火 / f005400 下界巡视 / f006720 bookend）。
+
+**v2→v3 存档 journal 对拍（n2a vs vn3_s2a，主会话）**：636 → 706 block
+edits = 636 + 70 + 0 + 0——+70 air 条目全在 y35 自然熔岩袋区（x20..31,
+z−3..24，**demo 域外**）= 既有 feature 的 real-dt 沉降域（v2 47s 存档
+捕获瞬态：fire (30,35,25) remaining 2.87s + 70 格带值；v3 112s 捕获终态：
+fire→air ×1 + air ×70——PITS 385 fires-real-dt 族；袋 obsidian 6 格
+(26..30,35,29)+(31,35,28) **v2/v3 逐字节相同 = 非 v3 引入**）；帧 14 格
+v2 场景预置 = v3 手建**逐格恒等**（14 格集合两档相同 = 手建最强形）；
+脚手架 4 泥土 = v3 场景预置 → demo 挖回 → 终态净零（两档终态均无）；
+nether 段 255 edits / states 6 / nether_entities 0 两档逐字；fluid
+17→18（+1 同袋域）。**零 C++ / 零 format / sim 3 不 bump / banner
+3.53.0 不变**（纯内容相位，canary 跨树 EXACT 结构免疫）。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
 - 逐支提交（验收后单独 commit，永不 `git add -A`，config 不入库）。
-- ⑫①/⑫② 资产：guide_nether scene v2（2714 B md5 cbc38896，nether
-  表层 patch 266 格）+ guide_netherite scene（2556→3448 B 演化，终
-  md5 41d382cb：overworld 框点亮 6 states + 基地熔炉预点燃料 +
-  nether patch 399 格 + 4 矿洞 + 预置返程门 26 块 6 states + 玩家
-  nether 开局）；dmo ① 2817f / ② 6358f（均 speed 6 + view_distance 8
-  + mobs false + sim 3）；index dimension 章 2→3 条（③末地传送门 /
-  ④末影龙 = 后续批，seq 3 暂留 guide_dragon）。
+- ⑫①/⑫② 资产：guide_nether scene **v3**（2692 B md5 d4486e32，= v2
+  2714 B md5 cbc38896 −14 obsidian 环 + 4 泥土脚手架 + h1 obsidian×14
+  + nether 表层 patch 266 格）+ guide_netherite scene（2556→3448 B
+  演化，终 md5 41d382cb：overworld 框点亮 6 states + 基地熔炉预点
+  燃料 + nether patch 399 格 + 4 矿洞 + 预置返程门 26 块 6 states +
+  玩家 nether 开局）；dmo ① **6748f v3 手建**（v2 2817f 留存 ⑫① 段）/
+  ② 6358f（均 speed 6 + view_distance 8 + mobs false + sim 3）；
+  index dimension 章 2→3 条（③末地传送门 / ④末影龙 = 后续批，seq 3
+  暂留 guide_dragon）；⑫① v3 工具 = build_guide_nether_v3.py +
+  patch_guide_nether_v3_scene.py（v2 工具对留存作历史）。
 - 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
   materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river
