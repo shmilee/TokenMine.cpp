@@ -666,13 +666,56 @@ PITS 411⑥ 族，save 权威】+ 空闲审计 0 静帧）+ pacing 四向 RAW �
 跨树 RAW EXACT】+ --list-demos 交叉检 OK 2817f 00:46 + 交图 8 帧。
 PITS 491 三坑。
 
+### ⑫② guide_netherite（门 254）·新支
+
+**0:00 → 6358f（1:45）** = netherite 材料链（V3-4 招牌，11 支零覆盖）。
+**设计 = 真实 MC 流**（probe 双坑倒逼）：① **D9 容器态 overworld-
+only**（game_interaction.cpp setBlock 单收口 `if (!nether && !end)`：
+下界熔炉块可放置但态永不注册 = 面板开不了，nt_p5 实证）→ 熔炼移到
+overworld 基地，返程成 demo 内容（教「怎么回来」）② **bootstrap 死
+锁**（iron 镐 vs debris = 错误工具 ×0.1 = **37.5-s/格**，快工具 =
+netherite 镐 = 产品自身）→ 场景 = 已挖参考（4 矿洞 + 4 矿石 item
+预置，16b 范式）。scene（首个非 overworld scene，applySave
+playerDimension 采纳 + ensureNether 构造 + setWorld 换绑实证）= v1
+下界 scene 基底 + 五面手术：overworld 框点亮（6 内部格 air→
+nether_portal + states，PITS 383① 双条目纪律）+ 基地熔炉（9,54,0）
+预点燃料（fuel_substeps 4800 = 80-s）+ nether 表层 patch（x[-2..18]
+——nt_p10 捕获返程路 x<10 仍是灵魂沙 = 走位脱轨）+ 4 矿洞 + 预置
+返程门（26 块 + 6 states = ⑫① travel 生成框逐字）+ 玩家 nether
+开局 (13.5,53,7.5)。demo = P0（4 矿洞参考，hint 黑矿石在下界）→ 返
+程（走入预置门 → 8:1 逆映射落 overworld 框内 **(6.35,55,-3.5)**【南
+出框——东走撞框 x7 柱 nt_p10 捕获】，hint 回到主世界）→ 基地 4 熔
+（开炉→放 debris→缓扫 fill×4【炉火粒子 + 太阳恒动 = 0 静帧】，
+「Furnace smelt complete: netherite_scrap」×4 逐字）→ 收 scrap×4 →
+E 2×2 合成锭（4 scrap g0 + 4 gold g1 = 整堆 left-click 放，shapeless
+单拍）→ 合成胸甲（1 锭 + 1 钻石胸甲）→ **RMB 穿上**（终 armor
+netherite_chestplate）→ bookend（框前，hint 末地的甲 = 章节闭环：
+下界备战 → 末地讨龙）。mobs pin false（probe 捕获：mobs on 时 nether
+mob 站进瞄准线 = LMB 全变攻击【targetMobFor 命中 = resetBreaking +
+挥击】，挖掘 18-s 零进度）。**门 254 全 PASS**：3048/3048 沿用 +
+author ×2 字节恒等 + 场景手术幂等 ×2（md5 41d382cb，nether journal
+425 格）+ **nether 开局 scene 探针**（ensureNether 构造 + setWorld
+换绑 + 玩家 (13.5,53,7.5) 实证 = 首个非 overworld scene）+ S2 双臂用
+户 config（save RAW EXACT **4467 B** + savenorm + 截图 211/211 RAW +
+空闲审计 0 静帧）+ pacing 四向 RAW 字节恒等（A/B 6× + D --demo-
+speed 1 + P --probe）+ canary 4 跨树 EXACT ×4（与 ⑫① 共跑——canary
+4 = fresh 世界无输入，两 commit 对 canary 资产零触碰）+ S1 同 ⑫① +
+--list-demos 交叉检 OK 6358f 01:45 + 交图 8 帧 + 终态 overworld
+(7.08,54,-1.48) hp20 + **armor netherite_chestplate** + inv 仅 h0
+iron_pickaxe（全链消耗干净）+ 炉残态（fuel 空 / fuel_substeps 3845
+= 预点 80-s 余火）+ 实体 0。PITS 492 五坑。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
 - 逐支提交（验收后单独 commit，永不 `git add -A`，config 不入库）。
-- ⑫① 资产：guide_nether scene v2（2714 B md5 cbc38896，nether 表层
-  patch 266 格，手术脚本幂等 ×2）+ dmo 2817f（speed 6 + view_distance
-  8 + mobs false + sim 3）+ author 脚本 + segments json；index 重钉 2817。
+- ⑫①/⑫② 资产：guide_nether scene v2（2714 B md5 cbc38896，nether
+  表层 patch 266 格）+ guide_netherite scene（2556→3448 B 演化，终
+  md5 41d382cb：overworld 框点亮 6 states + 基地熔炉预点燃料 +
+  nether patch 399 格 + 4 矿洞 + 预置返程门 26 块 6 states + 玩家
+  nether 开局）；dmo ① 2817f / ② 6358f（均 speed 6 + view_distance 8
+  + mobs false + sim 3）；index dimension 章 2→3 条（③末地传送门 /
+  ④末影龙 = 后续批，seq 3 暂留 guide_dragon）。
 - 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
   materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river

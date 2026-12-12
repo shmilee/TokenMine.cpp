@@ -128,10 +128,24 @@
    "seq": 2,
    "mode": "solo",
    "tags": [
+    "nether",
+    "netherite",
+    "smelting",
+    "armor"
+   ],
+   "file": "guide_netherite.dmo",
+   "length_frames": 6358,
+   "title": "下界合金"
+  },
+  {
+   "category": "dimension",
+   "seq": 3,
+   "mode": "solo",
+   "tags": [
     "end",
     "dragon",
-    "portal",
-    "pearl"
+    "combat",
+    "crystal"
    ],
    "file": "guide_dragon.dmo",
    "length_frames": 15214,
