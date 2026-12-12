@@ -201,7 +201,7 @@ def _hint_text_ok(text):
 class Guide:
     def __init__(self, scene=None, seed=None, pos=(0.5, 54, 0.5),
                  yaw=0.0, pitch=0.0, growth_speed=None, speed=None,
-                 mobs=None, day_length=None):
+                 mobs=None, day_length=None, view_distance=None):
         assert (scene is None) != (seed is None), \
             "the world's spec: a scene name XOR a fresh seed"
         # V3-25: the scene's growth's pace (the dmo's world-spec's
@@ -236,12 +236,27 @@ class Guide:
             isinstance(day_length, (int, float))
             and 60 <= day_length <= 86400), \
             "the day_length's pin is a number 60..86400"
+        # v3.53.0: the scene's view's distance's pin (the dmo's
+        # world-spec's optional `view_distance`, a strict int 4..64 —
+        # the settings' page's twin bound; None = absent = the
+        # session's config's value — every non-pinned demo's
+        # bit-identity). The demo's streaming's fill's cap (the user's
+        # config's vd-80's radius-64's disk's the 12853-column's
+        # collapse's the fix's the author's single source).
+        assert scene is not None or view_distance is None, \
+            "the view_distance's pin rides the scene's form only"
+        assert view_distance is None or (
+            isinstance(view_distance, int)
+            and not isinstance(view_distance, bool)
+            and 4 <= view_distance <= 64), \
+            "the view_distance's pin is an int 4..64"
         self.scene = scene
         self.seed = seed
         self.growth_speed = growth_speed
         self.speed = speed
         self.mobs = mobs
         self.day_length = day_length
+        self.view_distance = view_distance
         self.x, self.y, self.z = float(pos[0]), float(pos[1]), float(pos[2])
         self.yaw = float(yaw)
         self.pitch = float(pitch)
@@ -802,6 +817,8 @@ class Guide:
                 world["mobs"] = self.mobs
             if self.day_length is not None:
                 world["day_length"] = self.day_length
+            if self.view_distance is not None:
+                world["view_distance"] = self.view_distance
         else:
             world = {"type": "fresh", "seed": self.seed}
         doc = {"world": world,

@@ -553,10 +553,126 @@ sweep 静观 75s——v1 的 `g.sweep` = 单次瞬时 400-px 旋转 + 900-f 静�
   中心 aim ⑤ kill 帧安全窗（帧绝对 roll 预测）⑥ hhmob in-tree + sweep
   legacy 形。
 
+## ⑫ 维度远征章规划（12-12 用户裁：4 支 + ④ 真实弓战）
+
+用户 12-12 反馈：dimension 章现有 2 支「主题不够明确，内容也不够准确」→
+重新规划。**定案 4 支**（叙事链：去下界 → 得合金 → 入末地 → 打龙），
+每支单一主题；④ = **A 真实弓战**（先破 6 晶 + 弓射 200 HP 到 0，不做
+--dragon-damage 秒杀）。诊断：
+
+- **现 guide_nether（3:01）**：主题漂成「传送」——点火→传送→环视，
+  「为什么去下界」零内容（招牌 netherite 链 V3-4 全 11 支 demo 零演示）；
+  且 v1 用 legacy 瞬时 sweep（1000-1200 px 一帧跳）+ 下界 2400-f 静帧
+  （无太阳 = 字节恒等静帧，空闲审计必挂）+ 无 hint + 无 speed（1× 慢放）。
+- **现 guide_dragon（4:13）**：三处不准——① 龙 --dragon-damage 200 同帧
+  秒死无战斗 ② 破晶在龙死后（真实序 = 先破晶断疗再打，水晶 = 治疗源）
+  ③ 珍珠 28° 40-m 孤掷无教学语境。
+
+**已验证事实**（规划准确性根基）：
+
+| 事实 | 值 |
+|---|---|
+| scene 维度开局 | `applySave` 采纳 `playerDimension`；`netherNeeded`/`endNeeded` 含 `playerDimension=="nether"/"end"` → `ensureNether/End()` 构造 + `setWorld` 换绑 + 3×3 catch-up 盘（传送 twin）= **零新 C++** |
+| netherite 链 | debris（hardness 10，drops 自身，smeltable_to scrap）→ 熔 10 s/件 → **4 scrap + 4 gold = 1 锭**（shapeless）→ **1 锭 + 1 钻石胸甲 = netherite 胸甲**（shapeless 升级，非 4 锭）；镐 = 3 锭 + 2 棍（12 debris，demo 太长否决） |
+| 弓 | shoot_damage 5.0 / shoot_speed 15（平射 11.25 m）→ 龙 200 HP = **40 箭** |
+| 6 水晶 | 2 出口晶 (±2,54,0) 近处手破（hardness 0 瞬破）；4 塔晶 (±50,**59**,±50) 在**实心 5×5 黑曜石柱**（y53-58，不可爬）顶 = 柱脚 ~73-80° 大仰角射箭（shatter_on_arrow） |
+| 龙飞行 | **orbit = 固定圆心 r30 恒角速 ω=0.233 rad/s**（弧速 = speed 0.7 × kDragonOrbitSpeedScale 10）/ strafe 横漂 3.5 b/s 3.5 s + 火球 2.5 s 冷却 / perch 出口锚静止（咆哮 1.25 s → 吐息 3 s × 4 连或受击 >50 起飞）= **解析可预测，预测器比夜 zombie 简单** |
+| 龙自刷 | `playerInEnd ∧ mobs ∧ 无龙 ∧ 无蛋 → 60 f → (0.5,58,0.5)` = ④ scene 开局末地 + mobs ON 免费确定性刷 boss |
+| 煤 | fuel_time 80 s（8 熔/枚）→ ② 预置 1 枚煤够 4 熔 |
+| 存档 furnace 段 | `furnaces: [{pos, state: {input, fuel, output, progress_substeps, fuel_substeps}}]`（strict 字段集 + journal 块交叉检） |
+| hint 字形 | 471 表实测：古/残/碎/钻/胸/升/穿/装/好/去/礼/防/海/玄/更/很 全缺；安全词 = 黑矿石/熔炼/合金/合金甲/末地的甲/点火传送门/传送门亮了/走进传送门/来到下界/下界之旅 |
+
+**四支详案**：
+
+- **① 下界传送门（门 253，~2 min）**：主题 = 纯传送机制。scene 沿用现
+  guide_nether（overworld 平台 + 14 格黑曜石框 + flint h0，view_distance 8
+  已钉）。v2 拍 = P0 90 f 静止全貌（hint 点火传送门）→ look_point 渐变瞄
+  底行顶面 (5.5,55,-3.5) → RMB 2 f tap 点火（hint 传送门亮了）→ 短缓扫
+  120 f → walk_leg 入框 (5.5,-3.5)（hint 走进传送门）→ 150 f 传送（8:1 落
+  生成框底中心 (1,55,-0.5) 重锚）→ 走 +z 4 m 下 frame（2 m 落无坠伤 →
+  (1,53,3.5) 重锚）→ 下界巡视（走环 E/S + sweep_gradual 240 f ×3：玄武岩
+  柱/熔岩海/红天/生成返程门——全缓扫，砍 v1 的 1000-f 瞬时跳扫与 2400-f
+  静帧）→ bookend 回落点 + 90 f 静止（hint 下界之旅）；speed 6 + view_
+  distance 8 + sim 3。**演示固定第三人称 2.5 m**（v1 的 C tap 已 no-op，
+  移除）。
+- **② 下界合金（门 254，~3-4 min）·新支**：主题 = netherite 材料链（V3-4
+  招牌零 demo 覆盖）。**scene 开局在下界**（`player.dimension=nether`，
+  首个非 overworld scene = 本批第一道门：最小 scene 探针实证）。预置 =
+  下界世界生成台地（种子 123456789 派生，probe 选点：平坦台地 + 玄武岩
+  柱/熔岩海入画）+ ancient_debris 露头 4 格（表面 depth-0，materials
+  范式）+ 熔炉（state 预置 1 煤 fuel，input/output 空）+ h0 钻石镐 + h1
+  金锭×4（下界金，prepared-start 记档）+ h2 钻石胸甲。**mobs pin
+  false**（聚焦资源环，避 ghast 火球；熔岩海+玄武岩+红天氛围足够）。拍
+  = P0 90 f（hint 黑矿石在下界）→ 挖 4 debris（真时长，hint 挖黑矿石）→
+  磁吸 → 熔炉 4 循环（开炉→放 debris slot 120→看火/进度→收 slot 122，
+  hint 熔炼黑矿石）→ E 2×2 合成锭（4 scrap + 4 gold，hint 矿石是合金之
+  源）→ 合成胸甲（1 锭 + 1 钻石胸甲，hint 合成合金）→ RMB 穿上（hint
+  合金甲）→ bookend 回 P0 第三人称（hint 末地的甲 = 章节闭环：下界备战
+  → 末地讨龙）。
+- **③ 末地传送门（门 255，~3 min，后续批）**：主题 = 嵌眼 + 1:1 传送 +
+  珍珠当传送工具。scene = 现 guide_dragon 的 overworld 段（12 格 frame
+  环 + 12 eye + 1 pearl + netherite 甲 4）。拍 = 嵌 12 眼（GOOD cell
+  末位）→ 传送 (40,53,0) → 末地地貌巡视（虚空/岛群/chorus/出口门/塔
+  晶）→ 珍珠 28° 40-m 掷入竞技场（珍珠教学归此支，不再是 ④ 的孤掷）→
+  bookend。**mobs pin false**（tour 不要龙/末影人）。
+- **④ 末影龙（门 256，~5-6 min，后续批）·A 真实弓战**：主题 = 先断疗再
+  讨龙。scene 开局在末地（竞技场 worldgen 自带 4 塔 + 6 晶 + 出口门），
+  预置 netherite 甲 4 + 弓 + 箭×40+，**mobs ON**（龙 f60 自刷 + wail）。
+  拍 = P0（天上盘旋的龙）→ 龙 f60 自刷 → **破 2 出口晶（手破瞬破）→
+  4 塔晶（柱脚 ~73-80° 仰角射箭）** → **弓战 40 箭**（战术 = 轨道圆伏
+  击：玩家站 r30 轨道径上，龙恒角速掠过 11.25-m 窗即放箭；perch 时玩家
+  >20-m 避吐息【吐息云落玩家脚位 20-m 内才中，退开 = miss】）→ 0 HP →
+  蛋 (0,54,0) + 23 orb（200 XP）+ 升天 → 出口门返程（900 f 冷却）→
+  bookend overworld。**全章最重 authoring**：需龙飞行预测器（orbit 解析
+  圆 + strafe/perch 状态机，night_aim 范式）+ `hhdragon` 探针面（hhmob
+  孪生，每 N 帧报龙位/状态）。风险 = 4 塔晶仰角 pin + 40 箭逐箭 pin +
+  玩家承伤管理（火球甲减 6→1.2；吐息 3 HP/s 效果不走甲减 = 走位规
+  避）。
+
+**章节使能**：①-④ 全部**零新 sim 面 / 零 format / sim 3 不 bump /
+banner 3.53.0 不 bump**（纯内容相位，复用 scene 维度开局 + mobs pin +
+day_length + view_distance pin + 珍珠 + 末地传送门 + 龙 boss + netherite
+纯数据链）。② 收尾默认 = **netherite 胸甲**（4 debris，喂 ④）；金默认 =
+**预置 4 金锭**（prepared-start 记档）；④ 破晶默认 = **全 6 晶**。
+
+### ⑫① guide_nether 重拍（门 253）
+
+10865f（3:01，16h① 首版）→ **2817f（0:46）**。v1 三缺陷（recon 用户
+config mobs-on 跑实证）：① **内容事故** = 无 mobs pin，用户 config
+（mobs on）下 hoglin f150 入镜 → **f3300 把 demo 玩家打死**（「被
+hoglin 杀死」，70% 尾段 = 死亡屏冻结）——门跑用 mobs-off 专用 config
+掩盖（PITS 489② 场景 seed 用户面拒收的孪生坑：门专用 config 掩用户
+面）② legacy 瞬时 sweep（1000-1200 px 一帧跳）+ 下界 2400-f 静帧
+（无太阳 = 字节恒等静帧）③ 无 hint / 无 speed（1× 慢放）。
+**灵魂沙坑**（recon 走速反解 0.13 b/s 起步误判 → 30-f 分辨率 1.14 b/s
+= 0.4× 实证）：落点区 biome = soul_sand_valley（表面 y52 灵魂沙）→
+4.3 校准的 walk 模型每腿 2.5× 高估 → **v1 的「walk loop」实际 =
+4×3-m 小圈**（v1 终 z2.87 = 漂移相消不可见）——场景表层手术
+（y52 → netherrack，x[-2..11] z[-4..14]，266 格 journal；diff-journal
+自动剔 37 个 no-op 格 = 存档纪律正确）。v2 = P0 90f（hint 点火传送
+门）→ look_point 渐变瞄底行顶面 + RMB 点火（hint 传送门亮了）→
+180f 缓扫 → 入框 + 150f 传送（pin 沿用 v1：aim (5.5,55,-3.5) /
+落 (1,55,-0.5) / yaw KEPT 0.0）→ 下 frame（2-m 落无坠伤）→ 下界巡
+视（7-m 环 ×4 + 300f 缓扫 ×4：玄武岩柱/红天/返程门）→ bookend 返
+程门正脸 90f（hint 下界之旅）；speed 6 + view_distance 8 + mobs
+false + sim 3。终态 = nether (0.931,53,3.719) hp20 + flint dmg 1
+（点火真实消耗）+ 实体 0。**门 253 全 PASS**：3048/3048（零 C++ 内容
+相位沿用）+ author ×2 字节恒等 + S2 双臂用户 config（save RAW EXACT
+**3937 B** + savenorm + 截图 92/93 RAW【1 = Mesa 无头读回相位竞态
+PITS 411⑥ 族，save 权威】+ 空闲审计 0 静帧）+ pacing 四向 RAW 字节
+恒等（A/B 6× + D --demo-speed 1 + P --probe，全用户 config）+ canary
+4 跨树（tm_dim_old bc60ef5）树内 + 跨树 RAW/savenorm EXACT ×4 + S1
+【菜单 f180 ×2 RAW EXACT **249750 B** = v3.53.0 锚 + 游戏 f60 无输入
+跨树 RAW EXACT】+ --list-demos 交叉检 OK 2817f 00:46 + 交图 8 帧。
+PITS 491 三坑。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
 - 逐支提交（验收后单独 commit，永不 `git add -A`，config 不入库）。
+- ⑫① 资产：guide_nether scene v2（2714 B md5 cbc38896，nether 表层
+  patch 266 格，手术脚本幂等 ×2）+ dmo 2817f（speed 6 + view_distance
+  8 + mobs false + sim 3）+ author 脚本 + segments json；index 重钉 2817。
 - 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
   materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river
