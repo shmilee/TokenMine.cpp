@@ -143,6 +143,19 @@
    "mode": "solo",
    "tags": [
     "end",
+    "portal",
+    "travel"
+   ],
+   "file": "guide_end.dmo",
+   "length_frames": 5733,
+   "title": "末地传送门"
+  },
+  {
+   "category": "dimension",
+   "seq": 4,
+   "mode": "solo",
+   "tags": [
+    "end",
     "dragon",
     "combat",
     "crystal"

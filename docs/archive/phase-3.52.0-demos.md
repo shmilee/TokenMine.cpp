@@ -785,20 +785,69 @@ nether 段 255 edits / states 6 / nether_entities 0 两档逐字；fluid
 17→18（+1 同袋域）。**零 C++ / 零 format / sim 3 不 bump / banner
 3.53.0 不变**（纯内容相位，canary 跨树 EXACT 结构免疫）。
 
+### ⑫③ guide_end 末地传送门（门 256，12-13/14）·新支
+
+**0:00 → 5733f（1:35）** = 维度章第三支：末地传送门的「搭建」体现（嵌 12 末影眼
+激活）+ 进末地 38-m 步行 tour + 出口传送门返程（与 ⑫① v3 手搭黑曜石框对仗：
+① = 放块，③ = 嵌眼）。场景 = guide_dragon v1 字节手术
+（`tools/scenes/patch_guide_end_scene.py`，gzip_pin 幂等 ×2，md5 **48682fc6**，
+1954 B：库存 h1-h5 清空只留 h0 ender_eye×12，平台/环 12 格/出生位/time 0.25/
+seed 123456789 逐字节不变）+ 世界规格 speed 6 / view_distance 8 / **mobs false**
+（末地 = 纯净台地 + 虚空 + 出口门，无末影人无龙）。
+
+**拍序 8 段（测量驱动，pin 全出 ve_p1-p5）**：
+
+| 段 | f | 内容 | 关键 pin |
+|---|---|---|---|
+| s1 | 0 | P0 静止 + 转台（v1 逐字）+ hint「末地传送门」f30 | (2.5,2.5) |
+| s2 | 240 | 嵌 12 眼（**v1 段逐字复用**：select 1 + w-hold 绕行 + 12 RMB 54-f 节奏 + GOOD cell (6,4) 末位 PITS 421）+ hint「把末影放入环中」 | 激活 f1088 `End portal activated at (6, 54, 6)` |
+| s3 | 1092 | step-out 跨 z4 框行 + 170° 300-f 电影 pan + hint「末地传送门亮了」+ 180-f 扫 + 回转 | rest (6.42,2.67)；出框静默取消倒计时（portalEntryStep 源码证） |
+| s4 | 1831 | hint「走进末地传送门」+ step-in 3.33-m 腿落中心 + 150-f 窗 → **travel f1980 = 装弹+60 逐帧** | `Traveled to end at (40, 53, 0) from (6, 54, 6)`；re-anchor (40.5,53,0.5) yaw +π/2 |
+| s5 | 2113 | 末地 38-m 步行 tour（19 腿 2-m 分块西行 + 4 缓扫：台地全貌/出口远观/中途/出口近观同框水晶） | 走速 4.3 b/s 实证（end_plains 无速度因子）；rests A/B/D/C 全 probe 实测 |
+| s6 | 4914 | hint「出口传送门返回」+ 3.3-m 跨框腿（踩 (2,53,1) **无火行** PITS 494①、穿非实 portal、落中心）+ 150-f 窗 → **return f5025** | `Traveled to overworld (end exit) at (0, 54, 0) from (0, 53, 1)`（v1 同形 from-cell） |
+| s7 | 5153 | 135° 1.5-s 缓转 + 点门 + hint「回到主世界」 | 落 (0.5,54,0.5) = spawnPoint（无床回落源码证） |
+| s8 | 5282 | hint「末地之旅」+ sweep 240-f + 回转 + 90-f 静止（日出） | 终姿 (0.5,54,0.5) |
+
+**hint 8 条**（主会话核证措辞池，缺字族规避）：末地传送门 / 把末影放入环中 /
+末地传送门亮了 / 走进末地传送门 / 来到末地 / 出口传送门返回 / 回到主世界 /
+末地之旅。
+
+**终态 pin（ve_a 存档 3138 B，四方 pacing 逐字节同）**：overworld (0.5,54,0.5)
+yaw 3.926908 pitch −0.131232 / hp 20 / hunger 18 / 库存 36 槽全空（12 眼耗净）/
+ow journal 656 = **eyed 12 精确集 + portal 9 精确集** + 平台 + y34/35 熔岩袋域
+82 格【10-f 零输入 control 实证同剥 40 no-op 格 = sim-3 世界生成基线面，demo
+零贡献——guide_nether ⑫① 同款既有 feature】/ end journal 31 = 入场平台 25
+obsidian + 6 晶火（D9）/ entities 双维 0 / time 0.4092499999999931。
+
+**门 256 全 PASS**：probe ve_p1→ve_p5 五轮（ve_p1 死亡二分 bis×14 定案晶火区；
+ve_p5 pin 收敛复现 ±0.0002）+ S2 双臂用户 config（save RAW **A==B EXACT 3138 B**
++ savenorm + 截图 191/191 RAW EXACT，主会话独立重跑复核）+ pacing 四向 RAW
+字节恒等（A/B 6× + D --demo-speed 1 + P --probe，3138 B ×4）+ 空闲审计 191×2 张
+零同态对（主会话独立复算）+ author ×2 字节恒等 + canary 4 跨树（tm_dim_old
+bc60ef5）RAW/savenorm EXACT ×4 + S1 双锚（title 249750 B ×2 + game f60 跨树
+RAW EXACT = 零字体/零 C++ 门面延续）+ --list-demos 交叉检 OK 5733f 01:35
+（index dimension 章 3→4 条，guide_dragon seq 3→4）+ 交图 8 帧（shotsB 30-f
+栅格）。**零 C++ / 零 format / sim 3 不 bump / banner 3.53.0**（纯内容相位）；
+PITS 494 三坑。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
 - 逐支提交（验收后单独 commit，永不 `git add -A`，config 不入库）。
-- ⑫①/⑫② 资产：guide_nether scene **v3**（2692 B md5 d4486e32，= v2
+- ⑫①/⑫②/⑫③ 资产：guide_nether scene **v3**（2692 B md5 d4486e32，= v2
   2714 B md5 cbc38896 −14 obsidian 环 + 4 泥土脚手架 + h1 obsidian×14
   + nether 表层 patch 266 格）+ guide_netherite scene（2556→3448 B
   演化，终 md5 41d382cb：overworld 框点亮 6 states + 基地熔炉预点
   燃料 + nether patch 399 格 + 4 矿洞 + 预置返程门 26 块 6 states +
-  玩家 nether 开局）；dmo ① **6748f v3 手建**（v2 2817f 留存 ⑫① 段）/
-  ② 6358f（均 speed 6 + view_distance 8 + mobs false + sim 3）；
-  index dimension 章 2→3 条（③末地传送门 / ④末影龙 = 后续批，seq 3
-  暂留 guide_dragon）；⑫① v3 工具 = build_guide_nether_v3.py +
-  patch_guide_nether_v3_scene.py（v2 工具对留存作历史）。
+  玩家 nether 开局）+ **guide_end scene（1954 B md5 48682fc6，=
+  guide_dragon v1 手术：库存只留 h0 ender_eye×12）**；dmo ①
+  **6748f v3 手建**（v2 2817f 留存 ⑫① 段）/ ② 6358f / **③ 5733f**
+  （均 speed 6 + view_distance 8 + mobs false + sim 3）；
+  index dimension 章 3→4 条（④ 末影龙弓战 = 后续批，seq 4 =
+  guide_dragon 待重拍）；⑫① v3 工具 = build/patch_guide_nether_v3.py
+  对（v2 工具对留存作历史）；⑫③ 工具 = build_guide_end.py +
+  patch_guide_end_scene.py + patch_guide_end_index.py（index 保真
+  更新器，no-op round-trip 字节恒等）。
 - 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
   materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river
