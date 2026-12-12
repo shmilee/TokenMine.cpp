@@ -131,4 +131,35 @@ public:
                                       bool honeyActive = false);
 };
 
+// PITS 490 (the 12-11 machine report's the demo's the crawl's): the
+// DEEP-NOOP's predicate — the worldgen's the scattered's trench's
+// water's the 2-state's flip's (the conveyor's + the sea's the
+// resupply's + the FLUID-1's the L<below's absorb's — no
+// convergence's attractor's on the staircase's geometry's) the
+// churn's cells' are deep: a WATER cell whose cumulative light-
+// opacity ABOVE it (the LGT-2's unified attenuation's: each fluid
+// kFluidLightAttenuation, each dry cell its block's lightOpacity)
+// reaches kMaxLight reads SKY 0 in BOTH of its states (air / water
+// — its own state never enters the sum ABOVE it), and so does every
+// cell BELOW it (their sky path includes this cell's 0-or-cost on
+// top of an already-full kMaxLight — clamped 0 in both); the cells
+// ABOVE never read through it (light travels top-down). Water is
+// non-emissive, so the block-light's twin holds from every emitter
+// ABOVE; the only path the toggle could carry is from an emitter
+// BELOW — the VERTICAL BELT (kMaxLight cells up and down in the
+// column) refuses the skip when one exists (the trench's floor's
+// census — the stone/grass's non-emissive's — makes the belt pass;
+// the OUT-OF-column's the deep's emitter's the documented's
+// residual's the unobserved's). Consumers: the fluid light's
+// pending's gate (the column's relight's a provable's no-op's the
+// 8-40-ms's box's the 93-ms's flush's the crawl's) + World's the
+// setFluid's dirty's gate (the re-mesh's the twin's no-op's the
+// mesh's churn's the second's half's the crawl's — the stale's face's
+// the light-0's black's renders identically to the fresh's, and any
+// exposure (the dig's) re-marks the chunk dirty = self-healing).
+// Air-changed cells (the burn pass's the fire's) and non-water
+// fluids (the emissive's lava's) never qualify.
+bool fluidDeepLightNoop(const World& world, const BlockRegistry& blocks,
+                        const BlockPos& p);
+
 } // namespace mc

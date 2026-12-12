@@ -51,7 +51,7 @@ BUTTONS = {"left": 0x01, "right": 0x02, "middle": 0x04}
 # kDemoSimVersion — the replay-admissibility gate, NOT the project
 # version; BUMP IT with the C++ constant, the v3.14.0/V3-8b gamepad
 # input-semantics change = 2).
-SIM_VERSION = 2
+SIM_VERSION = 3  # the src/core/demo.hpp kDemoSimVersion twin (PITS 396①)
 
 # The example's timeline (the design's contract's "simple version": the
 # spawn area's look-around + the mine hold + the inventory + the end's

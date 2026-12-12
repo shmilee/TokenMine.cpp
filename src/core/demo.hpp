@@ -70,7 +70,13 @@ inline constexpr const char* kDemoFileVersion = TM_VERSION;
 // interpretation, so a sim-1 demo carrying L3/RT/B events would
 // silently behave differently = the bump (the discipline's "input
 // routing" clause, first real instance).
-inline constexpr int kDemoSimVersion = 2;
+// 3 (v3.53.0, PITS 490) = the WORLDGEN change: the no-caves-under-
+// the-sea guard (height < seaLevel -> never carved) — a fresh world's
+// baked fluid/terrain state differs (the submarine cave system's the
+// removed's), so a sim-2 demo replaying into a sim-3 world hits a
+// different fluid journal = the bump (the worldgen = the sim face's
+// the twin's the V3-10a precedent's).
+inline constexpr int kDemoSimVersion = 3;
 
 // The demo dt's bound: the main loop's kMaxDt clamp (the same value —
 // a recorded wall dt is already clamped by the loop, an author's 1/60
@@ -243,6 +249,24 @@ struct DemoWorldSpec {
     // verbatim (the bit-level belt — the old dmo's unchanged).
     bool dayLengthPresent = false;
     double dayLength = 0.0;
+    // The user's 12-11 machine report (the demo's 6x's the fly-out's
+    // crossing's the pre-generated's the scene's the disk's = the
+    // streaming's engage's the config's view_distance's 80's the
+    // radius-64's the 12853-column's the fill's the 36x's fps's
+    // collapse's the pacing's no-catch-up's drift's): the demo's VIEW's
+    // DISTANCE's pin — the Scene-form's OPTIONAL `view_distance` (a
+    // strict int, the settings' page's 4..64's the kStreamCapRadius's
+    // twin closed bound): present = the replay SESSION's
+    // world.view_distance's override (the streaming's radius + the
+    // fog's fill clamp's the single source's — the tour's the disk's
+    // crossing's the fill's capped to the content's extent's, the
+    // fog's rim's follows's), absent = the config's value's verbatim
+    // (the bit-level belt — the old's dmo's unchanged). Applied BEFORE
+    // buildScene (the seed adoption's twin site): the streamRadius's
+    // read is one-shot at the init's, the nether's / the End's twins'
+    // copy it from the same config's face's.
+    bool viewDistancePresent = false;
+    int viewDistance = 8;
 };
 
 // One recorded / authored input event: the demo frame index (0-based,

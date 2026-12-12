@@ -216,7 +216,22 @@ bool World::setFluid(int x, int y, int z, FluidKind kind,
     } else {
         pruneFluidChunk(*chunk, cp, kind);
     }
-    markNeighborChunksDirty(local.x, local.y, local.z, cp);
+    // PITS 490: the MESH's the churn's the twin's the gate's — (a)
+    // the deep-noop's the provable's (the shared's fluid.hpp's
+    // predicate's the light's pending's gate's the twin's — the
+    // stale's light-0's face's renders identically's the exposure's
+    // self-healing's the setBlock's re-mark's); (b) the CHURN-STEADY's
+    // the bounded's (the cell's in the PREVIOUS tick's the changed's
+    // set's the period-1's self-flicker's the witness's — the re-mesh's
+    // the <=1-tick's phase's lag's the twin's the flicker's the
+    // existing's; the first-touch's the pour's front's the settle's
+    // final's + the game code's (the inFluidTick's false's) the mark's
+    // the legacy's the untouched's). Null probe's + empty's memory's
+    // = the legacy's mark-every-write's bit-for-bit's.
+    const bool churnSteady = m_inFluidTick && m_prevFluidChanged.count(p) > 0;
+    if (!churnSteady && (!m_meshInvisibleProbe || !m_meshInvisibleProbe(p))) {
+        markNeighborChunksDirty(local.x, local.y, local.z, cp);
+    }
     // PIPE-2: the cell-mutation observer — only on success (the no-op
     // returns above are silent: an unchanged cell is not a mutation).
     if (m_observer) {
@@ -506,6 +521,7 @@ void World::wakeFluidChunks(const ChunkPos& pos) {
 
 // A block sitting on a chunk face shares that face with the neighbor
 // chunk; the neighbor's mesh may have culling decisions that now change.
+
 void World::markNeighborChunksDirty(int lx, int ly, int lz,
                                     const ChunkPos& pos) {
     // The edited chunk itself (every caller wrote to it first) plus the

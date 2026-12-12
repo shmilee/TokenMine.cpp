@@ -426,6 +426,26 @@ bool WorldGenerator::caveCarvesCell(int wx, int wy, int wz, int height) const {
     if (!m_params.cavesEnabled) {
         return false;
     }
+    // PITS 490 (the 12-11 machine report's the demo's the crawl's):
+    // NO caves under the sea. An underwater column (height < seaLevel:
+    // fillTerrain's water run sits above it) with a cave in the band is
+    // a sealed pocket beneath the ocean water — the sea's w8 columns
+    // above the open shafts cascade into the network (1 cell/tick), the
+    // sealed pockets refill through thin slices as a w6/w5 pipeline
+    // (the conveyor's the sea's the side feed's the cave-floor pool's
+    // the L<B's absorb's the perpetual's the 2-state's the flip's the
+    // 257-cells'/tick's the steady's the churn's the fluid-light's
+    // queue's + the re-mesh's the saturation's). The bake's
+    // equilibrium's is a solid column (the cave's the floor's the
+    // stone's the static's the twin's); the carve's the only's the
+    // non-equilibrium's source's. A column's the guard's the
+    // spawn-clear's the GEN-1's per-chunk's early's return's the
+    // twin's (height's the column's the constant's the cheap's the
+    // pre-computed's). Dry's columns' (height >= seaLevel's) the
+    // caves' the bit-for-bit's the legacy's.
+    if (height < m_params.seaLevel) {
+        return false;
+    }
     // GEN-1: the spawn clear zone — a chunk whose column is within
     // `spawn_clear_columns` of the world origin on BOTH axes is never
     // carved (the spawn candidate columns, {-1,0}², must keep intact dry

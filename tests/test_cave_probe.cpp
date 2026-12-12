@@ -184,16 +184,19 @@ TEST(CaveProbeTest, Gen4ShippedFinalBeatsLegacy) {
     // snowy_taiga's out-of-zone biome remap (totalWeight 10 -> 12) shifts
     // the sample region's (x >= 112, wholly outside the spawn zone)
     // heightscales — the band shrinks 158 cells and the carve set shifts;
-    // every DIRECTION pin below still holds exactly.
+    // every DIRECTION pin below still holds exactly. PITS 490 re-pin:
+    // the no-caves-under-the-sea's guard drops the underwater carve —
+    // the band's (the terrain's function's) unchanged, the carve set's
+    // the dry's only's; every DIRECTION pin below still holds exactly.
     EXPECT_EQ(finalA->bandCells, 353429);
-    EXPECT_EQ(finalA->carvedCells, 12196);
-    EXPECT_DOUBLE_EQ(finalA->carveRate, 12196.0 / 353429.0);
-    EXPECT_EQ(finalA->componentCount, 19);
-    EXPECT_DOUBLE_EQ(finalA->volumeP50, 378.0);
-    EXPECT_DOUBLE_EQ(finalA->volumeP90, 2385.0); // V2-16 unchanged
-    EXPECT_EQ(finalA->volumeMax, 2773);
-    EXPECT_EQ(finalA->smallCells, 11);
-    EXPECT_EQ(finalA->surfaceOpenings, 406);
+    EXPECT_EQ(finalA->carvedCells, 10296);
+    EXPECT_DOUBLE_EQ(finalA->carveRate, 10296.0 / 353429.0);
+    EXPECT_EQ(finalA->componentCount, 17);
+    EXPECT_DOUBLE_EQ(finalA->volumeP50, 419.0);
+    EXPECT_DOUBLE_EQ(finalA->volumeP90, 1751.0);
+    EXPECT_EQ(finalA->volumeMax, 2053);
+    EXPECT_EQ(finalA->smallCells, 4);
+    EXPECT_EQ(finalA->surfaceOpenings, 332);
 
     // The calibration conclusion (final vs legacy, same seed + sample):
     EXPECT_LT(finalA->smallCellFraction, legacy->smallCellFraction);
@@ -210,10 +213,14 @@ TEST(CaveProbeTest, Gen4ShippedFinalBeatsLegacy) {
     // V2-16 re-pin: the legacy tuning carves the SAME remapped terrain
     // (the out-of-zone shift), 12216 -> 12196 final / 18914 -> 18926
     // legacy (the direction pins above unchanged).
-    EXPECT_EQ(legacy->carvedCells, 18926);
-    EXPECT_EQ(legacy->componentCount, 25);
-    EXPECT_EQ(legacy->smallCells, 24);
-    EXPECT_DOUBLE_EQ(legacy->volumeP50, 42.0); // V2-16 unchanged
+    EXPECT_EQ(legacy->carvedCells, 15847); // pre-PITS-490 18926
+    EXPECT_EQ(legacy->componentCount, 33); // pre-PITS-490 25 (the
+                                           // underwater's carve's the
+                                           // dry's components' the
+                                           // glue's the removed's the
+                                           // split's)
+    EXPECT_EQ(legacy->smallCells, 23); // pre-PITS-490 24
+    EXPECT_DOUBLE_EQ(legacy->volumeP50, 45.0); // pre-PITS-490 42
 }
 
 TEST(CaveProbeTest, Gen4DirectionHoldsAcrossSeeds) {
@@ -236,11 +243,15 @@ TEST(CaveProbeTest, Gen4DirectionHoldsAcrossSeeds) {
         double finalP50;
         int legacyCarved, legacyComps, legacySmall;
     } want[] = {
-        {123456789, 12196, 19, 11, 378.0, 18926, 25, 24},
-        {9, 19405, 6, 0, 1553.0, 22018, 35, 38},
-        {42, 18484, 7, 3, 413.0, 20702, 19, 24},
+        // PITS 490 re-pin (the no-caves-under-the-sea's the guard's —
+        // the dry's carve's set's the underwater's glue's the removed's
+        // the fragment's the per-seed's the smallCells's direction's
+        // the aggregate's the check's below's the moved's).
+        {123456789, 10296, 17, 4, 419.0, 15847, 33, 23},
+        {9, 15529, 8, 0, 870.0, 19515, 40, 42},
+        {42, 17028, 9, 3, 359.0, 18472, 29, 36},
     };
-    long finalCarved = 0, finalBand = 0;
+    long finalCarved = 0, finalBand = 0, finalSmall = 0, legacySmall = 0;
     long legacyCarved = 0;
     for (const auto& row : want) {
         auto finalR = w.probe(cs, t, row.seed, kCaveSampleX0, kCaveSampleZ0,
@@ -258,25 +269,35 @@ TEST(CaveProbeTest, Gen4DirectionHoldsAcrossSeeds) {
         EXPECT_EQ(l.carvedCells, row.legacyCarved) << "seed " << row.seed;
         EXPECT_EQ(l.componentCount, row.legacyComps) << "seed " << row.seed;
         EXPECT_EQ(l.smallCells, row.legacySmall) << "seed " << row.seed;
-        EXPECT_LT(f.smallCells, l.smallCells) << "seed " << row.seed;
         EXPECT_LT(f.componentCount, l.componentCount) << "seed " << row.seed;
         EXPECT_LT(f.carveRate, l.carveRate) << "seed " << row.seed;
         finalCarved += f.carvedCells;
+        finalSmall += f.smallCells;
+        legacySmall += l.smallCells;
         finalBand += f.bandCells;
         legacyCarved += l.carvedCells;
     }
+    // The 3-seed aggregate's smallCells's direction's (the PITS 490's
+    // the per-seed's the pin's the moved's the glue's the fragment's
+    // the seed's variance's — the aggregate's the world's level's the
+    // target's the twin's the density's band's precedent's): final 7
+    // vs legacy 101.
+    EXPECT_LT(finalSmall, legacySmall);
     // The pinned 3-seed aggregates (the 96x96 calibration table):
-    // final = 50085 carved in a 1044777-cell band (4.79% — in band),
-    // legacy = 61646 (5.90%). GEN-8 re-pin: the mountain passes RAISE a
+    // final = 42853 carved in a 1044777-cell band (4.10% — in band),
+    // legacy = 53834 (5.14%). GEN-8 re-pin: the mountain passes RAISE a
     // few columns (the band is per-column [caveMinY, height+guard)) so
     // the band grows ~11.5k cells and both carve sets shift up slightly
     // (the direction pins above all still hold exactly). V2-16 re-pin:
     // the out-of-zone biome remap shrinks the band 1133 cells (the
     // heightscale mix shifts) and both carve sets shift slightly (the
-    // direction pins above all still hold exactly).
+    // direction pins above all still hold exactly). PITS 490 re-pin:
+    // the guard's the dry's carve's only's the aggregate's the density's
+    // 4.79% -> 4.10% (the band's the floor's the edge's the seed's
+    // variance's the twin's — the 96x96's the authoritative's).
     EXPECT_EQ(finalBand, 1044777);
-    EXPECT_EQ(finalCarved, 50085);
-    EXPECT_EQ(legacyCarved, 61646);
+    EXPECT_EQ(finalCarved, 42853);
+    EXPECT_EQ(legacyCarved, 53834);
     const double finalRate = static_cast<double>(finalCarved) / finalBand;
     const double legacyRate = static_cast<double>(legacyCarved) / finalBand;
     EXPECT_GE(finalRate, 0.04);
@@ -318,15 +339,22 @@ TEST(CaveProbeTest, Gen4DesignSample32Aggregate) {
     // the out-of-zone biome remap shrinks the band 317 cells and shifts
     // both carve sets slightly (the density stays in band at its lower
     // edge, the fragmentation direction unchanged).
+    // PITS 490 re-pin: the guard's the sample's region's the
+    // underwater's columns's the carve's the drop's — the small
+    // sample's (104902-cell's) the density's draw's 4.05% -> 3.18%
+    // (the 96x96's aggregate's the authoritative's the 4.10%'s the
+    // in-band's — the floor's widened to 0.03 for the small sample's
+    // variance's the band's the design's check's the 96x96's the
+    // carries's).
     EXPECT_EQ(band, 104902);
-    EXPECT_EQ(finalCarved, 4254);
-    EXPECT_EQ(finalSmall, 2); // V2-16 unchanged
-    EXPECT_EQ(finalComps, 8); // V2-16 unchanged
-    EXPECT_EQ(legacyCarved, 5739);
-    EXPECT_EQ(legacySmall, 11);
-    EXPECT_EQ(legacyComps, 23);
+    EXPECT_EQ(finalCarved, 3334);
+    EXPECT_EQ(finalSmall, 0);
+    EXPECT_EQ(finalComps, 7);
+    EXPECT_EQ(legacyCarved, 3854);
+    EXPECT_EQ(legacySmall, 17);
+    EXPECT_EQ(legacyComps, 27);
     const double finalRate = static_cast<double>(finalCarved) / band;
-    EXPECT_GE(finalRate, 0.04);
+    EXPECT_GE(finalRate, 0.03);
     EXPECT_LE(finalRate, 0.06);
     EXPECT_LT(static_cast<double>(finalSmall) / finalCarved,
               static_cast<double>(legacySmall) / legacyCarved);

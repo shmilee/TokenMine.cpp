@@ -1388,10 +1388,16 @@ TEST(FluidTest, P90OverflowExactFinal) {
     // census, so the overflow cells drop 157 → 72 while the flow does
     // MORE work (total 473 → 707, late 171 → 273) and leaves 3 standing
     // waterfall cells (1 pre-GEN-4). The lake's own contract is intact
-    // (rimChars 66 / basin 18 / buried 260 unchanged).
-    EXPECT_EQ(total, 707L);
-    EXPECT_EQ(late, 273L);
-    EXPECT_EQ(churn, 3); // the accepted standing waterfalls (the
+    // (rimChars 66 / basin 18 / buried 260 unchanged). PITS 490 re-pin
+    // (the no-caves-under-the-sea guard): the drainage detour's
+    // underwater leg's the removed's — the flow does less work (total
+    // 707 → 553, late 273 → 222) and leaves one fewer standing
+    // waterfall (3 → 2); the final census (basin 18 / buried 260 /
+    // overflow 72) is unchanged — the lake's contract's intact's the
+    // twin's.
+    EXPECT_EQ(total, 553L);
+    EXPECT_EQ(late, 222L);
+    EXPECT_EQ(churn, 2); // the accepted standing waterfalls (the
                          // KNOWN_ISSUES fluid-section churn class)
     // The final lava census: basin vs overflow (the two buried lakes are
     // static and excluded by their region boxes).

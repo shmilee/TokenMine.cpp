@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "world/chunk.hpp"
+#include "world/lighting.hpp" // kFluidLightAttenuation / kMaxLight (fluidDeepLightNoop)
 
 namespace mc {
 
@@ -775,6 +776,11 @@ std::vector<BlockPos> FluidSim::tick(World& world,
                                      const BlockRegistry& blocks,
                                      const std::set<ChunkPos>* flammable,
                                      bool honeyActive) {
+    // PITS 490: the churn-steady's the memory's the bracket's (the
+    // apply's setFluid's the previous-tick's the set's the gate's the
+    // twin's the deep-noop's; the end's the deduped's changed's the
+    // source's the single's).
+    world.beginFluidTick();
     // Reaction first: it separates the kinds (a converted cell becomes a
     // block), so the per-kind scans that follow see 6-disjoint fluids.
     std::vector<BlockPos> changed = reactLavaWithWater(world, blocks);
@@ -813,7 +819,67 @@ std::vector<BlockPos> FluidSim::tick(World& world,
                         return a == b;
                     }),
         changed.end());
+    world.endFluidTick(changed);
     return changed;
+}
+
+// PITS 490: the DEEP-NOOP's predicate (see fluid.hpp's the proof's
+// comment). The two consumers' the shared's single source's (the
+// light's pending's gate's the game_frame's + the World's setFluid's
+// dirty's gate's the mesh's churn's twin's).
+bool fluidDeepLightNoop(const World& world, const BlockRegistry& blocks,
+                        const BlockPos& p) {
+    // The cell's CURRENT state (the flip's the complement's phase's —
+    // the drained's ticks' read AIR's the wet's ticks' read WATER's):
+    // a BLOCK (the fire's the burn pass's the same changed's vector's)
+    // is the emissive's candidate's = the KEEP's (the relight's the
+    // real's); the air/water's the fluid's toggle's the geometry's
+    // decides's (the both states' the light's the twin's the 0's the
+    // deep's).
+    const BlockID here = world.getBlock(p.x, p.y, p.z);
+    if (here.valid() && here != BlockID::air()) {
+        return false;
+    }
+    const std::uint8_t code = world.getFluid(p.x, p.y, p.z);
+    if (code != 0 && fluidKindOf(code) != FluidKind::Water) {
+        return false; // the lava's the emissive's the twin's
+    }
+    // The cumulative opacity strictly ABOVE (the LGT-2's sky scan's
+    // twin expression): scanned UPWARD from the cell (the early break's
+    // the first 15's — the churn's band's the plug/cap's the close's
+    // ~10 reads's vs the world-top's the 127's the gate-catch's the
+    // 70k-read's the churn's tick's).
+    int opacity = 0;
+    for (int y = p.y + 1; y < kWorldHeight && opacity < kMaxLight; ++y) {
+        const BlockID b = world.getBlock(p.x, y, p.z);
+        const std::uint8_t f = world.getFluid(p.x, y, p.z);
+        // The LGT-2's propagation cost's the twin's: the fluid's
+        // kFluidLightAttenuation's, a non-air block's the max(1,
+        // lightOpacity)'s (the sky's the "at least 1 per step's" the
+        // zero-opacity plant's the conservative's the over-count's
+        // the gate's the refuses's more's = the safe's direction's),
+        // the air's 0's.
+        opacity += (f != 0) ? kFluidLightAttenuation
+                            : (b.valid() && b != BlockID::air())
+                                  ? std::max(1, blocks.at(b).properties
+                                                  .lightOpacity)
+                                  : 0;
+    }
+    if (opacity < kMaxLight) {
+        return false; // the sky still reaches the cell
+    }
+    // The vertical emissive belt (the block light's kMaxLight's range's
+    // the column's face's).
+    const int lo = std::max(0, p.y - kMaxLight);
+    const int hi = std::min(kWorldHeight - 1, p.y + kMaxLight);
+    for (int y = lo; y <= hi; ++y) {
+        const BlockID b = world.getBlock(p.x, y, p.z);
+        if (b.valid() && b != BlockID::air() &&
+            blocks.at(b).properties.lightEmission > 0) {
+            return false;
+        }
+    }
+    return true;
 }
 
 } // namespace mc

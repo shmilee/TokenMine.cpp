@@ -241,6 +241,11 @@ void Game::update(double dt) {
         integrateMeshJobs(endCtx());
         integrateStreamedColumns(endCtx());
     }
+    // The PRE-travel capture (the unload's consistent pair — the
+    // position's + the dimension's are both this frame's pre-travel's
+    // there's). The streaming family below RE-RESOLVES its own ctx (the
+    // travel's frame's mid-update flip's — the PITS 490's phantom
+    // disk's the stale capture's gate-catch's).
     DimCtx activeCtx =
         playerInNether() ? netherCtx()
         : playerInEnd() ? endCtx() : overworldCtx();
@@ -529,13 +534,29 @@ void Game::update(double dt) {
     // inert without a --save slot or with the interval off (0).
     updateAutoSave(dt);
 
+    // The streaming family's ctx — RE-RESOLVED here, NOT the top-of-
+    // update's capture: a TRAVEL frame flips m_playerDimension AND the
+    // player's coordinate space mid-update (the portal's countdown's
+    // completion in updatePortalEntry / updateEndPortalEntry, above).
+    // The stale capture's streamChunks would then run the SOURCE
+    // dimension's decision on the DESTINATION dimension's coordinates —
+    // the phantom disk (the dragon's End-entry's col (2,0)'s read as
+    // the OVERWORLD's block (32..47, 0..15)'s — outside the demo area's
+    // — the overworld's radius-64 fill's centered on the End's landing's,
+    // the 12-11 machine report's gate-catch's, TEMP-ENGAGE's delimit-
+    // ation's). The top-of-update's capture (the unloadFarColumns's
+    // above) keeps its PRE-travel position's + dimension's pair — the
+    // consistent one's (the travel's not yet happened's there's).
+    const DimCtx streamCtx =
+        playerInNether() ? netherCtx()
+        : playerInEnd() ? endCtx() : overworldCtx();
     // Streaming decision + generation jobs: posted after every
     // main-thread World write of this frame (interaction, fluids) and
     // after meshing. The workers run from here until the next flush while
     // the main thread only reads the World (rendering); generation jobs
     // touch no shared state at all (pure generator into the job's own
     // scratch chunks).
-    streamChunks(activeCtx);
+    streamChunks(streamCtx);
     // Worker meshing (PIPE-1): snapshot + post for the nearest eligible
     // dirty columns. AFTER streamChunks and BEFORE postLightJobs — the
     // post order gen -> mesh -> light keeps this frame's lighting job the
@@ -543,7 +564,7 @@ void Game::update(double dt) {
     // V3-1 Phase B: the ACTIVE dimension only (the frozen dimension's
     // dirty set does not grow — its world is a time capsule, so there
     // is nothing to mesh; the posts that matter are the player's).
-    postMeshJobs(activeCtx);
+    postMeshJobs(streamCtx);
     // Lighting for chunks that appeared this frame (streamed-in columns,
     // or the placement path's synchronous creation): up to two worker
     // jobs (99.10) — two bit-level-independent column boxes run in
@@ -552,7 +573,7 @@ void Game::update(double dt) {
     // render one frame dark (light 0) and are re-meshed with the correct
     // light the frame after the jobs complete — deterministic,
     // frame-locked by the flush.
-    postLightJobs(activeCtx);
+    postLightJobs(streamCtx);
     // 99.11: the fluid catch-up light jobs — the budgeted worker drain
     // of m_fluidLightPending (filled by the fluid tick above; the old
     // synchronous bounding-box re-light there was the frame's entire
@@ -563,7 +584,7 @@ void Game::update(double dt) {
     // them (the 99.10 parallel safety is per-plan). The reap + the
     // dirtyOut application land at the next frame's collectLitColumns —
     // the fluid columns' chunks re-mesh with the new light then (99.4).
-    postFluidLightJobs(activeCtx);
+    postFluidLightJobs(streamCtx);
 }
 
 // ---------------------------------------------------------------------------
@@ -2792,6 +2813,24 @@ void Game::updateNetherFluidTick() {
         // deviation; the nether fire segment is Phase C). So the
         // overworld's fire-registration loop has no twin here.
         for (const ColumnPos& col : changedCellColumns(changed)) {
+            // PITS 490: the churn-steady's the column's the skip's
+            // (the overworld's gate's the A's the nether's the twin's
+            // — the settled's lava's the zero-churn's the memory's
+            // empty's the legacy's the bit-for-bit's).
+            bool steady = true;
+            for (const BlockPos& p : changed) {
+                if (floorDiv(p.x, kChunkSize) != col.x ||
+                    floorDiv(p.z, kChunkSize) != col.z) {
+                    continue;
+                }
+                if (!m_nether.world->inPrevFluidTick(p)) {
+                    steady = false;
+                    break;
+                }
+            }
+            if (steady) {
+                continue;
+            }
             m_nether.fluidLightPending.insert(col);
         }
     }
@@ -2821,6 +2860,23 @@ void Game::updateEndFluidTick() {
         // documented deviation). So the overworld's fire-registration
         // loop has no twin here.
         for (const ColumnPos& col : changedCellColumns(changed)) {
+            // PITS 490: the churn-steady's the column's the skip's
+            // (the nether's twin's — the End's the fluidless's the
+            // zero-churn's the memory's empty's the legacy's).
+            bool steady = true;
+            for (const BlockPos& p : changed) {
+                if (floorDiv(p.x, kChunkSize) != col.x ||
+                    floorDiv(p.z, kChunkSize) != col.z) {
+                    continue;
+                }
+                if (!m_end.world->inPrevFluidTick(p)) {
+                    steady = false;
+                    break;
+                }
+            }
+            if (steady) {
+                continue;
+            }
             m_end.fluidLightPending.insert(col);
         }
     }
@@ -2853,6 +2909,76 @@ void Game::updateOverworldFluidPass(double dt) {
             0;
         const std::vector<BlockPos> changed = FluidSim::tick(
             m_world, m_blocks, &m_flammableChunks, honeyActive);
+        // V3-26 demo_probe: the fluid churn's feed (the hhmob's twin —
+        // the probe's gate's only's, the zero-sim's the read-only's):
+        // the tick's changed's cells' (the worldgen's the fluid's
+        // artifact's the flip's the delimitation's — the coast's
+        // settle's surgery's the measurement's face's). Every 10th's
+        // tick's the full's list's (the flip's set's the union's the
+        // 2-phase's capture's); every tick's the COUNT's line's.
+        if (m_args.probe && !changed.empty()) {
+            std::string dump = "hhfluid f=" + std::to_string(m_frameCount) +
+                               " n=" + std::to_string(changed.size());
+            // The two PHASES of the flip (the 1-tick's period's the
+            // 2-state's belt): a 5-tick's offset's = the complement's
+            // phase's (the union's the 2 samples' = the full's moving's
+            // set's — the coast's settle's surgery's the drain's list's).
+            if (m_frameCount % 30 == 0 || m_frameCount % 30 == 15) {
+                for (const BlockPos& cp : changed) {
+                    dump += " " + std::to_string(cp.x) + "," +
+                            std::to_string(cp.y) + "," +
+                            std::to_string(cp.z) + "=" +
+                            std::to_string(static_cast<int>(
+                                m_world.getFluid(cp.x, cp.y, cp.z)));
+                }
+            }
+            MC_LOG_INFO(dump);
+            // hhgate: the deep-noop gate's the verdict's the first's
+            // 8 cells (the S's skip's the K's the queue's the twin's).
+            if (m_frameCount % 300 == 0) {
+                std::string pv = "hhgate f" +
+                    std::to_string(m_frameCount) + ":";
+                int i = 0;
+                for (const BlockPos& cp : changed) {
+                    if (i++ >= 8) break;
+                    pv += " " + std::to_string(cp.x) + "," +
+                          std::to_string(cp.y) + "," +
+                          std::to_string(cp.z) + "=" +
+                          (fluidDeepLightNoop(m_world, m_blocks, cp)
+                               ? "S" : "K");
+                }
+                MC_LOG_INFO(pv);
+            }
+            {
+                // Every full sample (the %30's and the %30==15's —
+                // the column's the phase-lock's the parity's the
+                // %60's only's the gate catch's).
+                std::set<std::pair<int, int>> cols;
+                for (const BlockPos& cp : changed) {
+                    cols.insert({cp.x, cp.z});
+                }
+                for (const auto& c : cols) {
+                    std::string prof = "hhcol x=" +
+                        std::to_string(c.first) + " z=" +
+                        std::to_string(c.second) + ":";
+                    // The FULL stack (the fluid's + the block's —
+                    // the plug's surgery's the vent's air run's the
+                    // roof's the delimitation's face's).
+                    for (int y = 0; y < 62; ++y) {
+                        const auto f = static_cast<int>(
+                            m_world.getFluid(c.first, y, c.second));
+                        const auto b = m_world.getBlock(c.first, y,
+                                                        c.second);
+                        prof += " " + std::to_string(y) + "=" +
+                            (f != 0 ? ("w" + std::to_string(f))
+                                    : (b.valid() ?
+                                          ("b" + std::to_string(b.value))
+                                          : "-"));
+                    }
+                    MC_LOG_INFO(prof);
+                }
+            }
+        }
         // Phase 64: the burn pass (inside the tick above) turns flamable
         // blocks into FIRE blocks via world.setBlock — it bypasses the
         // Game setBlock choke point, so register the changed cells that
@@ -2869,8 +2995,38 @@ void Game::updateOverworldFluidPass(double dt) {
         // The burn pass's fire cells ride the SAME `changed` vector: a
         // fire is a light-15 source, so its column needs the re-light
         // just like a shifted fluid level (changedCellColumns merges
-        // every cell of one column into one entry).
+        // every cell of one column into one entry). PITS 490: the
+        // DEEP-NOOP gate's the per-column's (the worldgen's the
+        // scattered's trench's water's the 2-state's flip's the churn's
+        // the ~170-columns' the per-tick's the 2-per-frame's drain's
+        // the unbounded's queue's the 93-ms's flush's the demo's the
+        // crawl's — see fluidDeepLightNoop's proof).
         for (const ColumnPos& col : changedCellColumns(changed)) {
+            bool skippable = true;
+            for (const BlockPos& p : changed) {
+                if (floorDiv(p.x, kChunkSize) != col.x ||
+                    floorDiv(p.z, kChunkSize) != col.z) {
+                    continue;
+                }
+                if (m_world.inPrevFluidTick(p)) {
+                    continue; // the churn-steady's (the previous's
+                               // tick's the same's cell's the period-1's
+                               // self-flicker's — the relight's the
+                               // <=1-tick's the phase's the lag's the
+                               // bounded's the twin's)
+                }
+                if (!fluidDeepLightNoop(m_world, m_blocks, p)) {
+                    skippable = false;
+                    break;
+                }
+            }
+            if (skippable) {
+                continue; // every cell's the provable's no-op's (the
+                           // deep's) or the bounded's steady's (the
+                           // film's) — the relight's the phase's the
+                           // lag's the twin's the cost's the only's
+                           // face's
+            }
             m_fluidLightPending.insert(col);
         }
     }

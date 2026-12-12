@@ -293,6 +293,30 @@ Result<DemoWorldSpec> parseWorldSpec(const Json& world) {
             spec.dayLengthPresent = true;
             spec.dayLength = dv;
         }
+        // The user's 12-11 machine report (the palace's fly-out's the
+        // pre-generated's the disk's the crossing's the streaming's
+        // engage's the config's view_distance's 80's the radius-64's
+        // the 12853-column's fill's = the 6x's pacing's 36x's
+        // collapse's): the demo's VIEW's DISTANCE's pin — the optional
+        // `view_distance` (a strict int, the settings' page's 4..64's
+        // the kStreamCapRadius's twin closed bound): present = the
+        // replay session's world.view_distance's override (the
+        // streaming's radius + the fog's the single source's — the
+        // tour's the crossing's fill's capped to the content's),
+        // absent = the config's value's verbatim (the bit-level belt —
+        // the old's dmo's unchanged).
+        const Json* viewDist = world.find("view_distance");
+        if (viewDist != nullptr) {
+            long long vv = 0;
+            if (!isIntValue(*viewDist, vv) || vv < 4 || vv > 64) {
+                return MC_FAIL("demo world (scene): 'view_distance' must "
+                               "be an integer 4..64 (the demo's view's "
+                               "distance's pin, the settings' page's "
+                               "twin bound)");
+            }
+            spec.viewDistancePresent = true;
+            spec.viewDistance = static_cast<int>(vv);
+        }
         // The closed's set's belt (the memberCount's raw's count's the
         // 4th's unknown's key's the gate-247's test-catch — the
         // growth_speed's the pre-'speed's 3-key's count's the same's
@@ -301,11 +325,13 @@ Result<DemoWorldSpec> parseWorldSpec(const Json& world) {
             const std::string& key = kv.first;
             if (key != "type" && key != "name" &&
                 key != "growth_speed" && key != "speed" &&
-                key != "mobs" && key != "day_length") {
+                key != "mobs" && key != "day_length" &&
+                key != "view_distance") {
                 return MC_FAIL("demo world (scene) must have the keys "
                                "'type', 'name' and the optional "
                                "'growth_speed'/'speed'/'mobs'/'day_"
-                               "length' only (the unknown key's '" +
+                               "length'/'view_distance' only (the "
+                               "unknown key's '" +
                                key + "')");
             }
         }
@@ -746,6 +772,14 @@ std::string serializeDemoJson(const DemoFile& file) {
         // belt: the old's dmo's the verbatim's serialize's twin)).
         if (file.world.dayLengthPresent) {
             world["day_length"] = Json(file.world.dayLength);
+        }
+        // The user's 12-11 report: the scene's view's distance's pin
+        // (the optional's key — the absent's form when not pinned (the
+        // config's value's belt: the old's dmo's the verbatim's
+        // serialize's twin)).
+        if (file.world.viewDistancePresent) {
+            world["view_distance"] =
+                Json(static_cast<long long>(file.world.viewDistance));
         }
     }
     root["world"] = std::move(world);

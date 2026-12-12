@@ -232,6 +232,35 @@ Result<void> Game::applyDemoArgs() {
             // parseSave's seed's check's pass's the twin's the net
             // WELCOME's seed's the m_config.set's single-source's).
             MC_TRY(adoptDemoSceneSeed(spec.slot));
+            // The user's 12-11 machine report (the demo's 6x's the
+            // fly-out's crossing's the pre-generated's disk's = the
+            // streaming's engage's the config's view_distance's the
+            // radius-64's the 12853-column's fill's the 36x's fps's
+            // collapse's): the scene's view's distance's pin — the
+            // dmo's world-spec's field's the seed's adoption's twin
+            // site (BEFORE buildScene: the streamRadius's read is
+            // one-shot at the init's, the nether's / the End's
+            // twins' copy it from the same config's face's, the
+            // fog's fill clamp's reads the same streamRadius's).
+            // Session-scoped: the replay's config's mirror's only's —
+            // the user's config's file's untouched's (the mobs's pin's
+            // independence's belt's), absent = the config's value's
+            // verbatim's (the bit-level's).
+            if (spec.viewDistancePresent) {
+                const int cfgViewDistance =
+                    m_config.getInt("world.view_distance", 8);
+                if (spec.viewDistance != cfgViewDistance) {
+                    m_config.set("world.view_distance",
+                                 spec.viewDistance);
+                    MC_LOG_INFO("Demo scene view distance pin (the "
+                                "dmo's world-spec's field — the "
+                                "tour's disk's crossing's the fill's "
+                                "cap's): " +
+                                std::to_string(cfgViewDistance) +
+                                " -> " +
+                                std::to_string(spec.viewDistance));
+                }
+            }
         }
     }
     return {};
@@ -327,6 +356,17 @@ Result<void> Game::buildScene() {
                         "full world diff");
         }
     });
+    // PITS 490 (the 12-11 machine report's the demo's the crawl's):
+    // the MESH-INVISIBLE's probe (the deep water's churn's the
+    // re-mesh's the provable's pixel's no-op's the gate's the light's
+    // pending's gate's the twin's the shared's the fluid.hpp's
+    // predicate's). The overworld's only's (the nether's the
+    // emissive's lava's + the End's the fluidless's the unbound's =
+    // the legacy's bit-for-bit's the twin's).
+    m_world.setMeshInvisibleProbe(
+        [this](const BlockPos& p) {
+            return fluidDeepLightNoop(m_world, m_blocks, p);
+        });
     // -- shaders -------------------------------------------------------------
     auto vertSrc = m_assets.loadText("shaders/basic.vert");
     MC_TRY(vertSrc);

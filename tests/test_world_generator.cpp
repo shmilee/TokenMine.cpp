@@ -716,16 +716,17 @@ TEST(WorldGeneratorTest, CaveMatchesPurePredicate) {
     // Per-bit pin: a cell at or below the surface is carved IFF it is in
     // the band [caveMinY, h] (surface_guard 0 includes the surface cell),
     // and BOTH noise mid-bands hold (|n - 0.5| < tube_threshold on the
-    // kSaltCave AND the kSaltCave2 fields). Chunk {4,0,0} (x 64..79,
-    // z 0..15) is outside the clear zone, and the fixture has no lakes, so
-    // the predicate is exactly the generator's carve decision.
+    // kSaltCave AND the kSaltCave2 fields). Chunk {4,0,5} (x 64..79,
+    // z 80..95 — the probe-verified all-dry region, the PITS 490's) is
+    // outside the clear zone, and the fixture has no lakes, so the
+    // predicate is exactly the generator's carve decision.
     GenSetup s;
     s.params = calibratedCaveParams();
     const std::int64_t seed = 123456789;
     auto res = WorldGenerator::create(seed, s.params, s.biomes, s.blocks);
     ASSERT_TRUE(res.ok()) << res.error().message;
     const WorldGenerator& gen = *res;
-    const ChunkPos pos{4, 0, 0};
+    const ChunkPos pos{4, 0, 5};
     Chunk chunk;
     gen.generateChunk(chunk, pos);
     const auto cellIsCarved = [&](int x, int y, int z) {
@@ -750,7 +751,10 @@ TEST(WorldGeneratorTest, CaveMatchesPurePredicate) {
                                              ? h - s.params.surfaceGuard
                                              : h + 1;
                 bool expectCarved = false;
-                if (y >= s.params.caveMinY && y < topExclusive) {
+                // PITS 490: the no-caves-under-the-sea guard (an underwater
+                // column is never carved — the predicate twin).
+                if (h < s.params.seaLevel) {
+                } else if (y >= s.params.caveMinY && y < topExclusive) {
                     const float n1 =
                         valueNoise3(static_cast<float>(x) * cs,
                                     static_cast<float>(y) * cs,
@@ -1523,9 +1527,10 @@ TEST(WorldGeneratorTest, CaveCarvesCellMatchesOldInlinePredicate) {
     // GEN-5 extraction identity: the pure predicate is the pre-GEN-5 inline
     // carve decision, bit-for-bit — same band (guard 0 → the surface cell
     // itself is carve-eligible), same lake boxes, same double mid-band
-    // with the n2 short-circuit. Chunk {4,0,0} (x 64..79, z 0..15) is
-    // outside the spawn clear zone; the fixture has no lakes, so the
-    // predicate is band + mid-bands. Every cell is checked.
+    // with the n2 short-circuit. Chunk {4,0,5} (x 64..79, z 80..95 —
+    // the probe-verified all-dry region, the PITS 490's) is outside the
+    // spawn clear zone; the fixture has no lakes, so the predicate is
+    // band + mid-bands. Every cell is checked.
     GenSetup s;
     s.params = calibratedCaveParams();
     const std::int64_t seed = 123456789;
@@ -1534,7 +1539,7 @@ TEST(WorldGeneratorTest, CaveCarvesCellMatchesOldInlinePredicate) {
     const WorldGenerator& gen = *res;
     const float cs = s.params.caveNoiseScale;
     const float t = s.params.caveTubeThreshold;
-    const ChunkPos pos{4, 0, 0};
+    const ChunkPos pos{4, 0, 5};
     int checked = 0;
     int carved = 0;
     for (int lx = 0; lx < kChunkSize; ++lx) {
@@ -1550,7 +1555,10 @@ TEST(WorldGeneratorTest, CaveCarvesCellMatchesOldInlinePredicate) {
                     s.params.surfaceGuard > 0 ? h - s.params.surfaceGuard
                                                : h + 1;
                 bool expectCarved = false;
-                if (y >= s.params.caveMinY && y < topExclusive) {
+                // PITS 490: the no-caves-under-the-sea guard (an underwater
+                // column is never carved — the predicate twin).
+                if (h < s.params.seaLevel) {
+                } else if (y >= s.params.caveMinY && y < topExclusive) {
                     const float n1 =
                         valueNoise3(static_cast<float>(x) * cs,
                                     static_cast<float>(y) * cs,
@@ -1597,6 +1605,46 @@ TEST(WorldGeneratorTest, CaveCarvesCellMatchesOldInlinePredicate) {
     }
     EXPECT_GT(zoneChecked, 1000);
 
+    // PITS 490: the no-caves-under-the-sea guard — an underwater column
+    // (height < seaLevel) is never carved at ANY y (the guard precedes
+    // the band + noise), and its y <= h terrain cells stay un-carved in
+    // the generated chunk (the 12-11 report's the submarine cave's the
+    // sealed pocket's the sea-fed pipeline's the root's the removal's).
+    // Chunk {5,0,4} (x 80..95, z 64..79): 223 underwater columns (the
+    // probe-verified wet region).
+    const ChunkPos wet{5, 0, 4};
+    Chunk wetChunk;
+    gen.generateChunk(wetChunk, wet);
+    int wetGuardChecked = 0, wetUnderwaterCols = 0;
+    for (int lx = 0; lx < kChunkSize; ++lx) {
+        for (int lz = 0; lz < kChunkSize; ++lz) {
+            const int x = wet.x * kChunkSize + lx;
+            const int z = wet.z * kChunkSize + lz;
+            const int h = gen.surfaceHeight(x, z);
+            if (h >= s.params.seaLevel) {
+                continue; // the dry columns' the all-dry region's the
+                          // test's twin's the pin's
+            }
+            ++wetUnderwaterCols;
+            for (int y = s.params.caveMinY;
+                 y <= h && y < kChunkSize; ++y) {
+                EXPECT_FALSE(gen.caveCarvesCell(x, y, z, h))
+                    << "underwater column carved x=" << x << " y=" << y
+                    << " z=" << z << " h=" << h;
+                if (y <= h) {
+                    EXPECT_NE(
+                        wetChunk.get(lx, y, lz), BlockID::air())
+                        << "underwater terrain cell un-carved-check "
+                           "x="
+                        << x << " y=" << y << " z=" << z;
+                }
+                ++wetGuardChecked;
+            }
+        }
+    }
+    EXPECT_GT(wetUnderwaterCols, 100);
+    EXPECT_GT(wetGuardChecked, 1000);
+
     // The cavesEnabled branch: a generator with caves off never carves.
     WorldgenParams off = s.params;
     off.cavesEnabled = false;
@@ -1610,10 +1658,12 @@ TEST(WorldGeneratorTest, CaveCarvesCellMatchesOldInlinePredicate) {
 
 TEST(WorldGeneratorTest, CarveCavesWritesExactlyCaveCarvesCell) {
     // GEN-5: carveCaves now calls the pure predicate per cell (the per-
-    // chunk early returns are kept). For every band cell of chunk {4,0,0}
-    // (a dry column's band holds no tree/ore/decoration cells — they all
-    // live above the surface or replace deep stone): the chunk holds air
-    // IFF the predicate carves it. Together with
+    // chunk early returns are kept). For every band cell of chunk {4,0,5}
+    // (the probe-verified all-dry region, the PITS 490's): the chunk
+    // holds air IFF the predicate carves it. (Ore/decoration cells are
+    // placed AFTER the carve and never replace a carved cell, so an ore
+    // cell's predicate is false by construction — the ordering's the
+    // invariant, not the band's content.) Together with
     // CaveCarvesCellMatchesOldInlinePredicate (predicate == old formula)
     // and CaveMatchesPurePredicate (chunk == old formula, unchanged), this
     // pins carveCaves' behavior identity across the extraction on the
@@ -1624,7 +1674,7 @@ TEST(WorldGeneratorTest, CarveCavesWritesExactlyCaveCarvesCell) {
     auto res = WorldGenerator::create(seed, s.params, s.biomes, s.blocks);
     ASSERT_TRUE(res.ok()) << res.error().message;
     const WorldGenerator& gen = *res;
-    const ChunkPos pos{4, 0, 0};
+    const ChunkPos pos{4, 0, 5};
     Chunk chunk;
     gen.generateChunk(chunk, pos);
     const auto cellIsCarved = [&](int x, int y, int z) {
@@ -3214,10 +3264,14 @@ TEST(WorldGeneratorTest, Gen3ShippedOreVeinCellCountsPinned) {
     // heightScales shift the deep-stone band the veins replace — the
     // shape switch + probability re-tune contract is unchanged (the
     // GEN-4 / GEN-7 / GEN-8 re-pin precedent).
-    EXPECT_EQ(coal, 3356); // pre-V2-16 3337 (pre-GEN-8 3255, pre-GEN-7 3448)
-    EXPECT_EQ(iron, 1631); // pre-V2-16 1653 (pre-GEN-8 1616, pre-GEN-7 1684)
-    EXPECT_EQ(diamond, 96); // V2-16 unchanged (pre-GEN-7 103, ratio 0.725)
-    EXPECT_EQ(gravel, 1015); // pre-V2-16 1020 (pre-GEN-8 1003, pre-GEN-7 1087)
+    // PITS 490 re-pin (the no-caves-under-the-sea's the guard's): the
+    // underwater columns' the un-carved's the deep stone's the ore's
+    // the placement's the targets' the grow's — the vein counts shift
+    // up slightly (the GEN-4 / GEN-7 / GEN-8 re-pin precedent).
+    EXPECT_EQ(coal, 3380); // pre-PITS-490 3356 (pre-V2-16 3337)
+    EXPECT_EQ(iron, 1649); // pre-PITS-490 1631 (pre-V2-16 1653)
+    EXPECT_EQ(diamond, 96); // PITS-490 unchanged (pre-GEN-7 103, ratio 0.725)
+    EXPECT_EQ(gravel, 1017); // pre-PITS-490 1015 (pre-V2-16 1020)
     // The soft density band vs the old random-walk baseline: drift
     // guard (a shape/parameter regression moves the density out of band
     // long before the exact pin's value changes world meaningfully).
@@ -4054,3 +4108,4 @@ TEST(WorldGeneratorTest, ShippedWorldSedimentCensus) {
         verify(c, mossyId);
     }
 }
+

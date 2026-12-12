@@ -405,13 +405,15 @@ TEST(V3110Demo, LoadSimMismatch) {
 // mapping + the mixed-schema reject)
 // ---------------------------------------------------------------------------
 
-TEST(V3110Demo, SimPinnedToTwo) {
+TEST(V3110Demo, SimPinnedToThree) {
     // The demo family's simulation-semantics version: 1 = the V3-9..
     // V3-13 era, 2 = the V3-8b gamepad input-semantics change (B/EAST
     // sprint -> the dedicated flight toggle, L3 -> crouch, the RT
     // trigger -> sprint — a recorded gamepad event replays through the
-    // CURRENT interpretation, hence the first real bump).
-    EXPECT_EQ(kDemoSimVersion, 2);
+    // CURRENT interpretation, hence the first real bump), 3 = the PITS
+    // 490 worldgen change (the no-caves-under-the-sea guard — a fresh
+    // world's baked fluid/terrain differs, hence the bump).
+    EXPECT_EQ(kDemoSimVersion, 3);
 }
 
 TEST(V3110Demo, ParseLegacyMapping) {
@@ -2286,6 +2288,112 @@ TEST(V325Demo, DayLengthWorldSpec) {
         auto r1 = parseDemoJson(Json::parse(js1).value());
         ASSERT_TRUE(r1.ok());
         EXPECT_FALSE(r1->world.dayLengthPresent);
+    }
+}
+
+TEST(V325Demo, ViewDistanceWorldSpec) {
+    // The user's 12-11 machine report (the demo's 6x's the fly-out's
+    // crossing's the pre-generated's the scene's the disk's = the
+    // streaming's engage's the config's view_distance's 80's the
+    // radius-64's the 12853-column's fill's the 36x's fps's collapse's
+    // the pacing's no-catch-up's drift's): the scene's VIEW's DISTANCE's
+    // pin (the `view_distance`'s strict int 4..64's the day's length's
+    // pin's twin's): the parse's faces + the round-trip's + the absent's
+    // verbatim's belt.
+    auto parseWorld = [](const std::string& worldJson) {
+        const std::string root =
+            std::string(R"({"version": "v", "world": )") + worldJson +
+            R"(, "dts": [0.01], "events": []})";
+        return parseDemoJson(Json::parse(root).value());
+    };
+    {
+        // The absent's = the config's value's (the viewDistancePresent's
+        // false's the old's dmo's the verbatim's belt).
+        auto r = parseWorld(R"({"type": "scene", "name": "a"})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_FALSE(r->world.viewDistancePresent);
+    }
+    for (const char* ok : {R"({"type": "scene", "name": "a", "view_distance": 4})",
+                           R"({"type": "scene", "name": "a", "view_distance": 16})",
+                           R"({"type": "scene", "name": "a", "view_distance": 64})"}) {
+        auto r = parseWorld(ok);
+        ASSERT_TRUE(r.ok()) << ok << " — " << r.error().describe();
+        EXPECT_TRUE(r->world.viewDistancePresent);
+    }
+    {
+        auto r =
+            parseWorld(R"({"type": "scene", "name": "a", "view_distance": 16})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_TRUE(r->world.viewDistancePresent);
+        EXPECT_EQ(r->world.viewDistance, 16);
+    }
+    {
+        // The co-exist's (the growth's speed's + the speed's + the
+        // mobs' + the day's length's + the view's distance's the
+        // 7-key's legal's the closed's set's).
+        auto r = parseWorld(
+            R"({"type": "scene", "name": "a", "growth_speed": 2, "speed": 6, "mobs": false, "day_length": 150, "view_distance": 12})");
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_TRUE(r->world.viewDistancePresent);
+        EXPECT_EQ(r->world.viewDistance, 12);
+    }
+    {
+        // The fresh's / the save's forms' no view_distance (the
+        // scene's face only's the memberCount's exact's named's
+        // reject's the day's length's pin's twin's).
+        auto r = parseWorld(
+            R"({"type": "fresh", "seed": 7, "view_distance": 16})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("exactly"), std::string::npos);
+        r = parseWorld(
+            R"({"type": "save", "slot": "s1", "view_distance": 16})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("exactly"), std::string::npos);
+    }
+    for (const char* bad :
+         {R"({"type": "scene", "name": "a", "view_distance": 3})",
+          R"({"type": "scene", "name": "a", "view_distance": 65})",
+          R"({"type": "scene", "name": "a", "view_distance": 0})",
+          R"({"type": "scene", "name": "a", "view_distance": -4})",
+          R"({"type": "scene", "name": "a", "view_distance": 8.5})",
+          R"({"type": "scene", "name": "a", "view_distance": "16"})",
+          R"({"type": "scene", "name": "a", "view_distance": null})"}) {
+        auto r = parseWorld(bad);
+        ASSERT_FALSE(r.ok()) << bad;
+        EXPECT_NE(r.error().message.find("4..64"), std::string::npos)
+            << bad;
+    }
+    {
+        // The 8th's key's reject (the closed's set's — the view's
+        // distance's co-exist's legal's, the rest's not's).
+        auto r = parseWorld(
+            R"({"type": "scene", "name": "a", "view_distance": 16, "bogus": 1})");
+        ASSERT_FALSE(r.ok());
+        EXPECT_NE(r.error().message.find("optional"), std::string::npos);
+    }
+    {
+        // The serialize's round-trip's (the 16's emit's) + the absent's
+        // the no-key's verbatim's (the old's dmo's belt).
+        DemoFile f;
+        f.sim = kDemoSimVersion;
+        f.recordedWith = kDemoFileVersion;
+        f.world.type = DemoWorldSpec::Type::Scene;
+        f.world.slot = "a";
+        f.world.viewDistancePresent = true;
+        f.world.viewDistance = 16;
+        f.dts = {0.01, 0.01, 0.01};
+        const std::string js = serializeDemoJson(f);
+        EXPECT_NE(js.find("\"view_distance\":16"), std::string::npos);
+        auto r = parseDemoJson(Json::parse(js).value());
+        ASSERT_TRUE(r.ok()) << r.error().describe();
+        EXPECT_TRUE(r->world.viewDistancePresent);
+        EXPECT_EQ(r->world.viewDistance, 16);
+        f.world.viewDistancePresent = false;
+        const std::string js1 = serializeDemoJson(f);
+        EXPECT_EQ(js1.find("\"view_distance\""), std::string::npos);
+        auto r1 = parseDemoJson(Json::parse(js1).value());
+        ASSERT_TRUE(r1.ok());
+        EXPECT_FALSE(r1->world.viewDistancePresent);
     }
 }
 

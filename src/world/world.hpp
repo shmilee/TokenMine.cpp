@@ -194,6 +194,33 @@ public:
     void consumeFluidActive(const ChunkPos& pos, FluidKind kind) {
         m_fluidActive[static_cast<std::size_t>(kind)].erase(pos);
     }
+    // PITS 490 (the 12-11 machine report's the demo's the crawl's):
+    // the CHURN-STEADY memory — the PREVIOUS fluid tick's changed-cell
+    // set (the 1-tick's the period's the self-flicker's the witness's).
+    // A cell changed on the previous tick AND on this one is a steady
+    // flicker (the standing film's the period-1's the coast's edge's
+    // the accepted's churn's class's): its re-light/re-mesh would be a
+    // <=1-tick's PHASE LAG of an existing flicker (the bounded's the
+    // stale's the twin's the deep-noop's the provable's no-op's the
+    // sibling's — see the fluid.hpp's proof's + the setFluid's the
+    // gate's), so the worker's work's the skipped's while it's
+    // steady; a FIRST-touch cell (the pour's front's the settle's
+    // final's the game code's setFluid's the inFluidTick's false's
+    // gate's) marks/enqueues as the legacy's. beginFluidTick/
+    // endFluidTick bracket the FluidSim::tick's apply's (the memory's
+    // update's the tick's tail's the changed's vector's the source's).
+    void beginFluidTick() {
+        m_inFluidTick = true;
+    }
+    void endFluidTick(const std::vector<BlockPos>& changed) {
+        m_prevFluidChanged =
+            std::set<BlockPos>(changed.begin(), changed.end());
+        m_inFluidTick = false;
+    }
+    bool inFluidTick() const { return m_inFluidTick; }
+    bool inPrevFluidTick(const BlockPos& p) const {
+        return m_prevFluidChanged.count(p) > 0;
+    }
     // Chunks currently marked dirty (content changed, mesh pending). The
     // mesh pass iterates THIS set instead of every chunk (a full-ring
     // world is ~9k-200k chunks; the dirty set is player-scale).
@@ -229,6 +256,14 @@ public:
     // session's edit history (the save journal) is complete at exit.
     void setCellMutationObserver(CellMutationObserver observer) {
         m_observer = std::move(observer);
+    }
+    // PITS 490: the MESH-INVISIBLE probe (the deep churn's the
+    // setFluid's dirty's the gate's the light's pending's gate's the
+    // shared's predicate's the twin's — the fluid.hpp's proof's).
+    // Null's (the default's) = the legacy's mark-every-write's the
+    // bit-for-bit's (the nether's / the End's the unbound's).
+    void setMeshInvisibleProbe(std::function<bool(const BlockPos&)> probe) {
+        m_meshInvisibleProbe = std::move(probe);
     }
     void clear(); // drop all chunks (the generator is kept)
 
@@ -270,8 +305,14 @@ private:
     std::array<std::set<ChunkPos>, 4> m_fluidChunks;
     // Per-kind fluid-active chunk sets (PIPE-3; see fluidActiveChunks).
     std::array<std::set<ChunkPos>, 4> m_fluidActive {};
+    // PITS 490: the churn-steady memory (the begin/endFluidTick's the
+    // bracket's).
+    std::set<BlockPos> m_prevFluidChanged {};
+    bool m_inFluidTick = false;
     ChunkGenerator m_generator;
     CellMutationObserver m_observer;
+    std::function<bool(const BlockPos&)> m_meshInvisibleProbe;
 };
+
 
 } // namespace mc
