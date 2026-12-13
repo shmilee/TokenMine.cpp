@@ -785,6 +785,28 @@ nether 段 255 edits / states 6 / nether_entities 0 两档逐字；fluid
 17→18（+1 同袋域）。**零 C++ / 零 format / sim 3 不 bump / banner
 3.53.0 不变**（纯内容相位，canary 跨树 EXACT 结构免疫）。
 
+## ⑫④ 前置：末地天空紫色黎明（12-14 用户实机诉求，主会话）
+
+用户 12-14 复验维度章报两条 ④ 前置诉求：①「末地的天空太暗了，看不清楚龙。
+不过也不能太亮，早上的天空可以是紫色」②「末影龙太小了，很简陋，照 MC 末影龙
+图片做」。① = 本节前置提交（渲染面，End-scoped）：
+
+- **kEndSkyColor 0.05/0.03/0.06 → 0.30/0.22/0.45**（game_render.cpp 具名常量
+  族，雾色同源自动跟 = u_fogColor 读 sky）+ **kAmbientEnd 0.25 → 0.45**
+  （game.hpp，u_ambient/u_caveAmbient 双 floor 单源）——紫色黎明定案 = 夜紫
+  与主世界白天蓝之间（用户「不能太亮」），龙 = 深色剪影对亮紫天的 MC 读法。
+- **门臂（主会话独立执行）**：3048/3048（-Werror 0）+ guide_end 存档跨二进制
+  RAW EXACT（旧 bc60ef5 == 新，sim 位级）+ guide_end 截图面：末地段 f1980-
+  f5010 紫色黎明生效（98.5% 像素，新二进制 ×3 跑帧锁定字节稳定）+ overworld
+  段 61/62 帧字节恒等 + **f1800 单帧截图竞态 = 既有 Mesa 无头读回族**（旧
+  二进制 X/Y 对 f60/f4770 同款竞态实证，PITS 411⑥ 扩展面——位级权威 = save
+  RAW，截图臂 = 单跑内视觉面）+ guide_nether ①v3 存档跨二进制 EXACT（下界
+  面位级）+ canary 4 跨树 in-tree/cross-tree RAW EXACT ×4 + S1 双锚（title
+  249750 B ×2 == 门 256 锚【全景资产未动】+ game f60 跨树 RAW EXACT）。
+- ② = 龙模型 MC 式重做（下一提交，规格 = 1.8.9 ModelDragon 源码核证：翼展
+  15.5 块 = MC hitbox 16 精确 / 身 1.5×1.5×4 / 颈 5 节 + 头 1³ + 颚 / 尾
+  12 节渐细 / 4 腿三段 / 双段翼折叠扇动 0.2+0.75 rad）。
+
 ### ⑫③ guide_end 末地传送门（门 256，12-13/14）·新支
 
 **0:00 → 5733f（1:35）** = 维度章第三支：末地传送门的「搭建」体现（嵌 12 末影眼

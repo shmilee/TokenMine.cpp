@@ -74,15 +74,18 @@ constexpr float kNetherFogStart = 10.0f;
 constexpr float kNetherFogEnd = 96.0f;
 
 // V3-10a: the End's sky + fog (the nether's constant family's third
-// member — the Minecraft End's sky #000000 with the void-violet read +
-// the THICK short fog, the recon's §5 ruling: the island is lit by the
-// ambient floor only, the fog swallows the void's edge early). Named
+// member — the THICK short fog, the recon's §5 ruling: the island is lit
+// by the ambient floor only, the fog swallows the void's edge early).
+// 12-14 user field ruling: the near-black void-violet (0.05/0.03/0.06)
+// made the dragon unreadable — the PURPLE DAWN read (not too bright:
+// between the night's violet and the overworld day's blue — the dragon
+// reads as the MC-style dark silhouette over the purple). Named
 // constants, zero config (the kSkyDistance discipline). The overworld /
 // nether render paths never read them (the inEnd gate — the default-off
 // bit-identity).
-constexpr float kEndSkyColorR = 0.05f;
-constexpr float kEndSkyColorG = 0.03f;
-constexpr float kEndSkyColorB = 0.06f;
+constexpr float kEndSkyColorR = 0.30f;
+constexpr float kEndSkyColorG = 0.22f;
+constexpr float kEndSkyColorB = 0.45f;
 constexpr float kEndFogStart = 8.0f;
 constexpr float kEndFogEnd = 48.0f;
 

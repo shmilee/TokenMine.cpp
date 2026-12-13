@@ -1606,7 +1606,10 @@ std::optional<MobHit> targetMob() const;
     // the respawn rebind / the load's player rebind) — the shader
     // uniform u_ambient, zero per-frame cost (a GL state set, the
     // per-run constant's shape).
-    static constexpr float kAmbientEnd = 0.25f;
+    // 12-14 user field ruling: 0.25 left the plateau + the dragon too
+    // dark to read (the sky-brightening's twin face — the purple dawn
+    // sky is only readable with the terrain at a mid level).
+    static constexpr float kAmbientEnd = 0.45f;
     // The per-dimension u_ambient apply (the flip frame's presentation
     // set — the End reads kAmbientEnd, every other dimension the
     // config-derived floor, the init's one-time set's per-dimension
