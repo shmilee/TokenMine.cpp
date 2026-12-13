@@ -3018,6 +3018,14 @@ Result<void> Game::init(const GameArgs& args) {
     if (!m_args.panoramaOut.empty()) {
         m_config.set("window.width", kPanoramaViewWidth);
         m_config.set("window.height", kPanoramaViewHeight);
+        // gate 257's ASan-catch: the desktop WM auto-tiles RESIZABLE
+        // windows (the Window's documented face) — the ~2-min warm-up's
+        // window drifted 640x360 -> 1440x1200 mid-run, the readback's
+        // tile.width broke the stitch's 640-assumed memcpy (heap OOB,
+        // the v3.47-era latent's the, the S1's config-resizable-false's
+        // twin discipline PITS 424④). Pin the generator's window's
+        // shape: the strip's geometry is the asset's contract.
+        m_config.set("window.resizable", false);
     }
     auto window = m_window.init(m_config);
     MC_TRY(window);
@@ -4020,6 +4028,70 @@ void Game::runDemoReplay() {
                                  " y=" + std::to_string(mob->position().y) +
                                  " z=" + std::to_string(mob->position().z));
                 }
+            }
+            // gate 257 (the dimension chapter's the ⑫④'s the): the dragon
+            // boss's feed (the real-bow battle's schedule's the authoring's
+            // oracle — the perch frame's the + the hp trajectory's the +
+            // the player's hp's the enderman's exposure's the read). The
+            // probe's gate's only's (the m_args.probe's the hhpos/hhmob's
+            // twin's the read-only's — a non-probe run's the zero-sim's
+            // structural's the root). m_end.m_dragon's liveness was
+            // re-captured by updateDragonGameplay's this frame (the
+            // probe's line's the post-update's the = the fresh's the).
+            {
+                MobEntity* dragon = m_end.m_dragon;
+                const char* dstate = "none";
+                if (dragon != nullptr) {
+                    if (dragon->dead()) {
+                        dstate = dragon->ascensionFrames() < 0
+                            ? "dead"
+                            : "ascend";
+                    } else {
+                        switch (dragon->state()) {
+                            case MobState::Wander: dstate = "orbit"; break;
+                            case MobState::RangedAttack:
+                                dstate = "strafe";
+                                break;
+                            case MobState::Attack:
+                                dstate = "perch";
+                                break;
+                            default:
+                                dstate = "state";
+                                break;
+                        }
+                    }
+                }
+                // The block-light's the read (the spawn gate's the light's
+                // the belt's the — the feet cell's the + the +-4-z's the
+                // the +-1-y's the twins' the: the gate's the reads' the
+                // the floorY+1's cell's the the flat's terrain's the).
+                const World& lw = currentWorld();
+                const Vec3 pf = m_player->position();
+                const int fx = static_cast<int>(std::floor(pf.x));
+                const int fy = static_cast<int>(std::floor(pf.y));
+                const int fz = static_cast<int>(std::floor(pf.z));
+                MC_LOG_INFO("hhdragon f=" + std::to_string(m_demoFrame) +
+                             " hp=" +
+                             (dragon != nullptr
+                                  ? std::to_string(dragon->health())
+                                  : std::string("-")) +
+                             " state=" + dstate +
+                             " pos=" +
+                             (dragon != nullptr
+                                  ? std::to_string(dragon->position().x) +
+                                      "," +
+                                      std::to_string(dragon->position().y) +
+                                      "," +
+                                      std::to_string(dragon->position().z)
+                                  : std::string("-")) +
+                             " ph=" +
+                             std::to_string(m_player->health()) +
+                             " L0=" +
+                             std::to_string(lw.getBlockLight(fx, fy, fz)) +
+                             " Lm=" + std::to_string(
+                                 lw.getBlockLight(fx, fy - 1, fz - 4)) +
+                             " Lp=" + std::to_string(
+                                 lw.getBlockLight(fx, fy - 1, fz + 4)));
             }
         }
         if (dt > 0.0) {

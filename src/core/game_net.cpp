@@ -427,7 +427,14 @@ void Game::netAddPlayer(std::size_t slot, std::uint32_t joinFrame) {
         if (m_netInputs.size() < slot + 1) {
             m_netInputs.emplace_back();
         }
-        if (m_remoteFrameMax.size() < slot + 1) {
+        // gate 257's ASan-catch: m_remoteFrameMax starts EMPTY on the
+        // solo init (the assign is the net host/client path's only) —
+        // the if-push grows it ONE short of the loop's m_players-driven
+        // exit (the 4-byte OOB write at m_remoteFrameMax[slot] below,
+        // latent since the v3.47's the panorama's the netAddPlayer(1)'s
+        // staging — the heap's padding absorbed it until the v3.52/53's
+        // allocation's drift's the). Fill to slot+1 unconditionally.
+        while (m_remoteFrameMax.size() < slot + 1) {
             m_remoteFrameMax.push_back(0);
         }
     }

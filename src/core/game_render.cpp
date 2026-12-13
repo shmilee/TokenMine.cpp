@@ -1551,6 +1551,23 @@ Result<void> Game::renderPanorama() {
     m_camera.position = basePos;
     m_camera.yaw = baseYaw;
     m_camera.pitch = basePitch;
+    // gate 257's belt (defense in depth over the config's resizable-false):
+    // a WM-forced shape drift mid-warm-up would otherwise break the
+    // stitch's kPanoramaViewWidth-assumed row math (the ASan-catch's OOB).
+    // Named fail, no silent readback.
+    for (const PngImage& t : tiles) {
+        if (t.width != kPanoramaViewWidth ||
+            t.height != kPanoramaViewHeight) {
+            return MC_FAIL("the panorama's tile's shape drifted mid-run "
+                           "(got " +
+                           std::to_string(t.width) + "x" +
+                           std::to_string(t.height) + ", expect " +
+                           std::to_string(kPanoramaViewWidth) + "x" +
+                           std::to_string(kPanoramaViewHeight) +
+                           ") — the WM's tiling's race, re-run the "
+                           "generator");
+        }
+    }
     // The stitch (view i's KEPT columns — the exact 45 degrees, every
     // column from the frustum's interior — at [i*keep, (i+1)*keep);
     // the pan's wrap point falls between views, never inside one).
