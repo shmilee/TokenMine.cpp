@@ -852,6 +852,81 @@ RAW EXACT = 零字体/零 C++ 门面延续）+ --list-demos 交叉检 OK 5733f 0
 栅格）。**零 C++ / 零 format / sim 3 不 bump / banner 3.53.0**（纯内容相位）；
 PITS 494 三坑。
 
+### ⑫④ guide_dragon v2 末影龙真弓战 + 44 盒 MC 模型（门 257，12-14）
+
+15214f 04:13（v1 = `--dragon-damage 200` 同帧杀仪式）→ **40755f 11:19 真弓战**
+（用户 12-12 裁 A 真实弓战：先破 6 晶 + 弓射 200 HP 到 0）。
+
+**物理根定案**：200 HP ÷ 4.948 箭伤（bow 5.0 名义 × power 0.9896 实测）= 40.4
+→ **41 箭**；起飞门 perchDamage > 50 strict（11 箭 = 54.4 ✓ / 10 = 49.5 ✗）=
+**4-perch 轮 11+11+11+8**；晶回血 1/30f（不先破 6 晶 = 回血追平伤害死循环）+
+perch 概率 1/(3+晶) = **先破 6 晶**（出口 2 LMB 裸手 f1839/f2036【r3 爆 = 25
+y52 爆坑 fill 根】+ 塔 4 箭仰射 f3913/f5735/f7326/f9148）；1 箭/480-f 周期
+（2 箭周期结构不可行：往返 492-f > perch 窗）；**RET (17.5,0.5) distH 16.6 >
+detect_radius 16 = 0 growl/0 cloud 结构性**（战斗站位 = 龙感知外，hp 20 恒
+定的根）；STANCE (5.5,0.5) Rh 5.0 箭窗 33–86°（pitch 65°，飞行 ~11-f）；A+90
+锚（in-walk 起于 check A+75 后 15-f 吸收 ±15-f 到达误差）。
+
+**场景 v2 手术面**（md5 **29c40e36**，3882 B，幂等 ×2，end journal 628）：
+点亮门 21 格零 states【12 end_portal_frame_eyed + 9 end_portal 中心 3×3，块
+形态即点亮形态，rescan 环完整 = PITS 495㉒ 不变量】+ 甲 pre-worn 4
+netherite（终 damage 0）+ 库存 h0 bow / h1 箭 60 / h2 面包 3 + **glowstone
+543 末地光带**（路线 trail + 环带 lattice z−3/−5/−7/−9 + x17 列 + ±45 角列
+= 末影人 0 结构性压制，PITS 495②④ 否决史）+ 预挖 56（y50/51 盘 r2.24）+
+**fill 29 obsidian**（25 爆坑 = 2×r3 圆并集 13+13−1 精确集 + 4 坑柱——orb
+y53 地面真值根 ㉓）；mobs TRUE（dmo world-spec 显式 pin）+ speed 6 +
+view_distance 8 + sim 3。
+
+**龙时间表**（p1a24 实测，15-f 采样窗）：spawn f418 (0.5,58,0.5) →
+strafe#1 f2040–2250【火球 f2034/f2185】→ perch1 (3780,3795] 箭
+f11399–16199 draw（hit f11505–16305）→ takeoff f16305（第 11 箭同帧）→
+perch2 (16800,16815] → takeoff f22110 → perch3 (23760,23775] → takeoff
+f29070 → strafe#2 f32340–32550【火球 f32331/f32482】→ perch4 (35685,35700]
+→ **kill f39549**（第 41 箭 draw f39445）；perch 间隙 497/1662/6627-f（流
+定案不可裁剪）；perch 契约 = 到达 A（td<0.5 latch）→ check A+75+480k，
+out-range 重 arm 480-f 无 growl，起飞 = 4 吐息/perchDamage>50/>150-m/死。
+
+**仪式段定案**（PITS 495㉖㉗ 后终版）：死亡 D=f39549 → 升天 60-f + 23 orb
+@5-f（f39614–39724，落 y53 fill 顶，band x−0.9..1.89 z−0.27..1.89）+ wail
+≈f39849 + 移除 (39780,39795]；orb 收集 = **单 dip 入口 + 单 sweep**：
+RET→(17.5,−3)→(−0.9,−3)（18.4-m 缓行 + 升天凝视）→ dip 入口 z-leg
+（x−0.9 列全切片，z−1.7 step-up y54，z−0.3 step-down = arm ≈f40255）→
+sweep x-leg 2.8-m（z0.8 行过 orb 簇，60-f 倒计时内 rest 区内）→ **travel
+f~40315 from (0,53,−1)** → overworld (0.5,54,0.5)；终 hunger 18 / xp 200 /
+0 orb 余。
+
+**44 盒 MC 龙模型**（`docs/archive/dragon-model-mc-reference.md` 逐字：
+1.8.9 ModelDragon 源码核证）：16×8 hitbox（现 8×4 翻倍，盒底 = AI 锚点
+不动 = 战斗日程逐位继承 PITS 495㉚）/ 翼展 15.5（主臂 3.3 + 翼尖 3.7，tips
+x±7.75）/ 身 4 + 颈 5×0.625³ + 尾 12 渐细 0.625→0.25 + 头 6（吻 0.75×
+0.3125×1 + 鼻孔 + 顶鳞）+ 颚 1（0.75×0.25×1）+ 翼 4 + 腿 12 三段式（静态
+垂腿 = 规格「腿摆可省」）；swings 5（主翼 0.2 同相 + 翼尖 0.75 半周折叠 +
+颚 0.2——PITS 495㉜ X 轴唯一旋转面近似）；3 既有 tile 复用 + 1 新程序化
+tile（atlas 179→180 幂二零移位，既有 tile 字节恒等 + census/FNV re-pin 净
+零）；A/B 旧 8×4 同路径面积 1.29×/8.17×/1.42×（「太小很简陋」解决实证）；
+接触面 = perch 盒底 y56.5 > 玩家头 54.82 1.68-m 悬空（战斗站位无接触
+约束）+ 仪式段零重叠（hp 20 恒定实证）。
+
+**hint 9 条**（字形核证）：末影龙讨伐 / 来到末地 / 先破掉亮点 / 弓射末影龙 /
+末影龙死了 / 出口传送门返回 / 回到主世界 / 末地之旅 /（战斗间隙措辞族）。
+
+**门 257 全 PASS（主会话独立执行）**：3048/3048（DataPinned re-pin 44 盒
++ swing 日程 + face 映射，净零，-Werror 0）+ **S2 双臂用户 config**（save
+RAW **A==B EXACT 5135 B** + savenorm + 终态 pin 全中：overworld
+(0.5,54,0.5) / hp 20 / **xp 200** / bow dmg 45 / 箭 15 余 / 面包 1 余 / 甲
+damage 0 / egg (0,54,0) / 晶 0 余 / orb 0 / 实体双维 0 / time 0.38208333）+
+**pacing 四向 RAW 恒等**（A/B 6× + D --demo-speed 1 全片 11.3-min 墙钟 + P
+--probe = 5135 B ×4）+ **canary 4 ×2 RAW+savenorm EXACT**（hhdragon 探针
+门 + 天空 End-scoped + 模型数据面 = 三面零 sim）+ 空闲审计 **1358 张零
+同态**（max 0-f，主会话独立复算；跨跑 8/1358 全黑读回竞态 = PITS 495㉛
+环境面，权威 = save）+ 模型 scan 48 张 ×2 逐字节 + 扇动 121k 动 px/15-f +
+交图 10 帧（opencode-sessions/dragon_v2_preview/fullres/）+ --list-demos
+交叉检 40755f。**40755-f = 11.3-min 超 3–10-min 档裁决记偏离**：RNG 定案
+不可裁剪——41 箭（HP/箭伤整除）+ 4-perch（perchDamage>50 起飞门）+ 480-f/
+箭（out-range 重 arm 契约下限）+ 间隙 497/1662/6627-f（龙流定案，作者零
+控制）+ 6 晶前置（回血追平面）= 流下界；A 真实弓战裁决含此偏离。
+**零 format / sim 3 不 bump / banner 3.53.0**；PITS 495 三十四坑。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
@@ -865,11 +940,19 @@ PITS 494 三坑。
   guide_dragon v1 手术：库存只留 h0 ender_eye×12）**；dmo ①
   **6748f v3 手建**（v2 2817f 留存 ⑫① 段）/ ② 6358f / **③ 5733f**
   （均 speed 6 + view_distance 8 + mobs false + sim 3）；
-  index dimension 章 3→4 条（④ 末影龙弓战 = 后续批，seq 4 =
-  guide_dragon 待重拍）；⑫① v3 工具 = build/patch_guide_nether_v3.py
+  index dimension 章 4 条全交付（④ = guide_dragon 重拍完成，length
+  15214→40755 重钉）；⑫① v3 工具 = build/patch_guide_nether_v3.py
   对（v2 工具对留存作历史）；⑫③ 工具 = build_guide_end.py +
   patch_guide_end_scene.py + patch_guide_end_index.py（index 保真
-  更新器，no-op round-trip 字节恒等）。
+  更新器，no-op round-trip 字节恒等）；**⑫④ 资产** = guide_dragon
+  scene **v2**（3882 B md5 29c40e36 幂等 ×2：点亮门 21 格零 states
+  rescan 环 12 完整 + 甲 pre-worn + bow/箭 60/面包 3 + glowstone 543
+  末地光带 lattice + 预挖 56 + fill 29 + mobs TRUE 显式 pin）+ dmo
+  **40755f v2 真弓战**（speed 6 + view_distance 8 + sim 3）+
+  **ender_dragon.json 44 盒 MC 模型**（md5 fc7f3ead，1.8.9
+  ModelDragon 源码核证——规格权威 `docs/archive/dragon-model-mc-reference.md`，
+  旧 8×4 盒备份 /tmp/opencode/ve4/ender_dragon_v1_backup.json）+
+  ⑫④ 工具 = build_guide_dragon_v2.py + patch_guide_dragon_v2_scene.py。
 - 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
   materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river

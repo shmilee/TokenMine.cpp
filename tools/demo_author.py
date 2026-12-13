@@ -83,7 +83,51 @@ def rest_hold_walk(d):
     return int(round(30 + (d - WALK_FROM_REST[30]) / _WALK_CRUISE))
 
 
-def _walk_dd(n, vx, vz, axis):
+def _rest_sprint_dist(n):
+    """The n-f's W+Shift hold's the FROM-REST's the door-to-door's
+    distance's (the game's per-frame's order's mirror's: the velocity's
+    ramp's (T-v)*FA's then the position's the v*dt's the integration's,
+    then the release's coast's FD's decay's to the stop's eps's the
+    FULL's the, the _walk_dd's the 9-f's cut's contrast's the). The
+    WALK's table's the VERBATIM'S REPRODUCTION'S THE (the 8..30-f's
+    6's points's the 0.000-m's the, the gate-257's the p1a's
+    calibration's the — the model's the EXACT'S the the game's face's
+    the, the sprint's the T's the swap's the = the sprint's the
+    ground truth's the, the rest_hold_walk's the table's the
+    twin's)."""
+    T = 5.6
+    v = 0.0
+    d = 0.0
+    for _ in range(n):
+        v += (T - v) * _WALK_FA
+        d += v * _WALK_DT
+    k = 0
+    while v > _WALK_EPS and k < 60:
+        v *= _WALK_FD
+        d += v * _WALK_DT
+        k += 1
+    return d
+
+
+def rest_hold_sprint(d):
+    """The hold's frames for a FROM-REST SPRINT leg's distance d
+    (the _rest_sprint_dist's the bisect's the — the game-order's model's
+    the the walk's the table's the 0.000-m's the verified's the, the
+    WALK's rest_hold_walk's the twin's the, the caller's the
+    hold=rest_hold_sprint(d) + sprint=True's the walk_leg's the
+    pass's the)."""
+    d = abs(d)
+    lo, hi = 8, 400
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if _rest_sprint_dist(mid) < d:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def _walk_dd(n, vx, vz, axis, target=None):
     """The n-f's W hold's + the 9-f's coast's (the game's per-frame's the
     mirror's): returns (axis's dist, perp's dist, exit's vx, exit's vz).
     axis = +1/-1 = the x's leg, +2/-2 = the z's leg. The game's face
@@ -97,8 +141,10 @@ def _walk_dd(n, vx, vz, axis):
     0.06-0.16-m's the UNDERSHOOT's + the perp's 0.07-0.08-m's the
     DRIFT's the twin's; the S1's the per-leg's the probe's the rest-entry
     17-f's the +0.010-vs-model-+0.0096's the per-frame's exact's
-    re-verified's)."""
-    T = WALK_TARGET
+    re-verified's). target: the sprint's 5.6's face (the player.hpp's
+    sprintSpeed's the, the Shift's held's the the same's ENT-7's
+    ramp's/decel's rates's — only's the T's changes's)."""
+    T = WALK_TARGET if target is None else target
     s = 1.0 if axis > 0 else -1.0
     # the entry's the component's ALONG the axis's (the sign's the flip's
     # for the negative's axis's — the v3.21's gate-226's the 11-m-at-8-f's
@@ -130,15 +176,16 @@ def _walk_dd(n, vx, vz, axis):
     return s * da, dp, evx, evz
 
 
-def _walk_hold_for(d, vx, vz, axis):
+def _walk_hold_for(d, vx, vz, axis, target=None):
     """The hold's frames for the door-to-door's distance d along `axis`
     from the ACTUAL entry velocity vector (the vector's model's the face
     — the v3.21's root 8's the fix's), within the +-0.04-m's the
-    assert's face."""
+    assert's face. target: the sprint's the 5.6's the the _walk_dd's
+    the twin's."""
     best = None
     besterr = None
     for n in range(8, 160):
-        da, dp, evx, evz = _walk_dd(n, vx, vz, axis)
+        da, dp, evx, evz = _walk_dd(n, vx, vz, axis, target)
         err = abs(da) - d
         if besterr is None or abs(err) < abs(besterr):
             best, besterr = n, err
@@ -530,8 +577,26 @@ class Guide:
         self._to(landed)
         return landed
 
+    def spin(self, f):
+        """A 180-deg's the player's the about-face's (the 3-f's
+        60-deg-per-frame's — the 1-f's snap's the choppy's read's the
+        + the 90-f's the 2-rad/s's the slow's the both's the REJECT'S
+        THE: the combat's the in/out's legs' the the 480-f's the
+        check-grid's the the budget's the, the gate-257's the
+        p1a's the root's). The pitch's UNTOUCHED'S THE (the aim's the
+        holds' the), the yaw's the +pi's the the normalized's the."""
+        self.at(f)
+        third = math.pi / 3.0
+        for i in range(3):
+            self.actions.append({
+                "at_frame": f + i, "action": "mouse_move",
+                "dx": round(-third / SENS, 3), "dy": 0.0})
+        self.yaw = (self.yaw + math.pi) % (2 * math.pi)
+        self._to(f + 3)
+        return f + 3
+
     def walk_leg(self, f, tx, tz, y=None, hold=None, fly=False,
-                 face=None):
+                 face=None, sprint=False):
         """One axis-aligned walk leg to the EXACT point (tx, tz) (the
         cell-center's +0.5's the caller's face). The hold's length =
         the ENT-7 model's solve for the door-to-door's distance (the
@@ -580,7 +645,8 @@ class Guide:
             if fly:
                 hold = int(round(d / FLY * 60))
             else:
-                hold = _walk_hold_for(d, self._walkVx, self._walkVz, axis)
+                hold = _walk_hold_for(d, self._walkVx, self._walkVz, axis,
+                                      5.6 if sprint else None)
         frames = hold
         assert frames >= 8, "walk_leg: a too-short leg"
         # The key's the walk's dir's relative to the facing (the
@@ -603,11 +669,20 @@ class Guide:
             key = "a"
         self.actions.append({"at_frame": f + turn + 1, "action": "hold",
                              "key": key, "until_frame": f + turn + 1 + frames})
+        if sprint:
+            # The Shift's the co-hold's (the sprintSpeed's the 5.6's the
+            # the same's ENT-7's rates's the, the player.cpp's the
+            # sprinting's condition's the wish's the non-zero's the
+            # twin's — the W's the key's the the wish's the).
+            self.actions.append({"at_frame": f + turn + 1,
+                                 "action": "hold", "key": "shift",
+                                 "until_frame": f + turn + 1 + frames})
         if fly:
             self._walkVx, self._walkVz = 0.0, 0.0  # the fly's exit's velocity's unmodeled's
         else:
             da, dp, evx, evz = _walk_dd(frames, self._walkVx,
-                                        self._walkVz, axis)
+                                        self._walkVz, axis,
+                                        5.6 if sprint else None)
             self._walkVx, self._walkVz = evx, evz
             # the HONEST track's (the v3.21's root 8's face): the axis's
             # lands at the model's da (≈ d's the +-0.04-m's the solve's

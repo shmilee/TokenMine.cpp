@@ -692,12 +692,42 @@ TEST(ShippedDragon, DataPinned) {
     EXPECT_FLOAT_EQ(p.detectVertical, 8.0f);
     EXPECT_EQ(p.ambientSoundName, "dragon_ambient");
     EXPECT_EQ(p.xp, 0);
-    // The model (the 8x4 — the boss's wing-span read; the 8 boxes,
-    // the 2 swings — the wing's signature).
-    EXPECT_FLOAT_EQ(m->model.width, 8.0f);
-    EXPECT_FLOAT_EQ(m->model.height, 4.0f);
-    ASSERT_EQ(m->model.boxes.size(), 8u);
-    ASSERT_EQ(m->model.swings.size(), 2u);
+    // The model (the 16x8 — the MC hitbox's doubled read, the 1.8.9
+    // ModelDragon's mapping: the 44 boxes, the 5 swings — the wing +
+    // the wingTip's fold's + the jaw's signature).
+    EXPECT_FLOAT_EQ(m->model.width, 16.0f);
+    EXPECT_FLOAT_EQ(m->model.height, 8.0f);
+    ASSERT_EQ(m->model.boxes.size(), 44u);
+    ASSERT_EQ(m->model.swings.size(), 5u);
+    const struct {
+        const char* part;
+        float amplitude;
+        int group;
+    } dragonSwings[] = {
+        {"wing_l", 0.2f, 0}, {"wing_r", 0.2f, 0},
+        {"wingTip_l", 0.75f, 1}, {"wingTip_r", 0.75f, 1},
+        {"jaw", 0.2f, 0}};
+    for (std::size_t i = 0; i < m->model.swings.size(); ++i) {
+        const MobBox& part =
+            m->model.boxes[static_cast<std::size_t>(m->model.swings[i].boxIndex)];
+        EXPECT_EQ(part.name, dragonSwings[i].part) << "swing " << i;
+        EXPECT_FLOAT_EQ(m->model.swings[i].amplitude, dragonSwings[i].amplitude)
+            << "swing " << i;
+        EXPECT_EQ(m->model.swings[i].group, dragonSwings[i].group)
+            << "swing " << i;
+    }
+    // The face's mapping (the V2-2's per-face's the head's front = the
+    // eye's tile's — the boss's menace's read's data's face).
+    for (const MobBox& b : m->model.boxes) {
+        if (b.name == "head_main") {
+            EXPECT_EQ(b.faces.at("front"), "dragon_face");
+            EXPECT_EQ(b.texture, "dragon_body");
+        }
+        if (b.name == "wing_l" || b.name == "wing_r" ||
+            b.name == "wingTip_l" || b.name == "wingTip_r") {
+            EXPECT_EQ(b.texture, "dragon_wing") << b.name;
+        }
+    }
     // NO other mob carries the dragon group (the exclusivity's
     // witness — the core never switches on the species, but the SHIPPED
     // data must stay the singleton's).
