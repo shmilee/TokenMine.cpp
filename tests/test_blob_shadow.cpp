@@ -7,21 +7,32 @@
 
 using namespace mc;
 
-TEST(BlobShadowTest, CenterIsTopOfBlockBelowFeet) {
+TEST(BlobShadowTest, CenterIsGroundProjectedSupportTop) {
+    // The v3.53 follow-up (the user field report 12-14): the quad sits
+    // at the CALLER-PROJECTED supporting top (the first solid-or-fluid
+    // face at or below the feet, kShadowProjectDepth's bound) + the
+    // z-fight lift — the MC blob's ray read. The x/z track the entity's
+    // feet exactly (the shadow follows horizontally, stays ON the
+    // ground vertically).
     // Resting on a block surface (integer feet y = 5.0, the top of
-    // block 4): EXACTLY the supporting face + the z-fight lift.
-    const Vec3 c = blobShadowCenter({1.2f, 5.0f, -3.4f});
+    // block 4): the supporting face is 5.0 — the pre-fix value.
+    const Vec3 c = blobShadowCenter({1.2f, 5.0f, -3.4f}, 5.0f);
     EXPECT_FLOAT_EQ(1.2f, c.x);
     EXPECT_FLOAT_EQ(5.0f + kMobShadowLift, c.y);
     EXPECT_FLOAT_EQ(-3.4f, c.z);
-    // Mid-air (a jump, feet at 5.7): the top of the cell below the feet
-    // (the MC blob look — the shadow does not float at the feet).
-    const Vec3 m = blobShadowCenter({1.2f, 5.7f, -3.4f});
+    // Airborne (a jump, feet at 6.7, the ground still at 5.0): the
+    // shadow stays ON the ground (5.01), it does NOT ride the feet
+    // (6.01 — the old floor(feet)+lift form the user reported as
+    // "sticks to the feet").
+    const Vec3 m = blobShadowCenter({1.2f, 6.7f, -3.4f}, 5.0f);
     EXPECT_FLOAT_EQ(5.0f + kMobShadowLift, m.y);
-    // Negative coordinates (floor, not truncate — the hard-rule floorDiv
-    // convention for the render's ground probe).
-    const Vec3 n = blobShadowCenter({-0.5f, -2.3f, 0.25f});
-    EXPECT_FLOAT_EQ(-3.0f + kMobShadowLift, n.y);
+    EXPECT_FLOAT_EQ(1.2f, m.x);
+    EXPECT_FLOAT_EQ(-3.4f, m.z);
+    // A negative supporting top (the nether's lava sea, the end's
+    // platform): the lift is relative, the floor's convention is the
+    // caller's.
+    const Vec3 n = blobShadowCenter({-0.5f, -1.3f, 0.25f}, -2.0f);
+    EXPECT_FLOAT_EQ(-2.0f + kMobShadowLift, n.y);
 }
 
 TEST(BlobShadowTest, SideScalesWithWidth) {
@@ -40,4 +51,5 @@ TEST(BlobShadowTest, ConstantsPinned) {
     EXPECT_FLOAT_EQ(1.0f, kMobShadowSideScale);
     EXPECT_FLOAT_EQ(0.01f, kMobShadowLift);
     EXPECT_FLOAT_EQ(0.3f, kMobShadowAlpha);
+    EXPECT_EQ(16, kShadowProjectDepth); // the ground ray's named bound
 }

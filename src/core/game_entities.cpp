@@ -2,6 +2,7 @@
 
 #include <cmath>
 #include <numbers>
+#include <optional>
 
 #include "core/bow.hpp"
 #include "core/game_local.hpp"
@@ -1656,7 +1657,8 @@ void Game::drawMobShadows(const Mat4& view, const Mat4& projection) {
     // quad under each mob (and the player, THIRD PERSON only — the
     // first-person view has no self-shadow, the MC look; the body's own
     // m_cameraMode != First gate is mirrored here). Pure rendering: the
-    // geometry is a function of the entities' CURRENT positions
+    // geometry is a function of the entities' CURRENT positions + the
+    // world's columns' ground projection (below)
     // (blobShadowCenter/Side, entity/blob_shadow.hpp) — zero new frame
     // state, frame-locked by construction (a render of frame N is a pure
     // function of N's entity state). Structural immunity: a no-input
@@ -1668,6 +1670,46 @@ void Game::drawMobShadows(const Mat4& view, const Mat4& projection) {
         Vec3 center;
         float side;
     };
+    // The v3.53 follow-up (the user's field report 12-14): the
+    // shadow's GROUND PROJECTION — the first solid-or-fluid top face
+    // at or below the feet, within kShadowProjectDepth (the
+    // blob_shadow.hpp's contract, the MC's blob's ray read). The old
+    // floor(feet)+lift's form rode the FEET: a jump, a fall, the
+    // creative's flight, and the perched's dragon all cast their quad
+    // at foot level, IN THE AIR — "the shadows stick to the feet,
+    // not the ground". A RESTING entity's supporting face = the
+    // pre-fix's value's bit-identically (the standing's demos's
+    // shadow's pixels and the no-mob's S1's anchor are structural);
+    // only the airborne's shadows move. No ground within the depth
+    // (the void, the deep shaft) = no quad (the skip is the named's
+    // bound, the MC's fade's read). The scan is the entity's OWN
+    // column (its chunk's loaded — an alive's entity's column is the
+    // stream's authority) — the PITS 408⑥'s unloaded-void-read's
+    // hazard is structurally out.
+    const World& shadowWorld = currentWorld();
+    auto supportTopFor = [&shadowWorld, this](const Vec3& pos)
+        -> std::optional<float> {
+        const int cx = static_cast<int>(std::floor(pos.x));
+        const int cz = static_cast<int>(std::floor(pos.z));
+        int cy = static_cast<int>(std::floor(pos.y));
+        // Embedded in a solid (a transient step-up, a scene's edit):
+        // the support is BELOW the body, not its cell's top — step
+        // past the cell.
+        if (m_blocks.at(shadowWorld.getBlock(cx, cy, cz)).properties.solid) {
+            --cy;
+        }
+        for (int depth = 0; depth < kShadowProjectDepth && cy >= 0;
+             ++depth, --cy) {
+            const bool ground =
+                m_blocks.at(shadowWorld.getBlock(cx, cy, cz))
+                    .properties.solid ||
+                shadowWorld.getFluid(cx, cy, cz) != 0;
+            if (ground) {
+                return static_cast<float>(cy + 1);
+            }
+        }
+        return std::nullopt;
+    };
     std::vector<Shadow> shadows;
     for (const auto& entity : currentEntities()) {
         const MobEntity* mob =
@@ -1675,17 +1717,28 @@ void Game::drawMobShadows(const Mat4& view, const Mat4& projection) {
         if (mob == nullptr) {
             continue;
         }
+        const std::optional<float> support =
+            supportTopFor(mob->position());
+        if (!support) {
+            continue; // the void's no-shadow's bound
+        }
         const Mob& def = m_mobs.mobTypes.at(mob->typeId());
-        shadows.push_back({blobShadowCenter(mob->position()),
+        shadows.push_back({blobShadowCenter(mob->position(), *support),
                            blobShadowSide(def.model.width)});
     }
     // V3-12b: the LOCAL player's shadow (the third-person body — the
     // render follows the machine's own player; solo: the only player,
-    // the pre-V3-12b value).
+    // the pre-V3-12b value) — the ground projection's twin (the
+    // creative's flight's shadow was the report's visible's face too).
     if (m_playerBody.modelLoaded && localPlayer() != nullptr &&
         m_cameraMode != CameraMode::First) {
-        shadows.push_back({blobShadowCenter(localPlayer()->position()),
-                           blobShadowSide(m_playerBody.model.width)});
+        const std::optional<float> support =
+            supportTopFor(localPlayer()->position());
+        if (support) {
+            shadows.push_back(
+                {blobShadowCenter(localPlayer()->position(), *support),
+                 blobShadowSide(m_playerBody.model.width)});
+        }
     }
     if (shadows.empty()) {
         return; // no shadow to draw: the mesh stays unbuilt (immunity)

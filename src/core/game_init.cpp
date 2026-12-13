@@ -4084,6 +4084,10 @@ void Game::runDemoReplay() {
                                       "," +
                                       std::to_string(dragon->position().z)
                                   : std::string("-")) +
+                             " yaw=" +
+                             (dragon != nullptr
+                                  ? std::to_string(dragon->facingYaw())
+                                  : std::string("-")) +
                              " ph=" +
                              std::to_string(m_player->health()) +
                              " L0=" +

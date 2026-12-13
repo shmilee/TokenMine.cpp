@@ -5,6 +5,78 @@
 > `README.md`「文档地图」。
 > pre-3.x 条目（PITS 1–384）→ `docs/archive/PITS_PRE3X.md`；本文件 = 3.x 时代 PITS 385–486，新条目继续前插于尾部块首。
 
+- **影子地面投影 + guide_dragon v3 重拍批 PITS 497（门 258，12-14）**——
+  497 **12-14 用户实机 2 报障（① 满弓射龙时龙屁股对着我 ② 龙影子没在地上——
+  所有人/动物影子紧贴脚不贴地面）九坑**：① **blob 影子 mid-air 贴脚（注释
+  假称 MC 形）**：pre-fix blobShadowCenter = floor(feet)+lift——站地实体恰 =
+  支撑面（位级正确），但**离地实体影子跟随脚位**：跳/坠/创造飞行/驻坐龙全在
+  空中画 quad（龙 y56.5 影子悬 56.01 = 台地顶 y53 上空 3 格 = 「龙影子没在
+  地上」；跳的羊/坠的玩家 = 「影子贴脚不贴地」）；blob_shadow.hpp 头注释还
+  断言 mid-air 贴脚 = "the Minecraft blob look" = **假 MC 形**【MC 影子 =
+  自实体向下射线打到地面，离地时影子留在地面】。修 = 地面投影：
+  supportTopFor 纯扫描【自 floor(feet) 同列向下 ≤kShadowProjectDepth 16 格，
+  首个 solid∨fluid 顶面 = 影子位；void/深井 16 格无地面 = 不画 quad【MC 淡出
+  读，具名边界】；嵌入 solid 格【step-up 瞬态】先跳本格；**站地实体 = pre-fix
+  值位级恒等**【扫描首命中 = 支撑格，整数脚位算术闭合】——仅离地影子动】+
+  drawMobShadows 双消费点【mob + 本地玩家第三人称】+ test re-pin
+  【CenterIsGroundProjectedSupportTop + 常量 16】；扫描列 = 实体自身列【活体
+  chunk 必载 = PITS 408⑥ 未载读 air 险结构性出】；游泳例 = 水面【旧形 = 水底
+  差 1 格】/ strider 熔岩面例 = 位级恒等。② **龙驻坐 yaw = 接近航向钉死
+  （demo 射手位须对头侧）**：dragonFlight perch 态【m_perchArrived】到达后
+  yaw 零更新——朝向 = 直线接近锚 (0.5,56.5,0.5) 最后一步 atan2(-tdx,-tdz) =
+  轨道滚中 Perch 决定的到达方位【RNG 定案，每 perch 可异】；demo RET 位
+  (17.5,0.5) 在 +X 侧，4 perch 全从 +X 接近（probe yaw 1.58/1.75/1.70/1.60）
+  = 龙头朝 -X = **玩家 4/4 正对龙尾 169-179°**【用户报障】。修 = **作者面**
+  【sim 不动：perch 面朝玩家 = AI 语义变更 = sim bump 重，且 demo RET 在
+  detect 16 外 seesPlayer 恒 false = 改了也不触发；MC 驻坐龙亦不专门朝玩家】
+  = 射手位镜像西侧 RET' (-15.74,53,0.5)【distH 16.6 > 16 保 0 growl/0 cloud
+  结构性；正脸 179→~0° 特写】。③ **西侧暗环末影人必生（场景裁决物）**：
+  v2 光带是东线 route trail（x17 列），西侧路线 4-6-m 生成环 light 0——末影人
+  spawn_max_light 0 + findMobSpawnCell 确定性首有效格环扫【非随机】= 进暗环
+  30-f 内必生；末影人瞬移入龙 hover 16×8 AABB → separation pass 推龙
+  +2.5(x)/+4.1(z) 毁龙流 + 近战杀 demo 玩家 f12010（probe hhmob 实证 f9780
+  首生 / f11205 cap-4）。修 = 裁决批准 x-16 光列 54 格【y52, z-4..49；z±50
+  两格既有行覆盖，列光源总 56 = x17 列精确镜像；scene md5 29c40e36→f763027c
+  end journal 628→682 glowstone 543→597 幂等 ×2】+ 静态 15/15 全路线环复算
+  全亮 + 活体 0 spawn 实证。④ **场景裁决流程须裁决物**：md5 契约冲突 →
+  候选 md5 + 逐格 diff【+54/−0 全 (-16,52,z) glowstone，与爆坑 25/fill 29/
+  egg 零交叠】+ 无替代西侧设计证明【西侧仅亮带 = x±45 塔列/z±50 行，距龙
+  30m+，箭 65° 有效水平程 ~4.3m 不可达】= 主会话免复测可裁。⑤ **look_point
+  land 未捕获 → 输入重叠斜漂**：凝视返回 landed 帧未捕入 f → 下一 leg 从
+  stale f 起 → 36-f 转与 leg W 重叠 → W 按下时实际 yaw = 转向中值 → strafe
+  键 = 腿斜跑（+0.49m x/1.61m z）累积 +1.2m → s7 终点 (2.36,−0.39) 落框柱顶
+  【portal 区外】无 arm 无 travel 卡死。解 = 捕获 land + 实测 reanchor +
+  face= 每腿直行（PITS 495㉗ v3 复生）。⑥ **60-f travel 预算 = arm 后余腿 +
+  rest 须 ≤60-f 且 travel 时速度 0**：p13 单柱版 arm 后余腿 81-f → travel 于
+  sweep W 中发令 → 3.96-b/s coast 落漂 +2.28m 至 (2.78,54,0.5)；前置 60-f
+  dwell 版 p7 无效【dwell 平移 arm 与 W 同步相对 margin 不变——dwell 买不到
+  margin，只有腿序能】。解 = 框柱路径（arm 后 43-f + rest 17-f 速度 0）→ 落
+  (0.5,54,0.5) 精确。⑦ **H 重标定毁 takeoff 相**：v2 H=rest_hold_sprint(12.0)
+  =131 改 10.24-m 解 → release 早 19-f → 第 11 箭 takeoff 早 15-f → 龙
+  ambient 1-draw/frame 流相位漂 15-f → lap-crossing roll 值即变（strafe→
+  nothing）→ perch1 后调度 RNG 重决 A 钉全废（41 箭只中 30 无 kill）。解 =
+  沿用 v2 H131【12.16-m 实测行程 = +1.9-m 过冲 draw 位恰落龙头正下方 0.4-m =
+  更好特写；out-walk 恰回 RET' 稳定 0.16-m 漂移环 v2 孪生】。⑧ **单东柱 pass
+  吸 orb 不足（西侧）**：磁吸 6(1−d/2.5)² 离 pass 线远即弱 + 磁吸只在玩家
+  当前维【travel 后末地冻结】：西侧 2 orb 距单东柱 pass 线 1.5-2.0m，30-f
+  pass + 10-f END rest 吸不净 → xp 182 + end_xp 2。解 = L 形 pass（dip 列
+  x−0.64 西侧 0.26-m + row z0.8 南角 1.09-m + rest (1.2,0.8)）→ xp 200。
+  ⑨ **strafe 瞄玩家 = 流非纯位级**：dragonFlight strafe 相 m_yaw=face player
+  + 垂直漂移，strafe 终点依赖玩家位置（v2 东/v3 西镜像）→ perch1 takeoff 后
+  orbit re-anchor 角不同 → lap-crossing roll 消费不同 → perch1 后调度 RNG
+  重决（perch2 f22485 vs v2 f16815；perch3 即时 15-f 复 perch vs v2 6627-f
+  间隙）——**A 钉不可跨版搬运，须逐轮 probe 重测**（v2 p1a 战役孪生）。
+  **门臂（门 258 全绿）**：3048（re-pin 净零）+ S2 双臂 save RAW A==B EXACT 5319 B
+  ef06b977 + pacing 六向 RAW 恒等（主会话 S2×2/D/P + 子 agent A/B 同 hash）+
+  canary 4 跨树 save RAW EXACT ×4【零 sim 结构免疫】+ S1 双锚 EXACT【game f60
+  跨树 = 影子结构冷（无 mob 第一人称）/ title 249750 B vs 后再生锚 = 龙悬空影
+  出窗】+ **影子视觉臂 f645**（guide_regen 坠落中 y56.75：新≠旧 2759 px = U 形
+  带【新地面影 54.01 主带 2637 + 旧脚位影 56.01 缘带 122——身体/世界像素零差
+  = 仅影子动】）+ 全景再生 ×2 恒等 2677639 B【delta 428 px = 恰 tile 6 龙悬空
+  影 quad 移除，45 高 > 16 深 = 无新影】+ 空闲 1395 零静帧（max identical
+  run 1）+ perf A/B 同档【双轮反序 = 漂移带交错 + changesApplied 逐位 + 终档
+  savenorm EXACT ×2——mobs off perf config = 扫描结构性缺席实证】+ 满弓正面
+  特写 ×3【probe yaw 1.58-1.75 几何定案：龙头 -X = 玩家 -X 侧正脸】。
 - **--panorama 生成器堆越界批 PITS 496（门 257 门内捕获，12-14）**——
   496 **全景生成器两处 OOB（ASan 定案 + 既有潜崩实证）**：① **netAddPlayer 的 m_remoteFrameMax off-by-one（v3.47 起潜伏）**：solo init 的 m_remoteFrameMax = 空（size 0，assign 只在 net host/client 路径），其余 per-player 向量 size 1（player 0）——netAddPlayer(slot) 的 while 循环按 **m_players** 终止，循环内 `if (m_remoteFrameMax.size() < slot+1) push_back(0)` 只长 1 格（size 0→1），随后 `m_remoteFrameMax[slot] = joinFrame`（slot 1）= **4 字节写越过 4 字节区尾**（ASan 首报）——v3.47 全景引入 netAddPlayer(1) staged Steve 起即越界，堆 padding 吸收至 v3.52/53 堆布局漂移后引爆（double free or corruption 延迟形）；修 = 该向量单独 while-fill 至 slot+1（无条件补足，初尺寸任意）。② **WM 平铺漂移打穿 stitch（PITS 424④ 族的全景面）**：全景窗 640×360 可缩放 = 桌面 WM 暖机 ~2-min 期间自动平铺改 1440×1200 → readFrontBuffer 按 `m_window.width()` 实读 1440×1200 → tile.width 破 stitch 的 kPanoramaViewWidth 640 假设 → memcpy 源 6.9-MB 区尾 OOB（ASan 二报）；入口的形状检查拦不住**中途漂移**（检查在暖机前）。修 = 双 belt：a) 全景窗 `window.resizable false`（S1 config 钉几何的同款结构修——Window 注释明写「desktop WMs auto-tile resizable windows」）b) stitch 前逐 tile 形状断言 = 命名拒收（loudly-fail 纪律，漂移不再静默 OOB）。**门臂**：ASan 双报逐一定案 + 修后 ASan 全景 0 报 + 3048/3048 + 全景 ×2 字节恒等 2677703 B + tile 6 龙暗簇 126→406 px（44 盒模型入菜单背景实证）+ 散差 1087 px = **全景资产自 v3.53.0 worldgen 起过期面**（水下列不雕洞改湖面像素——v3.51 后从未再生成的门盲点，本次一箭双雕：新龙 + 世界同步）+ S1 title 重锚 249750 B ×2【diff 16 px maxΔ11 亚阈值右缘带 = cover-fit 边缘采样，有界断言】。
 - **维度章 ⑫④ 末影龙真弓战 + 44 盒 MC 模型批 PITS 495（门 257，12-14）**——

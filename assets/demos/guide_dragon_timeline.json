@@ -3422,48 +3422,120 @@
       "at_frame": 9145,
       "action": "hold",
       "key": "w",
-      "until_frame": 9257
+      "until_frame": 9250
     },
     {
-      "at_frame": 9265,
+      "at_frame": 9258,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 9266,
+      "at_frame": 9259,
       "action": "hold",
       "key": "w",
-      "until_frame": 9377
+      "until_frame": 9363
     },
     {
-      "at_frame": 9385,
+      "at_frame": 9371,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 9386,
+      "at_frame": 9372,
       "action": "hold",
       "key": "w",
-      "until_frame": 9497
+      "until_frame": 9476
     },
     {
-      "at_frame": 9505,
+      "at_frame": 9484,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 9506,
+      "at_frame": 9485,
       "action": "hold",
       "key": "w",
-      "until_frame": 9617
+      "until_frame": 9589
     },
     {
-      "at_frame": 9625,
+      "at_frame": 9597,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 9626,
+      "at_frame": 9597,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9600,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9603,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9606,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9609,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9612,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9615,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9618,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9621,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9624,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9627,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9630,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 9634,
       "action": "hold",
       "key": "w",
       "until_frame": 9737
@@ -3477,258 +3549,142 @@
       "at_frame": 9746,
       "action": "hold",
       "key": "w",
-      "until_frame": 9857
+      "until_frame": 9848
     },
     {
-      "at_frame": 9865,
+      "at_frame": 9856,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 9866,
+      "at_frame": 9857,
       "action": "hold",
       "key": "w",
-      "until_frame": 9977
+      "until_frame": 9959
     },
     {
-      "at_frame": 9985,
+      "at_frame": 9967,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 9986,
+      "at_frame": 9968,
       "action": "hold",
       "key": "w",
-      "until_frame": 10097
+      "until_frame": 10070
     },
     {
-      "at_frame": 10105,
+      "at_frame": 10078,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 10105,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10108,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10111,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10114,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10117,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10120,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10123,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10126,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10129,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10132,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10135,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10138,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 10142,
+      "at_frame": 10079,
       "action": "hold",
       "key": "w",
-      "until_frame": 10245
+      "until_frame": 10181
     },
     {
-      "at_frame": 10253,
+      "at_frame": 10189,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 10254,
+      "at_frame": 10190,
       "action": "hold",
       "key": "w",
-      "until_frame": 10356
+      "until_frame": 10292
     },
     {
-      "at_frame": 10364,
+      "at_frame": 10300,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 10365,
+      "at_frame": 10301,
       "action": "hold",
       "key": "w",
-      "until_frame": 10467
+      "until_frame": 10403
     },
     {
-      "at_frame": 10475,
+      "at_frame": 10421,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 10476,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 10578
-    },
-    {
-      "at_frame": 10586,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 10587,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 10689
-    },
-    {
-      "at_frame": 10697,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 10698,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 10800
-    },
-    {
-      "at_frame": 10808,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 10809,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 10911
-    },
-    {
-      "at_frame": 10929,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 10929,
+      "at_frame": 10421,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10932,
+      "at_frame": 10424,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10935,
+      "at_frame": 10427,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10938,
+      "at_frame": 10430,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10941,
+      "at_frame": 10433,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10944,
+      "at_frame": 10436,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10947,
+      "at_frame": 10439,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10950,
+      "at_frame": 10442,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10953,
+      "at_frame": 10445,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10956,
+      "at_frame": 10448,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10959,
+      "at_frame": 10451,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10962,
+      "at_frame": 10454,
       "action": "mouse_move",
-      "dx": -52.36,
+      "dx": 52.36,
       "dy": 4.538
     },
     {
-      "at_frame": 10985,
+      "at_frame": 10477,
       "action": "hint",
       "text": "\u6ee1\u5f13\u5c04\u9f99"
     },
@@ -4878,4082 +4834,4219 @@
       "key": "1"
     },
     {
-      "at_frame": 17027,
+      "at_frame": 22695,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17027,
+      "at_frame": 22695,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17028,
+      "at_frame": 22696,
       "action": "hold",
       "key": "w",
-      "until_frame": 17159
+      "until_frame": 22827
     },
     {
-      "at_frame": 17028,
+      "at_frame": 22696,
       "action": "hold",
       "key": "shift",
-      "until_frame": 17159
+      "until_frame": 22827
     },
     {
-      "at_frame": 17202,
+      "at_frame": 22870,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17202,
+      "at_frame": 22870,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 17298,
+      "at_frame": 22966,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 17298,
+      "at_frame": 22966,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17298,
+      "at_frame": 22966,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17299,
+      "at_frame": 22967,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17300,
+      "at_frame": 22968,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17301,
+      "at_frame": 22969,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17302,
+      "at_frame": 22970,
       "action": "hold",
       "key": "w",
-      "until_frame": 17433
+      "until_frame": 23101
     },
     {
-      "at_frame": 17302,
+      "at_frame": 22970,
       "action": "hold",
       "key": "shift",
-      "until_frame": 17433
+      "until_frame": 23101
     },
     {
-      "at_frame": 17441,
+      "at_frame": 23109,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17441,
+      "at_frame": 23109,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17442,
+      "at_frame": 23110,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17443,
+      "at_frame": 23111,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17507,
+      "at_frame": 23175,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17507,
+      "at_frame": 23175,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17508,
+      "at_frame": 23176,
       "action": "hold",
       "key": "w",
-      "until_frame": 17639
+      "until_frame": 23307
     },
     {
-      "at_frame": 17508,
+      "at_frame": 23176,
       "action": "hold",
       "key": "shift",
-      "until_frame": 17639
+      "until_frame": 23307
     },
     {
-      "at_frame": 17682,
+      "at_frame": 23350,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17682,
+      "at_frame": 23350,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 17778,
+      "at_frame": 23446,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 17778,
+      "at_frame": 23446,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17778,
+      "at_frame": 23446,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17779,
+      "at_frame": 23447,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17780,
+      "at_frame": 23448,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17781,
+      "at_frame": 23449,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17782,
+      "at_frame": 23450,
       "action": "hold",
       "key": "w",
-      "until_frame": 17913
+      "until_frame": 23581
     },
     {
-      "at_frame": 17782,
+      "at_frame": 23450,
       "action": "hold",
       "key": "shift",
-      "until_frame": 17913
+      "until_frame": 23581
     },
     {
-      "at_frame": 17921,
+      "at_frame": 23589,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17921,
+      "at_frame": 23589,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17922,
+      "at_frame": 23590,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17923,
+      "at_frame": 23591,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 17987,
+      "at_frame": 23655,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17987,
+      "at_frame": 23655,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 17988,
+      "at_frame": 23656,
       "action": "hold",
       "key": "w",
-      "until_frame": 18119
+      "until_frame": 23787
     },
     {
-      "at_frame": 17988,
+      "at_frame": 23656,
       "action": "hold",
       "key": "shift",
-      "until_frame": 18119
+      "until_frame": 23787
     },
     {
-      "at_frame": 18162,
+      "at_frame": 23830,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18162,
+      "at_frame": 23830,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 18258,
+      "at_frame": 23926,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 18258,
+      "at_frame": 23926,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18258,
+      "at_frame": 23926,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18259,
+      "at_frame": 23927,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18260,
+      "at_frame": 23928,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18261,
+      "at_frame": 23929,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18262,
+      "at_frame": 23930,
       "action": "hold",
       "key": "w",
-      "until_frame": 18393
+      "until_frame": 24061
     },
     {
-      "at_frame": 18262,
+      "at_frame": 23930,
       "action": "hold",
       "key": "shift",
-      "until_frame": 18393
+      "until_frame": 24061
     },
     {
-      "at_frame": 18401,
+      "at_frame": 24069,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18401,
+      "at_frame": 24069,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18402,
+      "at_frame": 24070,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18403,
+      "at_frame": 24071,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18467,
+      "at_frame": 24135,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18467,
+      "at_frame": 24135,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18468,
+      "at_frame": 24136,
       "action": "hold",
       "key": "w",
-      "until_frame": 18599
+      "until_frame": 24267
     },
     {
-      "at_frame": 18468,
+      "at_frame": 24136,
       "action": "hold",
       "key": "shift",
-      "until_frame": 18599
+      "until_frame": 24267
     },
     {
-      "at_frame": 18642,
+      "at_frame": 24310,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18642,
+      "at_frame": 24310,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 18738,
+      "at_frame": 24406,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 18738,
+      "at_frame": 24406,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18738,
+      "at_frame": 24406,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18739,
+      "at_frame": 24407,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18740,
+      "at_frame": 24408,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18741,
+      "at_frame": 24409,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18742,
+      "at_frame": 24410,
       "action": "hold",
       "key": "w",
-      "until_frame": 18873
+      "until_frame": 24541
     },
     {
-      "at_frame": 18742,
+      "at_frame": 24410,
       "action": "hold",
       "key": "shift",
-      "until_frame": 18873
+      "until_frame": 24541
     },
     {
-      "at_frame": 18881,
+      "at_frame": 24549,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18881,
+      "at_frame": 24549,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18882,
+      "at_frame": 24550,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18883,
+      "at_frame": 24551,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 18947,
+      "at_frame": 24615,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18947,
+      "at_frame": 24615,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 18948,
+      "at_frame": 24616,
       "action": "hold",
       "key": "w",
-      "until_frame": 19079
+      "until_frame": 24747
     },
     {
-      "at_frame": 18948,
+      "at_frame": 24616,
       "action": "hold",
       "key": "shift",
-      "until_frame": 19079
+      "until_frame": 24747
     },
     {
-      "at_frame": 19122,
+      "at_frame": 24790,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19122,
+      "at_frame": 24790,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 19218,
+      "at_frame": 24886,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 19218,
+      "at_frame": 24886,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19218,
+      "at_frame": 24886,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19219,
+      "at_frame": 24887,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19220,
+      "at_frame": 24888,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19221,
+      "at_frame": 24889,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19222,
+      "at_frame": 24890,
       "action": "hold",
       "key": "w",
-      "until_frame": 19353
+      "until_frame": 25021
     },
     {
-      "at_frame": 19222,
+      "at_frame": 24890,
       "action": "hold",
       "key": "shift",
-      "until_frame": 19353
+      "until_frame": 25021
     },
     {
-      "at_frame": 19361,
+      "at_frame": 25029,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19361,
+      "at_frame": 25029,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19362,
+      "at_frame": 25030,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19363,
+      "at_frame": 25031,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19427,
+      "at_frame": 25095,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19427,
+      "at_frame": 25095,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19428,
+      "at_frame": 25096,
       "action": "hold",
       "key": "w",
-      "until_frame": 19559
+      "until_frame": 25227
     },
     {
-      "at_frame": 19428,
+      "at_frame": 25096,
       "action": "hold",
       "key": "shift",
-      "until_frame": 19559
+      "until_frame": 25227
     },
     {
-      "at_frame": 19602,
+      "at_frame": 25270,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19602,
+      "at_frame": 25270,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 19698,
+      "at_frame": 25366,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 19698,
+      "at_frame": 25366,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19698,
+      "at_frame": 25366,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19699,
+      "at_frame": 25367,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19700,
+      "at_frame": 25368,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19701,
+      "at_frame": 25369,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19702,
+      "at_frame": 25370,
       "action": "hold",
       "key": "w",
-      "until_frame": 19833
+      "until_frame": 25501
     },
     {
-      "at_frame": 19702,
+      "at_frame": 25370,
       "action": "hold",
       "key": "shift",
-      "until_frame": 19833
+      "until_frame": 25501
     },
     {
-      "at_frame": 19841,
+      "at_frame": 25509,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19841,
+      "at_frame": 25509,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19842,
+      "at_frame": 25510,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19843,
+      "at_frame": 25511,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 19907,
+      "at_frame": 25575,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19907,
+      "at_frame": 25575,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 19908,
+      "at_frame": 25576,
       "action": "hold",
       "key": "w",
-      "until_frame": 20039
+      "until_frame": 25707
     },
     {
-      "at_frame": 19908,
+      "at_frame": 25576,
       "action": "hold",
       "key": "shift",
-      "until_frame": 20039
+      "until_frame": 25707
     },
     {
-      "at_frame": 20082,
+      "at_frame": 25750,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20082,
+      "at_frame": 25750,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 20178,
+      "at_frame": 25846,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 20178,
+      "at_frame": 25846,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20178,
+      "at_frame": 25846,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20179,
+      "at_frame": 25847,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20180,
+      "at_frame": 25848,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20181,
+      "at_frame": 25849,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20182,
+      "at_frame": 25850,
       "action": "hold",
       "key": "w",
-      "until_frame": 20313
+      "until_frame": 25981
     },
     {
-      "at_frame": 20182,
+      "at_frame": 25850,
       "action": "hold",
       "key": "shift",
-      "until_frame": 20313
+      "until_frame": 25981
     },
     {
-      "at_frame": 20321,
+      "at_frame": 25989,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20321,
+      "at_frame": 25989,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20322,
+      "at_frame": 25990,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20323,
+      "at_frame": 25991,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20387,
+      "at_frame": 26055,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20387,
+      "at_frame": 26055,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20388,
+      "at_frame": 26056,
       "action": "hold",
       "key": "w",
-      "until_frame": 20519
+      "until_frame": 26187
     },
     {
-      "at_frame": 20388,
+      "at_frame": 26056,
       "action": "hold",
       "key": "shift",
-      "until_frame": 20519
+      "until_frame": 26187
     },
     {
-      "at_frame": 20562,
+      "at_frame": 26230,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20562,
+      "at_frame": 26230,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 20658,
+      "at_frame": 26326,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 20658,
+      "at_frame": 26326,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20658,
+      "at_frame": 26326,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20659,
+      "at_frame": 26327,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20660,
+      "at_frame": 26328,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20661,
+      "at_frame": 26329,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20662,
+      "at_frame": 26330,
       "action": "hold",
       "key": "w",
-      "until_frame": 20793
+      "until_frame": 26461
     },
     {
-      "at_frame": 20662,
+      "at_frame": 26330,
       "action": "hold",
       "key": "shift",
-      "until_frame": 20793
+      "until_frame": 26461
     },
     {
-      "at_frame": 20801,
+      "at_frame": 26469,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20801,
+      "at_frame": 26469,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20802,
+      "at_frame": 26470,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20803,
+      "at_frame": 26471,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 20867,
+      "at_frame": 26535,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20867,
+      "at_frame": 26535,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 20868,
+      "at_frame": 26536,
       "action": "hold",
       "key": "w",
-      "until_frame": 20999
+      "until_frame": 26667
     },
     {
-      "at_frame": 20868,
+      "at_frame": 26536,
       "action": "hold",
       "key": "shift",
-      "until_frame": 20999
+      "until_frame": 26667
     },
     {
-      "at_frame": 21042,
+      "at_frame": 26710,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21042,
+      "at_frame": 26710,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 21138,
+      "at_frame": 26806,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 21138,
+      "at_frame": 26806,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21138,
+      "at_frame": 26806,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21139,
+      "at_frame": 26807,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21140,
+      "at_frame": 26808,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21141,
+      "at_frame": 26809,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21142,
+      "at_frame": 26810,
       "action": "hold",
       "key": "w",
-      "until_frame": 21273
+      "until_frame": 26941
     },
     {
-      "at_frame": 21142,
+      "at_frame": 26810,
       "action": "hold",
       "key": "shift",
-      "until_frame": 21273
+      "until_frame": 26941
     },
     {
-      "at_frame": 21281,
+      "at_frame": 26949,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21281,
+      "at_frame": 26949,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21282,
+      "at_frame": 26950,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21283,
+      "at_frame": 26951,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21347,
+      "at_frame": 27015,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21347,
+      "at_frame": 27015,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21348,
+      "at_frame": 27016,
       "action": "hold",
       "key": "w",
-      "until_frame": 21479
+      "until_frame": 27147
     },
     {
-      "at_frame": 21348,
+      "at_frame": 27016,
       "action": "hold",
       "key": "shift",
-      "until_frame": 21479
+      "until_frame": 27147
     },
     {
-      "at_frame": 21522,
+      "at_frame": 27190,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21522,
+      "at_frame": 27190,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 21618,
+      "at_frame": 27286,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 21618,
+      "at_frame": 27286,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21618,
+      "at_frame": 27286,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21619,
+      "at_frame": 27287,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21620,
+      "at_frame": 27288,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21621,
+      "at_frame": 27289,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21622,
+      "at_frame": 27290,
       "action": "hold",
       "key": "w",
-      "until_frame": 21753
+      "until_frame": 27421
     },
     {
-      "at_frame": 21622,
+      "at_frame": 27290,
       "action": "hold",
       "key": "shift",
-      "until_frame": 21753
+      "until_frame": 27421
     },
     {
-      "at_frame": 21761,
+      "at_frame": 27429,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21761,
+      "at_frame": 27429,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21762,
+      "at_frame": 27430,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21763,
+      "at_frame": 27431,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 21827,
+      "at_frame": 27495,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21827,
+      "at_frame": 27495,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 21828,
+      "at_frame": 27496,
       "action": "hold",
       "key": "w",
-      "until_frame": 21959
+      "until_frame": 27627
     },
     {
-      "at_frame": 21828,
+      "at_frame": 27496,
       "action": "hold",
       "key": "shift",
-      "until_frame": 21959
+      "until_frame": 27627
     },
     {
-      "at_frame": 22002,
+      "at_frame": 27670,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 22002,
+      "at_frame": 27670,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 22098,
+      "at_frame": 27766,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 22098,
+      "at_frame": 27766,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 22098,
+      "at_frame": 27766,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 22099,
+      "at_frame": 27767,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 22100,
+      "at_frame": 27768,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 22101,
+      "at_frame": 27769,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 22102,
+      "at_frame": 27770,
       "action": "hold",
       "key": "w",
-      "until_frame": 22233
+      "until_frame": 27901
     },
     {
-      "at_frame": 22102,
+      "at_frame": 27770,
       "action": "hold",
       "key": "shift",
-      "until_frame": 22233
+      "until_frame": 27901
     },
     {
-      "at_frame": 22241,
+      "at_frame": 27909,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 22241,
+      "at_frame": 27909,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 22242,
+      "at_frame": 27910,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 22243,
+      "at_frame": 27911,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 22494,
+      "at_frame": 28162,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 22494,
+      "at_frame": 28162,
       "action": "key_down",
       "key": "3"
     },
     {
-      "at_frame": 22500,
+      "at_frame": 28168,
       "action": "key_up",
       "key": "3"
     },
     {
-      "at_frame": 22524,
+      "at_frame": 28192,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 22524,
+      "at_frame": 28192,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 22624,
+      "at_frame": 28292,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 22654,
+      "at_frame": 28322,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 22654,
+      "at_frame": 28322,
       "action": "key_down",
       "key": "1"
     },
     {
-      "at_frame": 22660,
+      "at_frame": 28328,
       "action": "key_up",
       "key": "1"
     },
     {
-      "at_frame": 23985,
+      "at_frame": 28485,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 23985,
+      "at_frame": 28485,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 23986,
+      "at_frame": 28486,
       "action": "hold",
       "key": "w",
-      "until_frame": 24117
+      "until_frame": 28617
     },
     {
-      "at_frame": 23986,
+      "at_frame": 28486,
       "action": "hold",
       "key": "shift",
-      "until_frame": 24117
+      "until_frame": 28617
     },
     {
-      "at_frame": 24160,
+      "at_frame": 28660,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24160,
+      "at_frame": 28660,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 24256,
+      "at_frame": 28756,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 24256,
+      "at_frame": 28756,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24256,
+      "at_frame": 28756,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24257,
+      "at_frame": 28757,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24258,
+      "at_frame": 28758,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24259,
+      "at_frame": 28759,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24260,
+      "at_frame": 28760,
       "action": "hold",
       "key": "w",
-      "until_frame": 24391
+      "until_frame": 28891
     },
     {
-      "at_frame": 24260,
+      "at_frame": 28760,
       "action": "hold",
       "key": "shift",
-      "until_frame": 24391
+      "until_frame": 28891
     },
     {
-      "at_frame": 24399,
+      "at_frame": 28899,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24399,
+      "at_frame": 28899,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24400,
+      "at_frame": 28900,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24401,
+      "at_frame": 28901,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24465,
+      "at_frame": 28965,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24465,
+      "at_frame": 28965,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24466,
+      "at_frame": 28966,
       "action": "hold",
       "key": "w",
-      "until_frame": 24597
+      "until_frame": 29097
     },
     {
-      "at_frame": 24466,
+      "at_frame": 28966,
       "action": "hold",
       "key": "shift",
-      "until_frame": 24597
+      "until_frame": 29097
     },
     {
-      "at_frame": 24640,
+      "at_frame": 29140,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24640,
+      "at_frame": 29140,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 24736,
+      "at_frame": 29236,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 24736,
+      "at_frame": 29236,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24736,
+      "at_frame": 29236,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24737,
+      "at_frame": 29237,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24738,
+      "at_frame": 29238,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24739,
+      "at_frame": 29239,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24740,
+      "at_frame": 29240,
       "action": "hold",
       "key": "w",
-      "until_frame": 24871
+      "until_frame": 29371
     },
     {
-      "at_frame": 24740,
+      "at_frame": 29240,
       "action": "hold",
       "key": "shift",
-      "until_frame": 24871
+      "until_frame": 29371
     },
     {
-      "at_frame": 24879,
+      "at_frame": 29379,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24879,
+      "at_frame": 29379,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24880,
+      "at_frame": 29380,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24881,
+      "at_frame": 29381,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 24945,
+      "at_frame": 29445,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24945,
+      "at_frame": 29445,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 24946,
+      "at_frame": 29446,
       "action": "hold",
       "key": "w",
-      "until_frame": 25077
+      "until_frame": 29577
     },
     {
-      "at_frame": 24946,
+      "at_frame": 29446,
       "action": "hold",
       "key": "shift",
-      "until_frame": 25077
+      "until_frame": 29577
     },
     {
-      "at_frame": 25120,
+      "at_frame": 29620,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25120,
+      "at_frame": 29620,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 25216,
+      "at_frame": 29716,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 25216,
+      "at_frame": 29716,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25216,
+      "at_frame": 29716,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25217,
+      "at_frame": 29717,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25218,
+      "at_frame": 29718,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25219,
+      "at_frame": 29719,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25220,
+      "at_frame": 29720,
       "action": "hold",
       "key": "w",
-      "until_frame": 25351
+      "until_frame": 29851
     },
     {
-      "at_frame": 25220,
+      "at_frame": 29720,
       "action": "hold",
       "key": "shift",
-      "until_frame": 25351
+      "until_frame": 29851
     },
     {
-      "at_frame": 25359,
+      "at_frame": 29859,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25359,
+      "at_frame": 29859,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25360,
+      "at_frame": 29860,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25361,
+      "at_frame": 29861,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25425,
+      "at_frame": 29925,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25425,
+      "at_frame": 29925,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25426,
+      "at_frame": 29926,
       "action": "hold",
       "key": "w",
-      "until_frame": 25557
+      "until_frame": 30057
     },
     {
-      "at_frame": 25426,
+      "at_frame": 29926,
       "action": "hold",
       "key": "shift",
-      "until_frame": 25557
+      "until_frame": 30057
     },
     {
-      "at_frame": 25600,
+      "at_frame": 30100,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25600,
+      "at_frame": 30100,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 25696,
+      "at_frame": 30196,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 25696,
+      "at_frame": 30196,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25696,
+      "at_frame": 30196,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25697,
+      "at_frame": 30197,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25698,
+      "at_frame": 30198,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25699,
+      "at_frame": 30199,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25700,
+      "at_frame": 30200,
       "action": "hold",
       "key": "w",
-      "until_frame": 25831
+      "until_frame": 30331
     },
     {
-      "at_frame": 25700,
+      "at_frame": 30200,
       "action": "hold",
       "key": "shift",
-      "until_frame": 25831
+      "until_frame": 30331
     },
     {
-      "at_frame": 25839,
+      "at_frame": 30339,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25839,
+      "at_frame": 30339,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25840,
+      "at_frame": 30340,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25841,
+      "at_frame": 30341,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 25905,
+      "at_frame": 30405,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25905,
+      "at_frame": 30405,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 25906,
+      "at_frame": 30406,
       "action": "hold",
       "key": "w",
-      "until_frame": 26037
+      "until_frame": 30537
     },
     {
-      "at_frame": 25906,
+      "at_frame": 30406,
       "action": "hold",
       "key": "shift",
-      "until_frame": 26037
+      "until_frame": 30537
     },
     {
-      "at_frame": 26080,
+      "at_frame": 30580,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26080,
+      "at_frame": 30580,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 26176,
+      "at_frame": 30676,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 26176,
+      "at_frame": 30676,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26176,
+      "at_frame": 30676,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26177,
+      "at_frame": 30677,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26178,
+      "at_frame": 30678,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26179,
+      "at_frame": 30679,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26180,
+      "at_frame": 30680,
       "action": "hold",
       "key": "w",
-      "until_frame": 26311
+      "until_frame": 30811
     },
     {
-      "at_frame": 26180,
+      "at_frame": 30680,
       "action": "hold",
       "key": "shift",
-      "until_frame": 26311
+      "until_frame": 30811
     },
     {
-      "at_frame": 26319,
+      "at_frame": 30819,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26319,
+      "at_frame": 30819,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26320,
+      "at_frame": 30820,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26321,
+      "at_frame": 30821,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26385,
+      "at_frame": 30885,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26385,
+      "at_frame": 30885,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26386,
+      "at_frame": 30886,
       "action": "hold",
       "key": "w",
-      "until_frame": 26517
+      "until_frame": 31017
     },
     {
-      "at_frame": 26386,
+      "at_frame": 30886,
       "action": "hold",
       "key": "shift",
-      "until_frame": 26517
+      "until_frame": 31017
     },
     {
-      "at_frame": 26560,
+      "at_frame": 31060,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26560,
+      "at_frame": 31060,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 26656,
+      "at_frame": 31156,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 26656,
+      "at_frame": 31156,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26656,
+      "at_frame": 31156,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26657,
+      "at_frame": 31157,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26658,
+      "at_frame": 31158,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26659,
+      "at_frame": 31159,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26660,
+      "at_frame": 31160,
       "action": "hold",
       "key": "w",
-      "until_frame": 26791
+      "until_frame": 31291
     },
     {
-      "at_frame": 26660,
+      "at_frame": 31160,
       "action": "hold",
       "key": "shift",
-      "until_frame": 26791
+      "until_frame": 31291
     },
     {
-      "at_frame": 26799,
+      "at_frame": 31299,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26799,
+      "at_frame": 31299,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26800,
+      "at_frame": 31300,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26801,
+      "at_frame": 31301,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 26865,
+      "at_frame": 31365,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26865,
+      "at_frame": 31365,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 26866,
+      "at_frame": 31366,
       "action": "hold",
       "key": "w",
-      "until_frame": 26997
+      "until_frame": 31497
     },
     {
-      "at_frame": 26866,
+      "at_frame": 31366,
       "action": "hold",
       "key": "shift",
-      "until_frame": 26997
+      "until_frame": 31497
     },
     {
-      "at_frame": 27040,
+      "at_frame": 31540,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27040,
+      "at_frame": 31540,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 27136,
+      "at_frame": 31636,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 27136,
+      "at_frame": 31636,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27136,
+      "at_frame": 31636,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27137,
+      "at_frame": 31637,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27138,
+      "at_frame": 31638,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27139,
+      "at_frame": 31639,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27140,
+      "at_frame": 31640,
       "action": "hold",
       "key": "w",
-      "until_frame": 27271
+      "until_frame": 31771
     },
     {
-      "at_frame": 27140,
+      "at_frame": 31640,
       "action": "hold",
       "key": "shift",
-      "until_frame": 27271
+      "until_frame": 31771
     },
     {
-      "at_frame": 27279,
+      "at_frame": 31779,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27279,
+      "at_frame": 31779,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27280,
+      "at_frame": 31780,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27281,
+      "at_frame": 31781,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27345,
+      "at_frame": 31845,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27345,
+      "at_frame": 31845,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27346,
+      "at_frame": 31846,
       "action": "hold",
       "key": "w",
-      "until_frame": 27477
+      "until_frame": 31977
     },
     {
-      "at_frame": 27346,
+      "at_frame": 31846,
       "action": "hold",
       "key": "shift",
-      "until_frame": 27477
+      "until_frame": 31977
     },
     {
-      "at_frame": 27520,
+      "at_frame": 32020,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27520,
+      "at_frame": 32020,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 27616,
+      "at_frame": 32116,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 27616,
+      "at_frame": 32116,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27616,
+      "at_frame": 32116,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27617,
+      "at_frame": 32117,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27618,
+      "at_frame": 32118,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27619,
+      "at_frame": 32119,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27620,
+      "at_frame": 32120,
       "action": "hold",
       "key": "w",
-      "until_frame": 27751
+      "until_frame": 32251
     },
     {
-      "at_frame": 27620,
+      "at_frame": 32120,
       "action": "hold",
       "key": "shift",
-      "until_frame": 27751
+      "until_frame": 32251
     },
     {
-      "at_frame": 27759,
+      "at_frame": 32259,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27759,
+      "at_frame": 32259,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27760,
+      "at_frame": 32260,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27761,
+      "at_frame": 32261,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 27825,
+      "at_frame": 32325,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27825,
+      "at_frame": 32325,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 27826,
+      "at_frame": 32326,
       "action": "hold",
       "key": "w",
-      "until_frame": 27957
+      "until_frame": 32457
     },
     {
-      "at_frame": 27826,
+      "at_frame": 32326,
       "action": "hold",
       "key": "shift",
-      "until_frame": 27957
+      "until_frame": 32457
     },
     {
-      "at_frame": 28000,
+      "at_frame": 32500,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28000,
+      "at_frame": 32500,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 28096,
+      "at_frame": 32596,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 28096,
+      "at_frame": 32596,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28096,
+      "at_frame": 32596,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28097,
+      "at_frame": 32597,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28098,
+      "at_frame": 32598,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28099,
+      "at_frame": 32599,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28100,
+      "at_frame": 32600,
       "action": "hold",
       "key": "w",
-      "until_frame": 28231
+      "until_frame": 32731
     },
     {
-      "at_frame": 28100,
+      "at_frame": 32600,
       "action": "hold",
       "key": "shift",
-      "until_frame": 28231
+      "until_frame": 32731
     },
     {
-      "at_frame": 28239,
+      "at_frame": 32739,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28239,
+      "at_frame": 32739,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28240,
+      "at_frame": 32740,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28241,
+      "at_frame": 32741,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28305,
+      "at_frame": 32805,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28305,
+      "at_frame": 32805,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28306,
+      "at_frame": 32806,
       "action": "hold",
       "key": "w",
-      "until_frame": 28437
+      "until_frame": 32937
     },
     {
-      "at_frame": 28306,
+      "at_frame": 32806,
       "action": "hold",
       "key": "shift",
-      "until_frame": 28437
+      "until_frame": 32937
     },
     {
-      "at_frame": 28480,
+      "at_frame": 32980,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28480,
+      "at_frame": 32980,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 28576,
+      "at_frame": 33076,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 28576,
+      "at_frame": 33076,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28576,
+      "at_frame": 33076,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28577,
+      "at_frame": 33077,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28578,
+      "at_frame": 33078,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28579,
+      "at_frame": 33079,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28580,
+      "at_frame": 33080,
       "action": "hold",
       "key": "w",
-      "until_frame": 28711
+      "until_frame": 33211
     },
     {
-      "at_frame": 28580,
+      "at_frame": 33080,
       "action": "hold",
       "key": "shift",
-      "until_frame": 28711
+      "until_frame": 33211
     },
     {
-      "at_frame": 28719,
+      "at_frame": 33219,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28719,
+      "at_frame": 33219,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28720,
+      "at_frame": 33220,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28721,
+      "at_frame": 33221,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 28785,
+      "at_frame": 33285,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28785,
+      "at_frame": 33285,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28786,
+      "at_frame": 33286,
       "action": "hold",
       "key": "w",
-      "until_frame": 28917
+      "until_frame": 33417
     },
     {
-      "at_frame": 28786,
+      "at_frame": 33286,
       "action": "hold",
       "key": "shift",
-      "until_frame": 28917
+      "until_frame": 33417
     },
     {
-      "at_frame": 28960,
+      "at_frame": 33460,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 28960,
+      "at_frame": 33460,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 29056,
+      "at_frame": 33556,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 29056,
+      "at_frame": 33556,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 29056,
+      "at_frame": 33556,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 29057,
+      "at_frame": 33557,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 29058,
+      "at_frame": 33558,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 29059,
+      "at_frame": 33559,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 29060,
+      "at_frame": 33560,
       "action": "hold",
       "key": "w",
-      "until_frame": 29191
+      "until_frame": 33691
     },
     {
-      "at_frame": 29060,
+      "at_frame": 33560,
       "action": "hold",
       "key": "shift",
-      "until_frame": 29191
+      "until_frame": 33691
     },
     {
-      "at_frame": 29199,
+      "at_frame": 33699,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 29199,
+      "at_frame": 33699,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 29200,
+      "at_frame": 33700,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 29201,
+      "at_frame": 33701,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 29452,
+      "at_frame": 33952,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 29452,
+      "at_frame": 33952,
       "action": "key_down",
       "key": "3"
     },
     {
-      "at_frame": 29458,
+      "at_frame": 33958,
       "action": "key_up",
       "key": "3"
     },
     {
-      "at_frame": 29482,
+      "at_frame": 33982,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 29482,
+      "at_frame": 33982,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 29582,
+      "at_frame": 34082,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 29612,
+      "at_frame": 34112,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 29612,
+      "at_frame": 34112,
       "action": "key_down",
       "key": "1"
     },
     {
-      "at_frame": 29618,
+      "at_frame": 34118,
       "action": "key_up",
       "key": "1"
     },
     {
-      "at_frame": 35910,
+      "at_frame": 36900,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 35910,
+      "at_frame": 36900,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 35911,
+      "at_frame": 36901,
       "action": "hold",
       "key": "w",
-      "until_frame": 36042
+      "until_frame": 37032
     },
     {
-      "at_frame": 35911,
+      "at_frame": 36901,
       "action": "hold",
       "key": "shift",
-      "until_frame": 36042
+      "until_frame": 37032
     },
     {
-      "at_frame": 36085,
+      "at_frame": 37075,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36085,
+      "at_frame": 37075,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 36181,
+      "at_frame": 37171,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 36181,
+      "at_frame": 37171,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36181,
+      "at_frame": 37171,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36182,
+      "at_frame": 37172,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36183,
+      "at_frame": 37173,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36184,
+      "at_frame": 37174,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36185,
+      "at_frame": 37175,
       "action": "hold",
       "key": "w",
-      "until_frame": 36316
+      "until_frame": 37306
     },
     {
-      "at_frame": 36185,
+      "at_frame": 37175,
       "action": "hold",
       "key": "shift",
-      "until_frame": 36316
+      "until_frame": 37306
     },
     {
-      "at_frame": 36324,
+      "at_frame": 37314,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36324,
+      "at_frame": 37314,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36325,
+      "at_frame": 37315,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36326,
+      "at_frame": 37316,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36390,
+      "at_frame": 37380,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36390,
+      "at_frame": 37380,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36391,
+      "at_frame": 37381,
       "action": "hold",
       "key": "w",
-      "until_frame": 36522
+      "until_frame": 37512
     },
     {
-      "at_frame": 36391,
+      "at_frame": 37381,
       "action": "hold",
       "key": "shift",
-      "until_frame": 36522
+      "until_frame": 37512
     },
     {
-      "at_frame": 36565,
+      "at_frame": 37555,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36565,
+      "at_frame": 37555,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 36661,
+      "at_frame": 37651,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 36661,
+      "at_frame": 37651,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36661,
+      "at_frame": 37651,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36662,
+      "at_frame": 37652,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36663,
+      "at_frame": 37653,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36664,
+      "at_frame": 37654,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36665,
+      "at_frame": 37655,
       "action": "hold",
       "key": "w",
-      "until_frame": 36796
+      "until_frame": 37786
     },
     {
-      "at_frame": 36665,
+      "at_frame": 37655,
       "action": "hold",
       "key": "shift",
-      "until_frame": 36796
+      "until_frame": 37786
     },
     {
-      "at_frame": 36804,
+      "at_frame": 37794,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36804,
+      "at_frame": 37794,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36805,
+      "at_frame": 37795,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36806,
+      "at_frame": 37796,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 36870,
+      "at_frame": 37860,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36870,
+      "at_frame": 37860,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 36871,
+      "at_frame": 37861,
       "action": "hold",
       "key": "w",
-      "until_frame": 37002
+      "until_frame": 37992
     },
     {
-      "at_frame": 36871,
+      "at_frame": 37861,
       "action": "hold",
       "key": "shift",
-      "until_frame": 37002
+      "until_frame": 37992
     },
     {
-      "at_frame": 37045,
+      "at_frame": 38035,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37045,
+      "at_frame": 38035,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 37141,
+      "at_frame": 38131,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 37141,
+      "at_frame": 38131,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37141,
+      "at_frame": 38131,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37142,
+      "at_frame": 38132,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37143,
+      "at_frame": 38133,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37144,
+      "at_frame": 38134,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37145,
+      "at_frame": 38135,
       "action": "hold",
       "key": "w",
-      "until_frame": 37276
+      "until_frame": 38266
     },
     {
-      "at_frame": 37145,
+      "at_frame": 38135,
       "action": "hold",
       "key": "shift",
-      "until_frame": 37276
+      "until_frame": 38266
     },
     {
-      "at_frame": 37284,
+      "at_frame": 38274,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37284,
+      "at_frame": 38274,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37285,
+      "at_frame": 38275,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37286,
+      "at_frame": 38276,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37350,
+      "at_frame": 38340,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37350,
+      "at_frame": 38340,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37351,
+      "at_frame": 38341,
       "action": "hold",
       "key": "w",
-      "until_frame": 37482
+      "until_frame": 38472
     },
     {
-      "at_frame": 37351,
+      "at_frame": 38341,
       "action": "hold",
       "key": "shift",
-      "until_frame": 37482
+      "until_frame": 38472
     },
     {
-      "at_frame": 37525,
+      "at_frame": 38515,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37525,
+      "at_frame": 38515,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 37621,
+      "at_frame": 38611,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 37621,
+      "at_frame": 38611,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37621,
+      "at_frame": 38611,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37622,
+      "at_frame": 38612,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37623,
+      "at_frame": 38613,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37624,
+      "at_frame": 38614,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37625,
+      "at_frame": 38615,
       "action": "hold",
       "key": "w",
-      "until_frame": 37756
+      "until_frame": 38746
     },
     {
-      "at_frame": 37625,
+      "at_frame": 38615,
       "action": "hold",
       "key": "shift",
-      "until_frame": 37756
+      "until_frame": 38746
     },
     {
-      "at_frame": 37764,
+      "at_frame": 38754,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37764,
+      "at_frame": 38754,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37765,
+      "at_frame": 38755,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37766,
+      "at_frame": 38756,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 37830,
+      "at_frame": 38820,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37830,
+      "at_frame": 38820,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 37831,
+      "at_frame": 38821,
       "action": "hold",
       "key": "w",
-      "until_frame": 37962
+      "until_frame": 38952
     },
     {
-      "at_frame": 37831,
+      "at_frame": 38821,
       "action": "hold",
       "key": "shift",
-      "until_frame": 37962
+      "until_frame": 38952
     },
     {
-      "at_frame": 38005,
+      "at_frame": 38995,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 38005,
+      "at_frame": 38995,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 38101,
+      "at_frame": 39091,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 38101,
+      "at_frame": 39091,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 38101,
+      "at_frame": 39091,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 38102,
+      "at_frame": 39092,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 38103,
+      "at_frame": 39093,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 38104,
+      "at_frame": 39094,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 38105,
+      "at_frame": 39095,
       "action": "hold",
       "key": "w",
-      "until_frame": 38236
+      "until_frame": 39226
     },
     {
-      "at_frame": 38105,
+      "at_frame": 39095,
       "action": "hold",
       "key": "shift",
-      "until_frame": 38236
+      "until_frame": 39226
     },
     {
-      "at_frame": 38244,
+      "at_frame": 39234,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 38244,
+      "at_frame": 39234,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 38245,
+      "at_frame": 39235,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 38246,
+      "at_frame": 39236,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 38310,
+      "at_frame": 39300,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 38310,
+      "at_frame": 39300,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 38311,
+      "at_frame": 39301,
       "action": "hold",
       "key": "w",
-      "until_frame": 38442
+      "until_frame": 39432
     },
     {
-      "at_frame": 38311,
+      "at_frame": 39301,
       "action": "hold",
       "key": "shift",
-      "until_frame": 38442
+      "until_frame": 39432
     },
     {
-      "at_frame": 38485,
+      "at_frame": 39475,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 38485,
+      "at_frame": 39475,
       "action": "mouse_down",
       "button": "right"
     },
     {
-      "at_frame": 38581,
+      "at_frame": 39571,
       "action": "mouse_up",
       "button": "right"
     },
     {
-      "at_frame": 38581,
+      "at_frame": 39571,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 38581,
+      "at_frame": 39571,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 38582,
+      "at_frame": 39572,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 38583,
+      "at_frame": 39573,
       "action": "mouse_move",
       "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 38584,
+      "at_frame": 39574,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 38585,
+      "at_frame": 39575,
       "action": "hold",
       "key": "w",
-      "until_frame": 38716
+      "until_frame": 39706
     },
     {
-      "at_frame": 38585,
+      "at_frame": 39575,
       "action": "hold",
       "key": "shift",
-      "until_frame": 38716
+      "until_frame": 39706
     },
     {
-      "at_frame": 38724,
+      "at_frame": 39714,
       "action": "wheel",
       "ticks": 0
-    },
-    {
-      "at_frame": 38724,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 38725,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 38726,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 38790,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 38790,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 38791,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 38922
-    },
-    {
-      "at_frame": 38791,
-      "action": "hold",
-      "key": "shift",
-      "until_frame": 38922
-    },
-    {
-      "at_frame": 38965,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 38965,
-      "action": "mouse_down",
-      "button": "right"
-    },
-    {
-      "at_frame": 39061,
-      "action": "mouse_up",
-      "button": "right"
-    },
-    {
-      "at_frame": 39061,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 39061,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39062,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39063,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39064,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 39065,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 39196
-    },
-    {
-      "at_frame": 39065,
-      "action": "hold",
-      "key": "shift",
-      "until_frame": 39196
-    },
-    {
-      "at_frame": 39204,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 39204,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39205,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39206,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39270,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 39270,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 39271,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 39402
-    },
-    {
-      "at_frame": 39271,
-      "action": "hold",
-      "key": "shift",
-      "until_frame": 39402
-    },
-    {
-      "at_frame": 39445,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 39445,
-      "action": "mouse_down",
-      "button": "right"
-    },
-    {
-      "at_frame": 39541,
-      "action": "mouse_up",
-      "button": "right"
-    },
-    {
-      "at_frame": 39541,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 39541,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39542,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39543,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39544,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 39545,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 39676
-    },
-    {
-      "at_frame": 39545,
-      "action": "hold",
-      "key": "shift",
-      "until_frame": 39676
-    },
-    {
-      "at_frame": 39684,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 39684,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39685,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39686,
-      "action": "mouse_move",
-      "dx": -418.879,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 39687,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39690,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39692,
-      "action": "mouse_move",
-      "dx": -0.0,
-      "dy": 43.31
-    },
-    {
-      "at_frame": 39693,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39695,
-      "action": "mouse_move",
-      "dx": -0.0,
-      "dy": 43.31
-    },
-    {
-      "at_frame": 39696,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39698,
-      "action": "mouse_move",
-      "dx": -0.0,
-      "dy": 43.31
-    },
-    {
-      "at_frame": 39699,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39701,
-      "action": "mouse_move",
-      "dx": -0.0,
-      "dy": 43.31
-    },
-    {
-      "at_frame": 39702,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39704,
-      "action": "mouse_move",
-      "dx": -0.0,
-      "dy": 43.31
-    },
-    {
-      "at_frame": 39705,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39708,
-      "action": "mouse_move",
-      "dx": -0.0,
-      "dy": 43.31
-    },
-    {
-      "at_frame": 39708,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39711,
-      "action": "mouse_move",
-      "dx": -0.0,
-      "dy": 43.31
-    },
-    {
-      "at_frame": 39711,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
     },
     {
       "at_frame": 39714,
       "action": "mouse_move",
-      "dx": -0.0,
-      "dy": 43.31
+      "dx": -418.879,
+      "dy": 0.0
     },
     {
-      "at_frame": 39714,
+      "at_frame": 39715,
       "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
+      "dx": -418.879,
+      "dy": 0.0
     },
     {
-      "at_frame": 39717,
+      "at_frame": 39716,
       "action": "mouse_move",
-      "dx": -0.0,
-      "dy": 43.31
+      "dx": -418.879,
+      "dy": 0.0
     },
     {
-      "at_frame": 39717,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39720,
-      "action": "mouse_move",
-      "dx": -0.0,
-      "dy": 43.31
-    },
-    {
-      "at_frame": 39720,
-      "action": "mouse_move",
-      "dx": 52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39724,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 39776
-    },
-    {
-      "at_frame": 39784,
+      "at_frame": 39780,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 39784,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39787,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39790,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39793,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39796,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39799,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39802,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39805,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39808,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39811,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39814,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39817,
-      "action": "mouse_move",
-      "dx": -52.36,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 39821,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 39910
-    },
-    {
-      "at_frame": 39918,
+      "at_frame": 39780,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 39919,
+      "at_frame": 39781,
       "action": "hold",
       "key": "w",
-      "until_frame": 40007
+      "until_frame": 39912
     },
     {
-      "at_frame": 39942,
-      "action": "hint",
-      "text": "\u672b\u5f71\u9f99\u6b7b\u4e86"
+      "at_frame": 39781,
+      "action": "hold",
+      "key": "shift",
+      "until_frame": 39912
     },
     {
-      "at_frame": 40015,
+      "at_frame": 39955,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 40016,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 40104
+      "at_frame": 39955,
+      "action": "mouse_down",
+      "button": "right"
     },
     {
-      "at_frame": 40112,
-      "action": "hint",
-      "text": "\u56de\u5230\u4e3b\u4e16\u754c"
+      "at_frame": 40051,
+      "action": "mouse_up",
+      "button": "right"
     },
     {
-      "at_frame": 40112,
-      "action": "mouse_move",
-      "dx": 47.065,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 40115,
-      "action": "mouse_move",
-      "dx": 47.065,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 40117,
+      "at_frame": 40051,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 40117,
+      "at_frame": 40051,
       "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
+      "dx": -418.879,
+      "dy": 0.0
     },
     {
-      "at_frame": 40119,
+      "at_frame": 40052,
       "action": "mouse_move",
-      "dx": 47.065,
-      "dy": -0.0
+      "dx": -418.879,
+      "dy": 0.0
     },
     {
-      "at_frame": 40120,
+      "at_frame": 40053,
       "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
+      "dx": -418.879,
+      "dy": 0.0
     },
     {
-      "at_frame": 40123,
-      "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
-    },
-    {
-      "at_frame": 40124,
-      "action": "hold",
-      "key": "w",
-      "until_frame": 40180
-    },
-    {
-      "at_frame": 40126,
-      "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
-    },
-    {
-      "at_frame": 40129,
-      "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
-    },
-    {
-      "at_frame": 40132,
-      "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
-    },
-    {
-      "at_frame": 40135,
-      "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
-    },
-    {
-      "at_frame": 40138,
-      "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
-    },
-    {
-      "at_frame": 40141,
-      "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
-    },
-    {
-      "at_frame": 40144,
-      "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
-    },
-    {
-      "at_frame": 40147,
-      "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
-    },
-    {
-      "at_frame": 40150,
-      "action": "mouse_move",
-      "dx": -64.126,
-      "dy": 6.788
-    },
-    {
-      "at_frame": 40188,
+      "at_frame": 40054,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 40188,
-      "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
+      "at_frame": 40055,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 40186
     },
     {
-      "at_frame": 40191,
-      "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
+      "at_frame": 40055,
+      "action": "hold",
+      "key": "shift",
+      "until_frame": 40186
+    },
+    {
+      "at_frame": 40194,
+      "action": "wheel",
+      "ticks": 0
     },
     {
       "at_frame": 40194,
       "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
+      "dx": -418.879,
+      "dy": 0.0
     },
     {
-      "at_frame": 40197,
+      "at_frame": 40195,
       "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
+      "dx": -418.879,
+      "dy": 0.0
     },
     {
-      "at_frame": 40200,
+      "at_frame": 40196,
       "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
+      "dx": -418.879,
+      "dy": 0.0
     },
     {
-      "at_frame": 40203,
-      "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
+      "at_frame": 40260,
+      "action": "wheel",
+      "ticks": 0
     },
     {
-      "at_frame": 40206,
-      "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
+      "at_frame": 40260,
+      "action": "wheel",
+      "ticks": 0
     },
     {
-      "at_frame": 40209,
-      "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 40212,
-      "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 40215,
-      "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 40218,
-      "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 40221,
-      "action": "mouse_move",
-      "dx": -52.136,
-      "dy": -0.0
-    },
-    {
-      "at_frame": 40225,
+      "at_frame": 40261,
       "action": "hold",
       "key": "w",
-      "until_frame": 40267
+      "until_frame": 40392
     },
     {
-      "at_frame": 40395,
+      "at_frame": 40261,
+      "action": "hold",
+      "key": "shift",
+      "until_frame": 40392
+    },
+    {
+      "at_frame": 40435,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 40395,
-      "action": "hint",
-      "text": "\u672b\u5730\u4e4b\u65c5"
+      "at_frame": 40435,
+      "action": "mouse_down",
+      "button": "right"
     },
     {
-      "at_frame": 40400,
+      "at_frame": 40531,
+      "action": "mouse_up",
+      "button": "right"
+    },
+    {
+      "at_frame": 40531,
       "action": "wheel",
       "ticks": 0
     },
     {
-      "at_frame": 40400,
+      "at_frame": 40531,
       "action": "mouse_move",
-      "dx": -39.27,
-      "dy": 6.562
-    },
-    {
-      "at_frame": 40403,
-      "action": "mouse_move",
-      "dx": -39.27,
-      "dy": 6.562
-    },
-    {
-      "at_frame": 40406,
-      "action": "mouse_move",
-      "dx": -39.27,
-      "dy": 6.562
-    },
-    {
-      "at_frame": 40409,
-      "action": "mouse_move",
-      "dx": -39.27,
-      "dy": 6.562
-    },
-    {
-      "at_frame": 40412,
-      "action": "mouse_move",
-      "dx": -39.27,
-      "dy": 6.562
-    },
-    {
-      "at_frame": 40415,
-      "action": "mouse_move",
-      "dx": -39.27,
-      "dy": 6.562
-    },
-    {
-      "at_frame": 40418,
-      "action": "mouse_move",
-      "dx": -39.27,
-      "dy": 6.562
-    },
-    {
-      "at_frame": 40421,
-      "action": "mouse_move",
-      "dx": -39.27,
-      "dy": 6.562
-    },
-    {
-      "at_frame": 40454,
-      "action": "wheel",
-      "ticks": 0
-    },
-    {
-      "at_frame": 40454,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40457,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40460,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40463,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40466,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40469,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40472,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40475,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40478,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40481,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40484,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40487,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40490,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40493,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40496,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40499,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40502,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40505,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40508,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40511,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40514,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40517,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40520,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40523,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40526,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40529,
-      "action": "mouse_move",
-      "dx": -5.0,
+      "dx": -418.879,
       "dy": 0.0
     },
     {
       "at_frame": 40532,
       "action": "mouse_move",
-      "dx": -5.0,
+      "dx": -418.879,
       "dy": 0.0
+    },
+    {
+      "at_frame": 40533,
+      "action": "mouse_move",
+      "dx": -418.879,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 40534,
+      "action": "wheel",
+      "ticks": 0
     },
     {
       "at_frame": 40535,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 40666
+    },
+    {
+      "at_frame": 40535,
+      "action": "hold",
+      "key": "shift",
+      "until_frame": 40666
+    },
+    {
+      "at_frame": 40674,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 40674,
       "action": "mouse_move",
-      "dx": -5.0,
+      "dx": -418.879,
       "dy": 0.0
     },
     {
-      "at_frame": 40538,
+      "at_frame": 40675,
       "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40541,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40544,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40547,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40550,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40553,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40556,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40559,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40562,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40565,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40568,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40571,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40574,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40577,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40580,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40583,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40586,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40589,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40592,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40595,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40598,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40601,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40604,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40607,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40610,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40613,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40616,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40619,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40622,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40625,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40628,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40631,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40634,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40637,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40640,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40643,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40646,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40649,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40652,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40655,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40658,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40661,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40664,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40667,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40670,
-      "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40673,
-      "action": "mouse_move",
-      "dx": -5.0,
+      "dx": -418.879,
       "dy": 0.0
     },
     {
       "at_frame": 40676,
       "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
-    },
-    {
-      "at_frame": 40679,
-      "action": "mouse_move",
-      "dx": -5.0,
+      "dx": -418.879,
       "dy": 0.0
     },
     {
       "at_frame": 40682,
       "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
+      "dx": -0.0,
+      "dy": 43.213
     },
     {
       "at_frame": 40685,
       "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
+      "dx": -0.0,
+      "dy": 43.213
     },
     {
       "at_frame": 40688,
       "action": "mouse_move",
-      "dx": -5.0,
-      "dy": 0.0
+      "dx": -0.0,
+      "dy": 43.213
     },
     {
       "at_frame": 40691,
+      "action": "mouse_move",
+      "dx": -0.0,
+      "dy": 43.213
+    },
+    {
+      "at_frame": 40694,
+      "action": "mouse_move",
+      "dx": -0.0,
+      "dy": 43.213
+    },
+    {
+      "at_frame": 40698,
+      "action": "mouse_move",
+      "dx": -0.0,
+      "dy": 43.213
+    },
+    {
+      "at_frame": 40701,
+      "action": "mouse_move",
+      "dx": -0.0,
+      "dy": 43.213
+    },
+    {
+      "at_frame": 40704,
+      "action": "mouse_move",
+      "dx": -0.0,
+      "dy": 43.213
+    },
+    {
+      "at_frame": 40707,
+      "action": "mouse_move",
+      "dx": -0.0,
+      "dy": 43.213
+    },
+    {
+      "at_frame": 40710,
+      "action": "mouse_move",
+      "dx": -0.0,
+      "dy": 43.213
+    },
+    {
+      "at_frame": 40714,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40717,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40720,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40723,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40726,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40729,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40732,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40735,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40738,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40741,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40744,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40747,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40751,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 40803
+    },
+    {
+      "at_frame": 40811,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 40811,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40814,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40817,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40820,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40823,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40826,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40829,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40832,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40835,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40838,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40841,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40844,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 40848,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 40955
+    },
+    {
+      "at_frame": 40932,
+      "action": "hint",
+      "text": "\u672b\u5f71\u9f99\u6b7b\u4e86"
+    },
+    {
+      "at_frame": 40963,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 40964,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 41070
+    },
+    {
+      "at_frame": 41083,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 41083,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41086,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41089,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41092,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41095,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41098,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41101,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41104,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41107,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41110,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41113,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41116,
+      "action": "mouse_move",
+      "dx": 43.017,
+      "dy": 6.782
+    },
+    {
+      "at_frame": 41119,
+      "action": "hint",
+      "text": "\u56de\u5230\u4e3b\u4e16\u754c"
+    },
+    {
+      "at_frame": 41119,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41122,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41125,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41128,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41131,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41134,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41137,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41140,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41143,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41146,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41149,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41152,
+      "action": "mouse_move",
+      "dx": 61.703,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41156,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 41171
+    },
+    {
+      "at_frame": 41179,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 41179,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41182,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41185,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41188,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41191,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41194,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41197,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41200,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41203,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41206,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41209,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41212,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41216,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 41274
+    },
+    {
+      "at_frame": 41282,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 41282,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41285,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41288,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41291,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41294,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41297,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41300,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41303,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41306,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41309,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41312,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41315,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 41319,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 41336
+    },
+    {
+      "at_frame": 41344,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 41345,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 41372
+    },
+    {
+      "at_frame": 41500,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 41500,
+      "action": "hint",
+      "text": "\u672b\u5730\u4e4b\u65c5"
+    },
+    {
+      "at_frame": 41505,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 41505,
+      "action": "mouse_move",
+      "dx": -39.27,
+      "dy": 6.562
+    },
+    {
+      "at_frame": 41508,
+      "action": "mouse_move",
+      "dx": -39.27,
+      "dy": 6.562
+    },
+    {
+      "at_frame": 41511,
+      "action": "mouse_move",
+      "dx": -39.27,
+      "dy": 6.562
+    },
+    {
+      "at_frame": 41514,
+      "action": "mouse_move",
+      "dx": -39.27,
+      "dy": 6.562
+    },
+    {
+      "at_frame": 41517,
+      "action": "mouse_move",
+      "dx": -39.27,
+      "dy": 6.562
+    },
+    {
+      "at_frame": 41520,
+      "action": "mouse_move",
+      "dx": -39.27,
+      "dy": 6.562
+    },
+    {
+      "at_frame": 41523,
+      "action": "mouse_move",
+      "dx": -39.27,
+      "dy": 6.562
+    },
+    {
+      "at_frame": 41526,
+      "action": "mouse_move",
+      "dx": -39.27,
+      "dy": 6.562
+    },
+    {
+      "at_frame": 41559,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 41559,
       "action": "mouse_move",
       "dx": -5.0,
       "dy": 0.0
     },
     {
-      "at_frame": 40754,
+      "at_frame": 41562,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41565,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41568,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41571,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41574,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41577,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41580,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41583,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41586,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41589,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41592,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41595,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41598,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41601,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41604,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41607,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41610,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41613,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41616,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41619,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41622,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41625,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41628,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41631,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41634,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41637,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41640,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41643,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41646,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41649,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41652,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41655,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41658,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41661,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41664,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41667,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41670,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41673,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41676,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41679,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41682,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41685,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41688,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41691,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41694,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41697,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41700,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41703,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41706,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41709,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41712,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41715,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41718,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41721,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41724,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41727,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41730,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41733,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41736,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41739,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41742,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41745,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41748,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41751,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41754,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41757,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41760,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41763,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41766,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41769,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41772,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41775,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41778,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41781,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41784,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41787,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41790,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41793,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41796,
+      "action": "mouse_move",
+      "dx": -5.0,
+      "dy": 0.0
+    },
+    {
+      "at_frame": 41859,
       "action": "wheel",
       "ticks": 0
     }

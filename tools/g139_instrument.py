@@ -232,6 +232,65 @@ STREAMING_NEW3 = '''    const auto g139_tst = std::chrono::steady_clock::now();
     unloadFarColumns(activeCtx);
     g139win().stream.push_back(g139_ms(g139_tst));
 '''
+# The v3.53.0 (PITS 490②) form: the PRE-travel capture's comment block
+# broke the OLD3's anchor (the gate 258's catch — the comment is a
+# doc-only insert, the call sequence is unchanged). Newest wins.
+STREAMING_OLD4 = '''    collectLitColumns(overworldCtx());
+    integrateMeshJobs(overworldCtx());
+    integrateStreamedColumns(overworldCtx());
+    if (m_nether.world) {
+        collectLitColumns(netherCtx());
+        integrateMeshJobs(netherCtx());
+        integrateStreamedColumns(netherCtx());
+    }
+    // V3-10a: the End's drain (the nether's block verbatim — at most one
+    // frame's worth of the source dimension's jobs linger after a
+    // travel, then every drain fast-exits; a no-End session runs the
+    // exact pre-V3-10a sequence, the bit-identical red line).
+    if (m_end.world) {
+        collectLitColumns(endCtx());
+        integrateMeshJobs(endCtx());
+        integrateStreamedColumns(endCtx());
+    }
+    // The PRE-travel capture (the unload's consistent pair — the
+    // position's + the dimension's are both this frame's pre-travel's
+    // there's). The streaming family below RE-RESOLVES its own ctx (the
+    // travel's frame's mid-update flip's — the PITS 490's phantom
+    // disk's the stale capture's gate-catch's).
+    DimCtx activeCtx =
+        playerInNether() ? netherCtx()
+        : playerInEnd() ? endCtx() : overworldCtx();
+    unloadFarColumns(activeCtx);
+'''
+STREAMING_NEW4 = '''    const auto g139_tst = std::chrono::steady_clock::now();
+    collectLitColumns(overworldCtx());
+    integrateMeshJobs(overworldCtx());
+    integrateStreamedColumns(overworldCtx());
+    if (m_nether.world) {
+        collectLitColumns(netherCtx());
+        integrateMeshJobs(netherCtx());
+        integrateStreamedColumns(netherCtx());
+    }
+    // V3-10a: the End's drain (the nether's block verbatim — at most one
+    // frame's worth of the source dimension's jobs linger after a
+    // travel, then every drain fast-exits; a no-End session runs the
+    // exact pre-V3-10a sequence, the bit-identical red line).
+    if (m_end.world) {
+        collectLitColumns(endCtx());
+        integrateMeshJobs(endCtx());
+        integrateStreamedColumns(endCtx());
+    }
+    // The PRE-travel capture (the unload's consistent pair — the
+    // position's + the dimension's are both this frame's pre-travel's
+    // there's). The streaming family below RE-RESOLVES its own ctx (the
+    // travel's frame's mid-update flip's — the PITS 490's phantom
+    // disk's the stale capture's gate-catch's).
+    DimCtx activeCtx =
+        playerInNether() ? netherCtx()
+        : playerInEnd() ? endCtx() : overworldCtx();
+    unloadFarColumns(activeCtx);
+    g139win().stream.push_back(g139_ms(g139_tst));
+'''
 
 FLUID_NEW = '''        const auto g139_tf = std::chrono::steady_clock::now();
         const std::vector<BlockPos> changed = FluidSim::tick(
@@ -283,10 +342,13 @@ if is_split:
     ref = [read(frame)]
     rep = make_repper(ref)
     # The patcher follows the version: each side's tree carries the
-    # patcher of ITS OWN commit (git archive), so the triple anchor is
-    # belt-and-braces for rebuilds — the newest call shape wins
-    # (V3-10a's three-way drain > the Phase B two-way > the legacy).
-    if STREAMING_OLD3 in ref[0]:
+    # patcher of ITS OWN commit (git archive), so the quadruple anchor
+    # is belt-and-braces for rebuilds — the newest call shape wins
+    # (the v3.53.0's PRE-travel's comment's the > V3-10a's three-way
+    # drain > the Phase B two-way > the legacy).
+    if STREAMING_OLD4 in ref[0]:
+        rep(STREAMING_OLD4, STREAMING_NEW4)
+    elif STREAMING_OLD3 in ref[0]:
         rep(STREAMING_OLD3, STREAMING_NEW3)
     elif STREAMING_OLD2 in ref[0]:
         rep(STREAMING_OLD2, STREAMING_NEW2)

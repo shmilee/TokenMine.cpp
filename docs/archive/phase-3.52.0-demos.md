@@ -927,6 +927,39 @@ damage 0 / egg (0,54,0) / 晶 0 余 / orb 0 / 实体双维 0 / time 0.38208333�
 控制）+ 6 晶前置（回血追平面）= 流下界；A 真实弓战裁决含此偏离。
 **零 format / sim 3 不 bump / banner 3.53.0**；PITS 495 三十四坑。
 
+**v3 重拍（12-14，用户实机报障「满弓射龙时龙头（非屁股）对玩家」**：
+西侧镜像站位 RET' (−15.74,53,0.5)（distH 16.6 > detect 16 = 0 growl/0
+cloud 结构性不变）+ 满弓 draw ≈ (−5.35,53,0.385)（v2 H131 hold 于
+10.24-m 腿 = +1.9-m 过冲落龙头 (−3.04,62,0.44) 正下方 0.4-m = 正面
+特写，稳定 0.16-m 漂移环 v2 孪生）；**场景 v2.1 = v2 + x-16 光列 54
+格**（y52，z −4..49；z ±50 两格 = 既有 z±50 行覆盖，列光源总 56 =
+x17 列 56 格精确镜像；md5 29c40e36 → **f763027c**，4069 B 幂等 ×2，
+end journal 628 → 682，glowstone 543 → 597；主会话 12-14 裁决批准）——
+根因 = v2 光带是东线 route trail，西侧路线 4-6-m 生成环黑
+（末影人 spawn_max_light 0 + 确定性首有效格环扫 = 必生：probe 实证
+f9780 首生 / f11205 cap-4 / 瞬移入龙 hover AABB 推龙 +2.5/+4.1-m 毁
+龙流 + 近战杀 demo 玩家 f12010）；timeline v3 = **41860f 11:37**：
+41 箭 4-perch 11+11+11+8 不变 + A 钉重测 [A1 3934 v2 继承 / A2 22605 /
+A3 27915 / A4 36810]——perch1 takeoff f16305 v2 位级，strafe 瞄玩家 →
+v3 终点镜像 (−4.41,57.22,12.79) → perch1 后调度 RNG 重决（perch2
+f22485 / perch3 f27795 即 15-f 即时复 perch / perch4 f36690）/
+kill f40530-40545 / 升天 40545 / 移除 40785 / travel f~41400 from
+(1,53,0) 落 (0.5,54,0.5) 精确静止【s7 = 框柱 x-2 行 legC + 入口
+legS(arm) + 东 pass legE 的 60-f 预算设计，p13 单柱版 arm+60 超 18-f
+门内捕获】；终态钉 overworld (0.5,54,0.5) / hp 20 / xp 200 / bow 45 /
+箭 15 / 面包 1 / 甲 0 / 饥饿 17 / egg (0,54,0) / 晶 0 / orb 0 / 实体 0
+/ time 0.4127777777772681 / end journal 714 {air 62, gs 597, obs 54,
+egg 1}；save RAW A(6×)==B(6×)==P(probe)==D(1×) 5319 B 四向恒等。
+门内捕获 7 坑（PITS 497 素材：① 西侧暗环末影人必生【场景裁决物：
+x-16 光列 54 格候选 + 逐格 diff + 无替代西侧设计证明】② 场景光列主会
+话批准 ③ look_point land 未捕获 → 输入重叠 strafe 斜漂 s7 终点
+(2.36,−0.39) 框柱顶无 travel ④ travel 于 coast 期发令 +2.28-m 落漂
+【60-f 预算 = arm 后余腿 + rest ≥10-f 硬约束】⑤ H 重标定 release
+−19-f → takeoff 相位移 → 龙 ambient 1/frame 流相位漂 → A 钉全废
+【站位镜像必须沿用 v2 H131 hold】⑥ 单东柱 pass 西侧 2 orb 未吸
+xp 182 + end_xp 2 ⑦ strafe 瞄玩家 = 流非纯位级：perch1 后调度 RNG
+重决不可跨版搬运）。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
@@ -941,18 +974,23 @@ damage 0 / egg (0,54,0) / 晶 0 余 / orb 0 / 实体双维 0 / time 0.38208333�
   **6748f v3 手建**（v2 2817f 留存 ⑫① 段）/ ② 6358f / **③ 5733f**
   （均 speed 6 + view_distance 8 + mobs false + sim 3）；
   index dimension 章 4 条全交付（④ = guide_dragon 重拍完成，length
-  15214→40755 重钉）；⑫① v3 工具 = build/patch_guide_nether_v3.py
-  对（v2 工具对留存作历史）；⑫③ 工具 = build_guide_end.py +
-  patch_guide_end_scene.py + patch_guide_end_index.py（index 保真
-  更新器，no-op round-trip 字节恒等）；**⑫④ 资产** = guide_dragon
-  scene **v2**（3882 B md5 29c40e36 幂等 ×2：点亮门 21 格零 states
-  rescan 环 12 完整 + 甲 pre-worn + bow/箭 60/面包 3 + glowstone 543
+  15214→40755→41860 重钉【v3 12-14】）；⑫① v3 工具 =
+  build/patch_guide_nether_v3.py 对（v2 工具对留存作历史）；⑫③ 工具
+  = build_guide_end.py + patch_guide_end_scene.py +
+  patch_guide_end_index.py（index 保真更新器，no-op round-trip 字节
+  恒等）；**⑫④ 资产（v3 终态）** = guide_dragon scene **v2.1**
+  （4069 B md5 f763027c 幂等 ×2 = v2 3882 B md5 29c40e36 + x-16 光列
+  54 格【西侧站位覆盖，12-14 主会话裁决】：点亮门 21 格零 states
+  rescan 环 12 完整 + 甲 pre-worn + bow/箭 60/面包 3 + glowstone 597
   末地光带 lattice + 预挖 56 + fill 29 + mobs TRUE 显式 pin）+ dmo
-  **40755f v2 真弓战**（speed 6 + view_distance 8 + sim 3）+
-  **ender_dragon.json 44 盒 MC 模型**（md5 fc7f3ead，1.8.9
-  ModelDragon 源码核证——规格权威 `docs/archive/dragon-model-mc-reference.md`，
-  旧 8×4 盒备份 /tmp/opencode/ve4/ender_dragon_v1_backup.json）+
-  ⑫④ 工具 = build_guide_dragon_v2.py + patch_guide_dragon_v2_scene.py。
+  **41860f v3 真弓战**（西侧 RET' 站位龙头正对；v2 40755f 留存 ⑫④
+  段；speed 6 + view_distance 8 + sim 3）+ **ender_dragon.json
+  44 盒 MC 模型**（md5 fc7f3ead，1.8.9 ModelDragon 源码核证——规格
+  权威 `docs/archive/dragon-model-mc-reference.md`，旧 8×4 盒备份
+  /tmp/opencode/ve4/ender_dragon_v1_backup.json）+ ⑫④ 工具 =
+  build_guide_dragon_v2.py + patch_guide_dragon_v2_scene.py（v2 留存
+  历史）+ **build_guide_dragon_v3.py + patch_guide_dragon_v3_scene.py
+  + guide_dragon_v3_segments.json**（v3 终态）。
 - 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
   materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river
