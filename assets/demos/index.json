@@ -1,46 +1,6 @@
 {
  "demos": [
   {
-   "category": "day1",
-   "seq": 1,
-   "mode": "solo",
-   "tags": [
-    "mining",
-    "crafting",
-    "furnace"
-   ],
-   "file": "guide_mining.dmo",
-   "length_frames": 10889,
-   "title": "挖矿打造工具"
-  },
-  {
-   "category": "day1",
-   "seq": 2,
-   "mode": "solo",
-   "tags": [
-    "wheat",
-    "bread",
-    "eating",
-    "hunger"
-   ],
-   "file": "guide_food.dmo",
-   "length_frames": 9717,
-   "title": "种植与进食"
-  },
-  {
-   "category": "day1",
-   "seq": 3,
-   "mode": "solo",
-   "tags": [
-    "fall",
-    "healing",
-    "regeneration"
-   ],
-   "file": "guide_regen.dmo",
-   "length_frames": 2548,
-   "title": "受伤与回血"
-  },
-  {
    "category": "build",
    "seq": 1,
    "mode": "solo",
@@ -97,33 +57,44 @@
    "title": "引水成河"
   },
   {
-   "category": "survival",
+   "category": "day1",
    "seq": 1,
    "mode": "solo",
    "tags": [
-    "night",
-    "zombie",
-    "bow",
-    "torch"
+    "mining",
+    "crafting",
+    "furnace"
    ],
-   "file": "guide_night.dmo",
-   "length_frames": 4801,
-   "title": "黑夜历险"
+   "file": "guide_mining.dmo",
+   "length_frames": 10889,
+   "title": "挖矿打造工具"
   },
   {
-   "category": "survival",
+   "category": "day1",
    "seq": 2,
    "mode": "solo",
    "tags": [
-    "water",
-    "oxygen",
-    "swimming",
-    "tunnel",
-    "stairs"
+    "wheat",
+    "bread",
+    "eating",
+    "hunger"
    ],
-   "file": "guide_drown.dmo",
-   "length_frames": 14514,
-   "title": "水下闭气"
+   "file": "guide_food.dmo",
+   "length_frames": 9717,
+   "title": "种植与进食"
+  },
+  {
+   "category": "day1",
+   "seq": 3,
+   "mode": "solo",
+   "tags": [
+    "fall",
+    "healing",
+    "regeneration"
+   ],
+   "file": "guide_regen.dmo",
+   "length_frames": 2548,
+   "title": "受伤与回血"
   },
   {
    "category": "dimension",
@@ -178,6 +149,50 @@
    "file": "guide_dragon.dmo",
    "length_frames": 21303,
    "title": "末影龙讨伐"
+  },
+  {
+   "category": "survival",
+   "seq": 1,
+   "mode": "solo",
+   "tags": [
+    "night",
+    "zombie",
+    "bow",
+    "torch"
+   ],
+   "file": "guide_night.dmo",
+   "length_frames": 4801,
+   "title": "黑夜历险"
+  },
+  {
+   "category": "survival",
+   "seq": 2,
+   "mode": "solo",
+   "tags": [
+    "water",
+    "oxygen",
+    "swimming",
+    "tunnel",
+    "stairs"
+   ],
+   "file": "guide_drown.dmo",
+   "length_frames": 14514,
+   "title": "水下闭气"
+  },
+  {
+   "category": "survival",
+   "seq": 3,
+   "mode": "solo",
+   "tags": [
+    "fire",
+    "lava",
+    "armor",
+    "netherite",
+    "douse"
+   ],
+   "file": "guide_fire.dmo",
+   "length_frames": 13380,
+   "title": "火与熔岩中的护甲"
   }
  ]
 }

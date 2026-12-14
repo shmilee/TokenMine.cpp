@@ -1023,6 +1023,35 @@ probe 零面】；PITS 499 十一坑。零新玩法 / 零 format / sim 3 / banne
 3.53.0。
 
 
+## ⑬② guide_fire 火与熔岩中的护甲（门 261，12-15）——生存章 seq 3
+
+**13380f 03:43**（返工终形；初稿 12407f 4 项偏离 → 主会话裁决「①接受
++ ②③④返工」）。V3-15 netherite 三抑制首演示：campfire 点燃（5HP/s
+燃烧阶梯 20→17 实测）→ 4 件 RMB held-piece 穿甲 → **穿甲踩火 254f
+零伤**（isInFire 视觉保留 ∧ hp 恒 ∧ accumulator 重置读）→ **穿甲趟
+熔岩沟双程 inLava 各 76-f hp 恒 20**（水/熔岩物理差：1-deep 动量横渡
+= 沉底 swim-pace 1.67 b/s 非水面 walk-pace——probe 实证记偏离）→ 东侧
+iron×4 磁吸（98-s 捡取 = 120-s despawn 红线内，B6 甲展示 900→300f
+前移时序）→ 进食 1 面包（hunger 15→20，满腹拒收真前置）→ 火把放置
+(14,54,7) → 返程趟沟 → 巡视 → E 面板 → bookend。场景 md5 46b0fd9e
+幂等 ×2（16×16 平台 + 熔岩沟 48 格 level-8 全源密封零 churn + campfire
+LIT + 铁×4 entities + 热栏甲 4/torch 3/bread 2）。**裸装熔岩试伤 =
+记偏离不演示**（代码事实 inLava 点火门内 9HP/s 1-s 即 -9 = 教学不可
+行，主会话裁）。终态钉：pos ≈P0 / hp 20（MIN 17 未致死）/ 甲 4 件
+damage 0 / iron×4 + torch×2 + bread×1 / entities 0 / fires [] / 熔岩
+48 格稳定 / campfire LIT 1 / format 33。工具链增量：**face_exact**
+（look_point 精确 yaw——face_to 1.1-rad 容差最坏 63° 提前转正 = 趟沟
+漂移根）+ mk_scene fires 面 + hhfire 探针面（+held/hunger/sat 字段，
+probe 门内零 sim）。**门臂（门 261 全绿 10/10）**：3048 + S2 双臂
+save RAW A==B eca12120 + pacing 四向 RAW ×4（全 --frames>total）+
+probe 断言【点燃 f2845 / 趟沟双程 inLava 152 行 hp 恒 20】+ canary 4
+跨树 EXACT ×4 + S1 双锚 + 空闲 466 零静帧 + author ×2 +
+--list-demos 03:43；终态 campfire = extinguished【踏灭机制 tag
+douse】。PITS 500 七坑。零新玩法 / 零 format / sim 3 / banner
+3.53.0。
+
+
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
@@ -1066,7 +1095,14 @@ probe 零面】；PITS 499 十一坑。零新玩法 / 零 format / sim 3 / banne
   88a83a10 + index survival seq 2 + 工具 gen_guide_drown.py +
   build_guide_drown.py + guide_drown.json spec + **mk_scene 两新 strict
   面（entities / strip_fires）** + hhair 探针面（game_init.cpp +29，
-  probe 门内）；详见「⑬」节。  = gitignore 本地）。
+
+- **⑬② survival 章第三支（12-15 新增）** = guide_fire「火与熔岩中
+  的护甲」**13380f 03:43**：scene 46b0fd9e（16×16 平台 + 熔岩沟 48
+  格 + campfire + 铁×4 + 热栏甲 4/torch 3/bread 2）+ dmo 87330b53 +
+  index survival seq 3 + 工具 gen/build_guide_fire.py + guide_fire.
+  json spec + **mk_scene fires 面** + **face_exact 走位 helper**
+  （face_to 容差漂移根修）+ hhfire 探针面（game_init.cpp +59）；
+  详见「⑬②」节。  probe 门内）；详见「⑬」节。  = gitignore 本地）。
 - 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
   materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river

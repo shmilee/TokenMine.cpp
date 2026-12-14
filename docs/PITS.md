@@ -5,6 +5,50 @@
 > `README.md`「文档地图」。
 > pre-3.x 条目（PITS 1–384）→ `docs/archive/PITS_PRE3X.md`；本文件 = 3.x 时代 PITS 385–486，新条目继续前插于尾部块首。
 
+- **guide_fire 火与熔岩中的护甲批 PITS 500（门 261，12-15）**——
+  500 **guide_fire v2 返工 13380f 03:43（生存章 seq 3）七坑 + 主会话
+  裁决**：① **2-deep 熔岩池沉底卡死（lava swim 态 step-up 失效）**：
+  裸装熔岩试伤段八轮 probe（pn8-pn24）全败——池心沉 y52 卡死 / 池缘
+  inLava 窗 <60-f（tick 间隔 1.0s = 60-f，不足一 tick）/ 1-deep 恒
+  onLavaSurface 零伤；**代码事实：inLava 在点火门内 = 熔岩接触
+  9HP/s（4 直接 + 5 fire 效果），1-s 即 -9，裸装教学不可行** →
+  主会话裁接受偏离（不演示致死机制），熔岩面 = 踏沟 onLavaSurface
+  零伤 + 穿甲 inLava 免疫双对照。② **水-熔岩/水-火 6-邻反应须 ≥1 格
+  隔离**（场景设计：熔岩沟与展示水/火区间隔）。③ **「key-select 不可靠」
+  = 误诊**：pf6 探针（hhfire +held 字段）实证数字键 1-6 全可靠（非
+  DSL 回归，guide_dragon v4 select 3 先例同形）；wheel = demo 速度梯
+  （设计如此，非选件）；进食真前置 = **hunger<20 满腹拒收**（初稿满腹
+  试吃静默 no-op）。④ **熔岩 swim pace 非恒定 + 1-deep 动量横渡 =
+  沉底 inLava（~1.67 b/s swim-pace）**：与 guide_river 1-deep 水
+  （动量 W-hold 仍 on-surface walk-pace 0.071-m/f，PITS 487③）**物理
+  不同**（水/熔岩差异，probe 实证 = 主会话「报证据再议」条款兑现）；
+  穿甲趟沟 = inLava 76-f/程双程 hp 恒 20 零伤【三抑制实证帧】。
+  ⑤ **wleg 跨沟长腿截断**（跨 3 格沟的 leg 不可单段 hold——熔岩 swim
+  pace 非恒定，时长不可预算）→ 趟沟独立 beat + coast 落点 re-pin。
+  ⑥ **face_to 1.1-rad 容差 = 最坏提前 63° 转正**（pf7 实证 27.8° 偏
+  冲出平台）→ 新 face_exact（look_point 精确 yaw，横向腿零漂移）。
+  ⑦ **mk_scene fires 面**（strip_fires 后追加 fires[] 条目 + 双向交叉
+  检——campfire LIT = 块非 fires 项，展示火粒子面独立）。**主会话
+  裁决记录**：4 项偏离裁「①接受 + ②③④返工」——穿甲趟熔岩沟（标志性
+  画面）+ 东侧铁×4 磁吸（98-s 捡取 ≤100-s 红线内，B6 甲展示 900→300f
+  前移时序）+ 进食 1 面包（select 修证后实做，hunger 15→20）+ 火把
+  放置 1（(14,54,7)）全落；终态 甲 4 件 damage 0 / iron×4 / torch×2 /
+  bread×1 / fires [] / MIN hp 17 未致死。**门臂（门 261 全绿 10/10 + C4 审计裁定）**：3048 + S2 双臂
+  save RAW A==B eca12120【终态钉独立解析全中：pos (3.438,54,13.426)
+  ≈P0 / hp 20 MIN 17 / 甲 4 件 damage 0 / iron×4 h0 + torch×2 h4 +
+  bread×1 h5 / hunger 20 sat 3【进食 15→20 实证】/ entities 0 /
+  fires [] / format 33 / time 0.621667】+ pacing 四向 RAW 恒等
+  eca12120 ×4【6××2 + 1× + probe 全 --frames 13880>total】+ probe
+  断言复验【点燃 f2845 inFire=1 / 趟沟双程 inLava=1 恰 152 行 =
+  76-f×2 hp 恒 20】+ canary 4 跨树 save RAW EXACT ×4【hhfire 探针
+  面 demo 路径结构冷】+ S1 双锚 EXACT【title ×2 == 249750 全景未动
+  / game f60 跨树 == 非 demo 路径冷】+ 空闲 466 张 max identical run
+  1 零静帧 + author ×2 00cce347 + --list-demos 03:43 交叉检；C4 审计
+  裁定：journal lava 286 = 48 沟 + 平台足迹构造账目（mk_scene 挖除
+  既有熔岩 = 流体编辑记账，四向 RAW + 空闲审计 = 稳定证明）/
+  campfire 终态 = **campfire_extinguished**【裸装踩火 beat 的踏灭
+  机制（index tag douse 设计内），子 agent 终态钉「LIT 1」措辞
+  不精确已按实态记录】；零 format / sim 3 / banner 3.53.0。
 - **guide_drown 水下闭气批 PITS 499（门 260，12-15）**——
   499 **guide_drown v1 14514f 04:01（生存章 seq 2，SURV-2 氧气首演示）
   十一坑**：① **swim 沿 facing 移动非沿轴 + face_to 1.1-rad 块跳小残差

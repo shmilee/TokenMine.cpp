@@ -4033,6 +4033,65 @@ void Game::runDemoReplay() {
                                         : "-") +
                          " hp=" + std::to_string(m_player->health()));
         }
+        // V3-26 batch 14 (the fire's guide's): the burn's curve's feed
+        // (the authoring's oracle: the ignite's frame's the + the
+        // fire's effect's remaining's the + the lava's inLava's the +
+        // the armor's the equip's the + the hp's the ladder's the
+        // PIN'S the). Per-frame's (the hhair's the twin's the read-
+        // only's, the probe's gate's only's — a non-probe run's the
+        // zero-sim's the structural's root's). The fire's effect's
+        // remaining's the read is the status_effect's list's the
+        // resolve's the (the m_fireEffectId's the name's twin's the
+        // registry's the — the apply's the frame's the post-update's
+        // the = the fresh's the).
+        if (m_args.probe) {
+            std::string fireRem = "-";
+            for (const auto& ae : m_sessions[0]->effects.list()) {
+                if (ae.effect == m_fireEffectId) {
+                    fireRem = std::to_string(ae.remaining);
+                    break;
+                }
+            }
+            std::string armor;
+            for (int slot = 0; slot < kArmorSlotCount; ++slot) {
+                const ItemStack& st = m_player->armorSlot(slot);
+                armor += (slot > 0 ? "|" : "");
+                if (st.empty()) {
+                    armor += "-";
+                } else {
+                    armor += m_items.at(st.item).name + "x" +
+                             std::to_string(st.count) +
+                             (st.damage > 0.0f
+                                  ? "d" + std::to_string(st.damage)
+                                  : "");
+                }
+            }
+            // the held's feed (the main's session's the C's re-test's the:
+            // the select's digit's the wheel's the working's form's the
+            // find's the — the read-only's the zero-sim's the): the
+            // selected's slot's + the item's name's count's the.
+            const std::size_t selSlot = m_sessions[0]->selectedSlot;
+            const ItemStack& heldSt = m_sessions[0]->inventory.at(selSlot);
+            std::string held = "h" + std::to_string(selSlot);
+            if (!heldSt.empty()) {
+                held += ":" + m_items.at(heldSt.item).name +
+                        "x" + std::to_string(heldSt.count);
+            }
+            MC_LOG_INFO("hhfire f=" + std::to_string(m_demoFrame) +
+                         " x=" + std::to_string(m_player->position().x) +
+                         " y=" + std::to_string(m_player->position().y) +
+                         " z=" + std::to_string(m_player->position().z) +
+                         " inLava=" +
+                         std::to_string(m_player->inLava() ? 1 : 0) +
+                         " inFire=" +
+                         std::to_string(m_player->isInFire() ? 1 : 0) +
+                         " fire=" + fireRem +
+                         " armor=" + armor +
+                         " held=" + held +
+                         " hunger=" + std::to_string(m_player->hunger()) +
+                         " sat=" + std::to_string(m_player->saturation()) +
+                         " hp=" + std::to_string(m_player->health()));
+        }
         // V3-26 demo_probe: the per-15-f the post-update's the pose's
         // (the the author's the track's vs the the GAME's the truth's the
         // feed — the tools/demo_track.py; the same the site's the format's

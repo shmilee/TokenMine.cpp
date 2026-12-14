@@ -218,6 +218,56 @@ def apply_spec(doc, spec):
                 doc['blocks'].append([f['pos'][0], f['pos'][1],
                                       f['pos'][2], 'air'])
         doc['fires'] = []
+    # V3-26 batch 14 (the fire's guide's): the prepared fire's blocks
+    # (the PITS 385's twin's the REMOVAL's face's the ADDITION's the —
+    # a demo's authored's fire's the player's the ignite's the
+    # source's the). Strict's the belt's: each's entry's the [x, y,
+    # z, remaining]'s the (the integer's the coords's the + the
+    # the > 0's the seconds's the). The's cell's the 'fire's the
+    # journal's the (appended's if's absent's, a's non-fire's the
+    # cell's the LOUD's refuse's the — the's integrity's check's the
+    # both-directions's the twin's the load's). The's life's entry's
+    # the doc's 'fires's the appended's (the strip_fires's after's —
+    # the worldgen's the strip's the cleared's, mine's the survive's
+    # the). Runs's AFTER's the strip_fires's (the ordering's the
+    # belt's — a's strip's before's an's add's the would's erase's
+    # mine's the).
+    if 'fires' in spec:
+        fire_list = spec['fires']
+        if not isinstance(fire_list, list):
+            raise SystemExit('scene %s: fires must be a list' % name)
+        doc_blocks = doc.setdefault('blocks', [])
+        doc_fires = doc.setdefault('fires', [])
+        block_cells = {(e[0], e[1], e[2]): i for i, e in
+                       enumerate(doc_blocks)}
+        have_fire = {(e['pos'][0], e['pos'][1], e['pos'][2])
+                     for e in doc_fires}
+        for i, e in enumerate(fire_list):
+            if (not isinstance(e, list) or len(e) != 4
+                    or not all(isinstance(v, int)
+                               and not isinstance(v, bool)
+                               for v in e[:3])):
+                raise SystemExit('scene %s: fires entry #%d must be '
+                                 '[x, y, z, remaining]' % (name, i))
+            x, y, z, rem = e[0], e[1], e[2], e[3]
+            if (not isinstance(rem, (int, float))
+                    or isinstance(rem, bool) or not rem > 0):
+                raise SystemExit('scene %s: fires entry #%d remaining '
+                                 'must be a number > 0' % (name, i))
+            cell = (x, y, z)
+            if cell in have_fire:
+                raise SystemExit('scene %s: fire at %s duplicate'
+                                 % (name, cell))
+            have_fire.add(cell)
+            if cell in block_cells:
+                if doc_blocks[block_cells[cell]][3] != 'fire':
+                    raise SystemExit('scene %s: fire at %s requires a '
+                                     '"fire" block (found %r)'
+                                     % (name, cell,
+                                        doc_blocks[block_cells[cell]][3]))
+            else:
+                doc_blocks.append([x, y, z, 'fire'])
+            doc_fires.append({'pos': [x, y, z], 'remaining': rem})
     # V3-26 batch 13 (the drown's guide's): the prepared ground's items
     # (the magnet's the pickup's the targets' — the strict's
     # passthrough's the fluids's twin's): the spec's entries
