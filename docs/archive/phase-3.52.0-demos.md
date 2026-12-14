@@ -960,6 +960,36 @@ x-16 光列 54 格候选 + 逐格 diff + 无替代西侧设计证明】② 场�
 xp 182 + end_xp 2 ⑦ strafe 瞄玩家 = 流非纯位级：perch1 后调度 RNG
 重决不可跨版搬运）。
 
+**v4 时长减半（12-14，用户实机「11:37 龙战节奏确实挺长的，可减半」）**：
+41860f 11:18 → **21303f 05:55（−20557f = −49.1%）**。三杠杆全在作者/
+场景数据面【src/ 零触碰，sim 3 / format 33 / banner 3.53.0】：
+① **箭周期 480→200f**【满拉机制下限 + 41 箭 probe 全中；v3 STANCE'
+往返 12.16-m / 280f 逐箭全裁；RET' 实测 (−15.743,53,0.469) distH 16.61
+> detect 16 全程 = 0 growl/0 cloud 结构性加强；弹道 65°【4-m STANCE'】
+→ 52°【16.6-m RET'，盒近缘 8.61-m，窗 [42°,59°]，38° 全打地 = PITS
+498③】；② **s4c/s4d/s4a/s6 冲刺化**【walk 4.3→5.6 b/s + look-tier
+2.0 rad/s + margin 收紧：s4c 7019→5647f / s4d 1364→1133f / s4a
+818→500f / s3 sweep 300→240f】；③ **场景 seedhunt**【龙 RNG =
+currentSeed()^kSaltDragon（spawnDragon 的 seed xor）→ 间隙是场景 seed
+的函数；16 候选 hunt 唯一完整 ≤21500f 解 = seed **123456796**，次优
+≥27000f；gap 9675→**3316f** = 3270/31/15】。场景 v2.2 = v2.1 + 仅 seed
+字段（123456789→123456796，md5 f763027c→13fbf33d，journal 逐格不动）。
+探针对照：4 perch entry/arrival P1 5775/5895 → P2 14010/14145 → P3
+16380/16396（即时重驻）→ P4 18630/~18631（即时）；**kill f20250** /
+升天 20250→20490 移除 / travel 落 (0.5,54,0.5) 精确；6 晶破碎点名
+（出口 f1663/f1860 + 塔 f3388/4840/6145/7599）；0 伤害（ph 恒 20，
+6 火球 0 命中）/ End 零非龙实体 / hint 9 条逐字不变。终态钉：
+pos/hp20/xp200/bow45/箭15 同 v3；hunger 18 sat 1 / time 0.84175 /
+面包 2 / end journal **714 格逐格 0 diff** {air62, gs597, obs54, egg1} /
+OW journal = seed worldgen 预期差 / kill.ender_dragon 1。门臂：
+3048 + S2 双臂 save RAW A==B + pacing 四向 RAW 1790f793 5903 B
+（6××2 + 1× + probe，全 --frames>total）/ 空闲 710 帧零静帧 /
+canary 4 跨树 save RAW EXACT ×4 / S1 双锚 / author ×2 / 交图 9 帧
+（/tmp/opencode/ve6/fullres/）。**记偏离（主会话裁决接受）**：返程后
+20865f+ 平台南缘外新 spawn 猪×2 羊×2（距玩家 3.5-7-m 低 1-2-m，零物理
+干涉，走廊/portal 区 0 侵入）——字面 bbox 淘汰项，但 seed 796 为 16
+候选唯一 ≤21500f 解，批 2 未跑（期望命中 ~19%）。PITS 498 十坑。
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
@@ -991,6 +1021,12 @@ xp 182 + end_xp 2 ⑦ strafe 瞄玩家 = 流非纯位级：perch1 后调度 RNG
   build_guide_dragon_v2.py + patch_guide_dragon_v2_scene.py（v2 留存
   历史）+ **build_guide_dragon_v3.py + patch_guide_dragon_v3_scene.py
   + guide_dragon_v3_segments.json**（v3 终态）。
+- **⑫④ v4 终态（12-14 减半）** = scene **v2.2** 13fbf33d（v2.1 + 仅
+  seed 123456796，journal 逐格不动）+ dmo **21303f 05:55** md5 6e2044ff
+  + timeline a9c38b68 + index 76978c43（length 41860→21303）+ 工具
+  build_guide_dragon_v4.py + patch_guide_dragon_v4_scene.py +
+  guide_dragon_v4_pins.json（v2/v3 工具留历史；*_segments/pins.json
+  = gitignore 本地）。
 - 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
   materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river

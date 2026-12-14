@@ -5,6 +5,66 @@
 > `README.md`「文档地图」。
 > pre-3.x 条目（PITS 1–384）→ `docs/archive/PITS_PRE3X.md`；本文件 = 3.x 时代 PITS 385–486，新条目继续前插于尾部块首。
 
+- **guide_dragon v4 时长减半批 PITS 498（门 259，12-14）**——
+  498 **41860f 11:18 → 21303f 5:55（−49.1%）十坑**：① **sprint 腿的
+  auto-hold 0.04-m 容差对 0.09-m/f 量化不可满足**：5.83-m sprint chunk
+  （from-rest 0.028 / chained 0.042-0.046 err）撞 walk_leg 的
+  _walk_hold_for 0.04 断言；maxleg 扫描 5.0/5.5/6.0/6.5 全不能使全路由
+  chunk 落入可解带 = 量化是根因非长度。解 = explicit hold
+  （rest_hold_sprint chunk，overshoot ≤0.09 入下一 chunk rem，track
+  honest）。② **reanchor 顶点 = track snap，game 保留 coast 尾漂 =
+  角点漂积累**：每 route 顶点 reanchor（track 归零）后 game 的 coast 残速
+  （sprint 0.93 m/s × 9f ≈ 0.15-m）继续推进 = 逐角点 0.09-0.27-m 漂移；
+  180° 转角后长腿 +1.27-m。解 = 站位 pin 实测（hhaim release 帧 x/z），
+  瞄准从实测站位算（v3 MEASURED-PIN 纪律的 sprint 版）。③ **RET' 名义
+  (−15.74,0.5) 被 1.27-m 超调推到 (−17.42,0.47) = distH 18.3 太远 →
+  38°/52° 弹道全打地**：v15 g20 的 52° 弧在 Δx 9.9-m（近缘）只能升
+  1.26-m < 盒底 1.63-m——盒近缘必须 ≤9.49-m（解析 Δy_max(d) = 5.63 −
+  0.0444d² ≥ 1.63）。解 = s4d 名义顶点东移 −15.8（实测落 −15.743，
+  d_near 8.61，pitch 窗 [42°,59°]，取 52°）；v3 的 65° 从 4-m STANCE'
+  打（盒近缘 0.9-m），16-m 外必须换弹道角。④ **隐形即时重驻**：takeoff
+  后 orbit re-anchor 角 ≈ 2π−0.01（perch 0.86-x 漂 +0.36-m）→ +3f 微
+  交叉 → roll（u1<0.25 strafe / u2<1/3 perch = 即时重驻 ~15f）；3f
+  orbit blip < 15-f 探针网格 = 20% 采样不可见 + m_perchDamage 归零 =
+  11 箭再起飞假象。解 = 12 箭命中判据（hit12−hit11 ≤260 = 即时）；作者
+  侧 combat_cycles 锚 measured arrival（即时 ≈ takeoff+31）。⑤ **--probe
+  与 in-place 场景互踩**：seedhunt 每轮 patch 场景 in-place → 手动构建 +
+  probe 之间场景被别的流程换 seed = pin/世界错配（R5a 首跑 hunt 尾 seed
+  804 场景 + 796 pin = 返程落 (0,44,0) 假警报）。解 = 编排器单入口
+  （hunt.py build_and_probe 内先 patch→build→probe）。⑥ **pkill -f 自杀
+  shell**：命令行含匹配串（"hunt.py 123456805"/"tokenmine --demo"）
+  → pkill 杀自己的 zsh（exit 143）。解 = pkill -x 精确进程名 /
+  [t]okenmin[e] 括号模式。⑦ **dmo 长度 ≠ timeline 末帧**：at() 的
+  wheel-0 扩展 + hold 的 until_frame 共定 dmo 长（author 打印 ~21302 vs
+  dmo 21303）——index re-pin 必读 timeline 的 max(at+1, until+1) 同式，
+  不能读 author 打印值。⑧ **hint 双条 6-f 闪帧**：sprint 返程比 v3 快
+  ~370-f →「回到主世界」早于「末影龙死了」= 6-f 覆盖闪帧。解 = D+120
+  （死亡行先于返程行 174-f）；提速重拍后相邻 hint 帧序必复核。⑨
+  **finished-panel dwell 的 fires real-dt 衰减**：headless 臂漏 --frames
+  → demo 完成驻 finished 面板（本机 1× D 臂 2h58m），fires remaining 按
+  墙钟燃尽 → pace_d 5617 B md5 af9a080a（fires 14→~10）≠ clean-exit
+  5903 B md5 1790f793（fires 14 sim-dt 原值）——PITS 385「fires real-dt
+  = savenorm 族」精确定位 = dwell 相（播放期 fires dts 确定 = 四向 RAW
+  恒等反证）。纪律 = 一切 headless 臂 --frames > total（完 + 500-f dwell
+  即退，PITS 414 finished dwell ≥240-f 先例，衰减有界 1-tick）。⑩
+  **收尾 bbox 偏离（主会话裁决接受记档）**：seed 123456796 返程后 20865f+
+  平台南缘外新 spawn 猪×2 (3.0,−3.58)/(7.1,−3.53) 羊×2 (5.2,−6.13)/
+  (3.9,−5.20)，距玩家 3.5-7-m 低 1-2-m，走廊/portal 区零侵入实测；字面
+  bbox (x−2..14,z−6..15) 内 = 字面淘汰项，但 16 候选穷尽、796 = 唯一
+  ≤21500f 完整解（次优 ≥27000f）→ 接受 + 记偏离，批 2 未跑（期望命中
+  ~19%，代价 ~1h+ 全终形重做）。
+  **门臂（门 259）**：三杠杆 = 箭周期 480→200f【满拉机制下限 + 41 箭
+  probe 全中】+ s4c/s4d/s4a/s6 冲刺化 + 场景 seedhunt【龙 RNG =
+  currentSeed()^kSaltDragon，gap 9675→3316f：3270/31/15】；scene v2.2
+  = v2.1 + 仅 seed 字段（123456789→123456796，journal 逐格不动）；
+  kill f20250 / 升天 20250-20490 / travel 落 (0.5,54,0.5) 精确 /
+  0 growl 0 cloud（RET' distH 16.61 > detect 16）/ End 零非龙实体 /
+  ph 恒 20（6 火球 0 命中）/ end journal 714 格逐格 0 diff
+  {air 62, gs 597, obs 54, egg 1} / hunger 18 sat 1 / time 0.84175 /
+  bow 45 箭 15 面包 2 / author ×2 / 空闲 710 帧零静帧 /
+  pacing 四向 RAW 1790f793 5903 B（6××2 + 1× + probe，全部
+  --frames>total）/ --list-demos 21303f 05:55；零 src / 零 sim / 零
+  format / banner 3.53.0。
 - **影子地面投影 + guide_dragon v3 重拍批 PITS 497（门 258，12-14）**——
   497 **12-14 用户实机 2 报障（① 满弓射龙时龙屁股对着我 ② 龙影子没在地上——
   所有人/动物影子紧贴脚不贴地面）九坑**：① **blob 影子 mid-air 贴脚（注释
