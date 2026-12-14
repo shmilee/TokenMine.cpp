@@ -5,6 +5,58 @@
 > `README.md`「文档地图」。
 > pre-3.x 条目（PITS 1–384）→ `docs/archive/PITS_PRE3X.md`；本文件 = 3.x 时代 PITS 385–486，新条目继续前插于尾部块首。
 
+- **guide_drown 水下闭气批 PITS 499（门 260，12-15）**——
+  499 **guide_drown v1 14514f 04:01（生存章 seq 2，SURV-2 氧气首演示）
+  十一坑**：① **swim 沿 facing 移动非沿轴 + face_to 1.1-rad 块跳小残差
+  直接跳过**：隧道 9-m 腿漂 4-m 撞主池东北角溺亡。解 = swim_axis 改
+  face_gradual 任意残差渐变转正。② **物品 120-s despawn 红线（kDespawn-
+  Seconds 7200f = real-dt 类）**：第二池 diamond 预置在憋过头教学
+  （15-s 耗氧）+ 隧道之后 = 123-s 才被捡 → 3-s 之差磁吸扑空（entities 0
+  + 库存缺钻静默）。解 = beat 重排：逃生链（隧道+diamond+台阶）前置于
+  教学（diamond 85-s 捡取）；预置物品 demo 的 120-s 结构红线。③ **台阶
+  7-mm 短差（stepUp 中心列规则）**：swim round-量化 2-f 腿 → x16.995 差
+  7-mm 到不了 x17 列 → 中心列 = 未挖平台 2 格墙 → 非真 1-block step 拒收
+  卡死溺亡。解 = 游到 x17.3 格心（30-cm 裕量）。④ **台阶 W-hold 过冲
+  （step-up 帧位误测）**：初稿 55-f hold step-up ×2 后地面续走 3.4-m 冲过
+  台阶 → 面板位坠入台阶挖除格（顶 53 的 1 格洞）→ 回程穿第二池溺亡。解
+  = 实测 step-up 1/2 帧（f5375/f5380）→ hold 26-f + 实测落点 pin。⑤
+  **worldgen 火 real-dt（PITS 385 族第四案）**：base run 自带 4 团 y35
+  地下火，fires[].remaining = 墙钟 → 场景 gzip 逐次漂 1 B。解 = mk_scene
+  strip_fires strict 面（fire cell journal 翻 air + fires[]，y≥50 点名
+  拒收）。⑥ **strip_fires 初稿 journal 重复（PITS 414② 族）**：火 cell
+  本就在 base journal（worldgen 火 = 模拟产物）→ append 第二编辑 → load
+  "duplicate block edits" 拒收。解 = 翻既有 journal 而非追加。⑦ **longhold
+  296-f 标定不适用 167-f 腿（MF_LONG 0.078 高估短腿 from-rest 均值）**：
+  13-m 腿欠 1.2-m → 回程穿主池溺亡。解 = 分段化：>6-m 腿全拆 ≤3.4-m
+  from-rest chunk（WALK_FROM_REST 表域 ±0.05-m）。⑧ **from-rest chunk
+  door-to-door +0.07-m/chunk（52-f 实测 3.57-m）**：4-chunk 腿累计
+  +0.28-m → B8 东腿穿平台缘 x19.5 踏上生成地形 → bookend dpos (−0.25,
+  +0.58) 破带。解 = CHUNK 3.40 + 实测 re-pin + 末腿 3.55 目标 → dpos
+  (+0.031,+0.038) 带内。⑨ **B9 面板位坠台阶挖除格**：(17.5,5.5) 在 x17
+  z5 列（挖除后顶 53）= 1 格洞 → 1-b 坠落 + 回程穿池。解 = 面板位移
+  (18.5,4.5) 外侧。⑩ **回充帧语义（2-deep 池几何）**：回充 = 眼出水
+  （脚 52.38）非脚出水（54.0）——上浮起步后 5-f 即回充，浮面晚 26-f；
+  「回到水面氧气回满」hint 须对准眼出帧。⑪ **crouch（LeftControl）不在
+  demo author 键词表**（w a s d q e r c t g space shift escape tab f3 f5
+  1..9）→ 水下潜降不可表达 → 入水仅 walk-off 动量沉 / jump-fall 两形 =
+  本支入水设计的结构根。**氧曲线帧锁定全验**：头部入水 → 每 6f 耗 1 氧
+  （150 = 15s）→ 氧尽 +150f 首伤 2HP（穿甲无效）→ 眼出水瞬间回充 +
+  drownTicks 清零（E0+894/o2=0 / E0+1044/hp18 / E0+1194/hp16 / 回充早
+  于浮面 26f 全实测）；hhair 探针面（probe 门内每帧 o2/dt/eye-fluid/hp，
+  非 probe 零面）；场景 20×16 平台【16×16 装不下 4+6+3 内容列 = 偏离
+  记档】+ 主池 32/隧道 24/第二池 18 双源水 + 台阶 = 单格挖除 (17,53,5)
+  双 step 链 + mk_scene 两新 strict 面（entities 3 键封闭 + save item-
+  kind 全形展开 / strip_fires）。
+  **门臂（门 260 全绿 9/9）**：3048 + S2 双臂 save RAW A==B EXACT
+  eeb43193【终态钉全中：pos (3.5307,54,13.5382) dpos +0.031/+0.038 /
+  hp 20【溺 16 + 自然回血 4 实测】/ oxygen 150 满 / hunger 10 / 铁×2 h0
+  + 钻×1 h1 / entities 0 / time 0.653167 / format 33】+ pacing 四向
+  RAW 恒等 eeb43193 ×4【6××2 + 1× + probe 全 --frames 15014>total】+
+  probe 氧曲线逐帧复验（o2=0@6984 / hp18@7134 / 回充@7409）+ canary 4
+  跨树 save RAW EXACT ×4【hhair 探针面 demo 路径结构冷】+ S1 双锚
+  EXACT【title ×2 == 249750 全景未动 / game f60 跨树 == 非 demo 路径
+  冷】+ 空闲 483 张 max identical run 1 零静帧 + author ×2 88a83a10 +
+  --list-demos 04:01 交叉检；零 format / sim 3 / banner 3.53.0。
 - **guide_dragon v4 时长减半批 PITS 498（门 259，12-14）**——
   498 **41860f 11:18 → 21303f 5:55（−49.1%）十坑**：① **sprint 腿的
   auto-hold 0.04-m 容差对 0.09-m/f 量化不可满足**：5.83-m sprint chunk

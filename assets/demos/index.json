@@ -111,6 +111,21 @@
    "title": "黑夜历险"
   },
   {
+   "category": "survival",
+   "seq": 2,
+   "mode": "solo",
+   "tags": [
+    "water",
+    "oxygen",
+    "swimming",
+    "tunnel",
+    "stairs"
+   ],
+   "file": "guide_drown.dmo",
+   "length_frames": 14514,
+   "title": "水下闭气"
+  },
+  {
    "category": "dimension",
    "seq": 1,
    "mode": "solo",

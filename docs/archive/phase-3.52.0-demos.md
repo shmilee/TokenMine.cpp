@@ -990,6 +990,39 @@ canary 4 跨树 save RAW EXACT ×4 / S1 双锚 / author ×2 / 交图 9 帧
 干涉，走廊/portal 区 0 侵入）——字面 bbox 淘汰项，但 seed 796 为 16
 候选唯一 ≤21500f 解，批 2 未跑（期望命中 ~19%）。PITS 498 十坑。
 
+## ⑬ guide_drown 水下闭气与逃生（门 260，12-15）——生存章 seq 2
+
+**14514f 04:01**（目标 3:00-4:20 ✓）。SURV-2 氧气首演示（150 氧 = 15s、
+氧尽 2HP/s 溺伤穿甲无效、眼出水瞬充）+ 磁吸水下拾取 + 2-deep 池/水下
+隧道/双 step 台阶上岸。测量驱动 16 轮（pn1-pn16），氧曲线逐帧钉：
+E2 眼入水 f2541 / E0 f6090 / o2=0 f6984（E0+894）/ 首伤 f7134 hp18
+（E0+1044）/ 次伤 f7284 hp16（E0+1194）/ 回充 f7409（眼出水早于浮面
+26f——2-deep 池几何红利：上浮 5-f 眼先出）。**场景**（gen_guide_drown.py
++ mk_scene，md5 0f2e9b9b 幂等 ×2，9341 B）：20×16 平台顶 y54【16×16
+装不下 4+6+3 内容列 = 偏离记档】SURVIVAL time 0.25 seed 123456789 +
+主池 4×4 双源水 32（水面 y54 齐平台，池底脚 52 眼 53.62 入水）+ 隧道
+x10..15 z7..8 双源水 24 + stone 封顶 12 + 第二池 3×3 双源水 18 + 台阶
+= 单格挖除 (17,53,5) → step A 顶 53 + step B 顶 54 双 step-up 链 +
+entities 形 iron_ingot×2 主池底 / diamond×1 第二池底 + **mk_scene 两新
+strict 面**【entities 3 键封闭 + save item-kind 全形展开 / strip_fires
+（worldgen 火 y<50 翻 air + fires[]，y≥50 点名拒收——PITS 385 族第四
+案：4 团 y35 地下火 remaining 墙钟漂 gzip 1 B）】。12 拍：P0 环视 →
+俯看池底 → walk-off 入水下潜 → 磁吸铁×2 → 上浮回充 → **逃生链**
+（jump-fall 入水 → 隧道 9.3-m 游 o2 149→17 → diamond 85-s 捡取
+【120-s despawn 红线内——beat 重排根 PITS 499②】→ 双 step 上岸）→
+走回主池 → **教学性憋过头**（o2 耗尽 → 2HP/s ×2 → 上浮回充血停）→
+浮面游出 → 平台巡视 4 组 → E 面板展示 → bookend 回 P0（dpos +0.031/
++0.038）。终态钉：pos (3.5307,54,13.5382) / **hp 20**（溺 16 + 自然回
+血 4 步全实测）/ oxygen 满 / hunger 10 / iron×2 h0 + diamond×1 h1 /
+entities [] / 源水 32+24+18 精确 / 台阶双块 / fires [] / time 0.653167
+/ format 33。门臂：3048 + S2 双臂 save RAW A==B + pacing 四向 RAW 恒等
+eeb43193 ×4【全 --frames>total】+ 空闲 483 张 0 静帧 + author ×2
+88a83a10 + canary 4 跨树 + S1 双锚 + --list-demos 04:01 交叉检 +
+hhair 探针面【game_init.cpp +29 行，probe 门内每帧 o2/dt/eye/hp，非
+probe 零面】；PITS 499 十一坑。零新玩法 / 零 format / sim 3 / banner
+3.53.0。
+
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
@@ -1026,7 +1059,14 @@ canary 4 跨树 save RAW EXACT ×4 / S1 双锚 / author ×2 / 交图 9 帧
   + timeline a9c38b68 + index 76978c43（length 41860→21303）+ 工具
   build_guide_dragon_v4.py + patch_guide_dragon_v4_scene.py +
   guide_dragon_v4_pins.json（v2/v3 工具留历史；*_segments/pins.json
-  = gitignore 本地）。
+
+- **⑬ survival 章第二支（12-15 新增）** = guide_drown「水下闭气」
+  **14514f 04:01**：scene 0f2e9b9b 9341 B（20×16 平台 + 主池 32/隧道 24/
+  第二池 18 双源水 + 台阶单格挖除双 step + 铁×2/钻×1 entities）+ dmo
+  88a83a10 + index survival seq 2 + 工具 gen_guide_drown.py +
+  build_guide_drown.py + guide_drown.json spec + **mk_scene 两新 strict
+  面（entities / strip_fires）** + hhair 探针面（game_init.cpp +29，
+  probe 门内）；详见「⑬」节。  = gitignore 本地）。
 - 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
   materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river

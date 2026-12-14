@@ -25,6 +25,8 @@ The spec (the closed face):
    "blocks": [[x, y, z, "name"], ...],
    "fluids": [[x, y, z, level, "water"|"lava"], ...],
    "campfires": [[x, y, z], ...],
+   "entities": [{"item": name, "count": n, "pos": [x, y, z]}, ...],
+   "strip_fires": true,
    "ring": {"center": [x, z] or "spawn", "radius": 48, "y": 90}}
    # ring = one air edit per COLUMN of the chebyshev square (radius in
    # chunk columns, center in blocks) — forces generation + the fog's
@@ -182,6 +184,72 @@ def apply_spec(doc, spec):
             cfs.append({'pos': list(p),
                         'slots': [{'item': '', 'count': 0,
                                    'progress_substeps': 0}] * 4})
+    # V3-26 batch 13 (the drown's guide's): the worldgen's fire's strip
+    # (the PITS 385's face: the fire's remaining's the real-dt's the
+    # base run's the byte's drift's — the fresh save's the worldgen's
+    # fire's the idempotence's the killer's). The remedy = the PITS
+    # 437's byte's surgery's the in-tool's form's: the fires' entries'
+    # clear's + the fire's cells' air's journal's the (the worldgen's
+    # reference's keeps the fire's, the journal's the scene's
+    # determinism's the strip's). Strict's the belt's: a fire's at
+    # y>=50's (the platform's band's the) is a LOUD's refuse's (the
+    # demo's area's the no-touch's).
+    if spec.get('strip_fires'):
+        fires = doc.get('fires', [])
+        for f in fires:
+            x, y, z = f['pos']
+            if y >= 50:
+                raise SystemExit("scene %s: strip_fires refuses a"
+                                 " worldgen fire at (%d,%d,%d) y>=50"
+                                 " (the demo's area's the belt's)"
+                                 % (name, x, y, z))
+        have = {(e[0], e[1], e[2]): i for i, e in enumerate(
+            doc['blocks'])}
+        for f in fires:
+            cell = tuple(f['pos'])
+            if cell in have:
+                # the base run's own journal's fire's entry (the
+                # worldgen's fire's the sim's product's — the
+                # reference's the no-fire's): flip it to air's (the
+                # duplicate's edit's the load's named's refuse's the
+                # twin's).
+                doc['blocks'][have[cell]][3] = 'air'
+            else:
+                doc['blocks'].append([f['pos'][0], f['pos'][1],
+                                      f['pos'][2], 'air'])
+        doc['fires'] = []
+    # V3-26 batch 13 (the drown's guide's): the prepared ground's items
+    # (the magnet's the pickup's the targets' — the strict's
+    # passthrough's the fluids's twin's): the spec's entries
+    # {"item": name, "count": n, "pos": [x, y, z]} expand to the save's
+    # item-kind's full shape (age/pickup_delay = 0 the explicit — the
+    # parser's range's face's belt). The item's NAME is registry-
+    # resolved at the load's (the unknown's named's the reject's — the
+    # scene's boot's the fail-fast's twin's).
+    if 'entities' in spec:
+        ents = doc.setdefault('entities', [])
+        for i, e in enumerate(spec['entities']):
+            if not isinstance(e, dict) or set(e.keys()) != {
+                    'item', 'count', 'pos'}:
+                raise SystemExit('scene %s: entities entry #%d must have'
+                                 ' exactly {item, count, pos}'
+                                 % (name, i))
+            if not isinstance(e['item'], str) or not e['item']:
+                raise SystemExit('scene %s: entities entry #%d item must'
+                                 ' be a non-empty name' % (name, i))
+            if not isinstance(e['count'], int) or isinstance(
+                    e['count'], bool) or not 1 <= e['count'] <= 64:
+                raise SystemExit('scene %s: entities entry #%d count must'
+                                 ' be an int in [1, 64]' % (name, i))
+            if len(e['pos']) != 3 or not all(
+                    isinstance(v, (int, float)) and not isinstance(v, bool)
+                    for v in e['pos']):
+                raise SystemExit('scene %s: entities entry #%d pos must'
+                                 ' be [x, y, z] numbers' % (name, i))
+            ents.append({'type': 'item', 'item': e['item'],
+                         'count': e['count'], 'pos': [float(v)
+                                                      for v in e['pos']],
+                         'age': 0.0, 'pickup_delay': 0.0})
     return doc
 
 

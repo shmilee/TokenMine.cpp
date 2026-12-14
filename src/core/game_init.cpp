@@ -4004,6 +4004,35 @@ void Game::runDemoReplay() {
         }
         const double dt = m_demoPlayer->dtForFrame(m_demoFrame);
         update(dt);
+        // V3-26 batch 13 (the drown's guide's): the oxygen's curve's the
+        // feed (the SURV-2's frame-locked's model's the authoring's
+        // oracle: the in-water's eye's start's / the air's exhaust's /
+        // the first's damage's / the refill's the PIN'S the). Per-frame
+        // (the hhpos's 15-f's cadence's the oxygen's 6-f's decay's phase's
+        // pin's unreachable's the — the probe's gate's only's the
+        // hhpos/hhmob's twin's the read-only's, a non-probe run's the
+        // zero-sim's structural's root's). The eye's fluid's read is the
+        // headInFluid's predicate's verbatim's twin's (the drownStep's
+        // input's the, the frame's post-update's = the fresh's).
+        if (m_args.probe) {
+            const Vec3 eye = m_player->eyePosition();
+            const auto fk = currentWorld().getFluidKind(
+                static_cast<int>(std::floorf(eye.x)),
+                static_cast<int>(std::floorf(eye.y)),
+                static_cast<int>(std::floorf(eye.z)));
+            MC_LOG_INFO("hhair f=" + std::to_string(m_demoFrame) +
+                         " x=" + std::to_string(m_player->position().x) +
+                         " y=" + std::to_string(m_player->position().y) +
+                         " z=" + std::to_string(m_player->position().z) +
+                         " o2=" + std::to_string(m_drown.oxygen) +
+                         " dt=" + std::to_string(m_drown.drownTicks) +
+                         " eye=" + (fk.has_value()
+                                        ? (fk == FluidKind::Water
+                                               ? "w"
+                                               : "l")
+                                        : "-") +
+                         " hp=" + std::to_string(m_player->health()));
+        }
         // V3-26 demo_probe: the per-15-f the post-update's the pose's
         // (the the author's the track's vs the the GAME's the truth's the
         // feed — the tools/demo_track.py; the same the site's the format's
