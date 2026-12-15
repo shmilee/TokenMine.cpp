@@ -17,6 +17,7 @@
 #include "block/cube_face_table.hpp"
 #include "core/game_local.hpp"
 #include "core/menu_layout.hpp" // V3-52: the pause's panel's pure layout
+#include "core/xp_curve.hpp" // gate 262: the hhxp's level's derivation
 #include "core/save_slot.hpp" // V3-18: the slot path family
 #include "core/json.hpp"
 #include "core/png.hpp"
@@ -4091,6 +4092,68 @@ void Game::runDemoReplay() {
                          " hunger=" + std::to_string(m_player->hunger()) +
                          " sat=" + std::to_string(m_player->saturation()) +
                          " hp=" + std::to_string(m_player->health()));
+        }
+        // gate 262 (the enchant's guide's): the xp's pool + the enchant's
+        // panel's session's state's feed (the authoring's oracle: the
+        // offer's three rows' the id/level/xpCost/lapisCost's the + the
+        // bookshelf's count's the B's the + the pool's level's the + the
+        // xpSeed's advance's the + the held's the PIN'S the). Per-frame's
+        // (the hhfire's the twin's the read-only's, the probe's gate's
+        // only's — a non-probe run's the zero-sim's structural's root's).
+        // The panel's closed's the = the placeholder's the (panel=0's
+        // — the B's the absent's the no-table's structural's twin's).
+        if (m_args.probe) {
+            const PlayerSession& s = *m_sessions[0];
+            std::string panel = "0";
+            if (s.panel.openPanel == OpenPanel::Enchant) {
+                auto stackName = [this](const ItemStack& st) {
+                    if (st.empty()) {
+                        return std::string("-");
+                    }
+                    std::string t = m_items.at(st.item).name + "x" +
+                                    std::to_string(st.count);
+                    if (!st.enchants.empty()) {
+                        for (const auto& [id, lvl] : st.enchants) {
+                            t += "+" + id + ":" + std::to_string(lvl);
+                        }
+                    }
+                    return t;
+                };
+                panel = "1 B=" +
+                        std::to_string(bookshelfCount(
+                            m_world, m_blocks, s.panel.openEnchantPos)) +
+                        " it=" + stackName(s.panel.enchantItemSlot) +
+                        " lap=" + stackName(s.panel.enchantLapisSlot);
+                const EnchantOffer* rows[3] = {
+                    &s.panel.enchantOffers.top, &s.panel.enchantOffers.mid,
+                    &s.panel.enchantOffers.bottom};
+                for (int r = 0; r < 3; ++r) {
+                    const EnchantOffer& o = *rows[r];
+                    std::string e;
+                    for (const auto& [id, lvl] : o.enchants) {
+                        if (!e.empty()) {
+                            e += ",";
+                        }
+                        e += id + ":" + std::to_string(lvl);
+                    }
+                    if (e.empty()) {
+                        e = "-";
+                    }
+                    panel += " o" + std::to_string(r) + "=" + e + "/" +
+                             std::to_string(o.xpCost) + "/" +
+                             std::to_string(o.lapisCost);
+                }
+            }
+            MC_LOG_INFO("hhxp f=" + std::to_string(m_demoFrame) +
+                        " x=" + std::to_string(m_player->position().x) +
+                        " y=" + std::to_string(m_player->position().y) +
+                        " z=" + std::to_string(m_player->position().z) +
+                        " xp=" + std::to_string(m_player->xpTotal()) +
+                        " lvl=" +
+                        std::to_string(levelFromTotalXp(m_player->xpTotal())) +
+                        " xps=" + std::to_string(m_player->xpSeed()) +
+                        " panel=" + panel +
+                        " hp=" + std::to_string(m_player->health()));
         }
         // V3-26 demo_probe: the per-15-f the post-update's the pose's
         // (the the author's the track's vs the the GAME's the truth's the

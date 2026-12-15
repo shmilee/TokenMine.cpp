@@ -1,0 +1,572 @@
+{
+  "world": {
+    "type": "scene",
+    "name": "guide_enchant",
+    "speed": 6,
+    "mobs": true,
+    "day_length": 150,
+    "view_distance": 8
+  },
+  "actions": [
+    {
+      "at_frame": 0,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 0,
+      "action": "mouse_down",
+      "button": "left"
+    },
+    {
+      "at_frame": 1,
+      "action": "mouse_up",
+      "button": "left"
+    },
+    {
+      "at_frame": 30,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 30,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 30,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 33,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 36,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 39,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 42,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 45,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 48,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 51,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 54,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 57,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 60,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 63,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 67,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 98
+    },
+    {
+      "at_frame": 106,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 107,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 137
+    },
+    {
+      "at_frame": 145,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 146,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 176
+    },
+    {
+      "at_frame": 184,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 185,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 215
+    },
+    {
+      "at_frame": 223,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 224,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 254
+    },
+    {
+      "at_frame": 262,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 262,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 265,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 268,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 271,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 274,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 277,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 280,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 283,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 286,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 289,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 292,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 295,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 299,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 330
+    },
+    {
+      "at_frame": 338,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 338,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 341,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 344,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 347,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 350,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 353,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 356,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 359,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 362,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 365,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 368,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 371,
+      "action": "mouse_move",
+      "dx": 52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 375,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 405
+    },
+    {
+      "at_frame": 413,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 413,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 416,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 419,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 422,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 425,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 428,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 431,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 434,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 437,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 440,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 443,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 446,
+      "action": "mouse_move",
+      "dx": -52.36,
+      "dy": -0.0
+    },
+    {
+      "at_frame": 450,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 473
+    },
+    {
+      "at_frame": 481,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 481,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 482,
+      "action": "hold",
+      "key": "w",
+      "until_frame": 498
+    },
+    {
+      "at_frame": 556,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 556,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 559,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 562,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 565,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 568,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 571,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 574,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 577,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 580,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 583,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 586,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 589,
+      "action": "mouse_move",
+      "dx": 79.448,
+      "dy": 9.436
+    },
+    {
+      "at_frame": 617,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 617,
+      "action": "mouse_down",
+      "button": "right"
+    },
+    {
+      "at_frame": 623,
+      "action": "mouse_up",
+      "button": "right"
+    },
+    {
+      "at_frame": 677,
+      "action": "mouse_move",
+      "dx": 0.0,
+      "dy": 0.0,
+      "x": 60.7,
+      "y": 520.7
+    },
+    {
+      "at_frame": 681,
+      "action": "mouse_down",
+      "button": "left"
+    },
+    {
+      "at_frame": 685,
+      "action": "mouse_up",
+      "button": "left"
+    },
+    {
+      "at_frame": 707,
+      "action": "mouse_move",
+      "dx": 0.0,
+      "dy": 0.0,
+      "x": 851.6,
+      "y": 390.9
+    },
+    {
+      "at_frame": 711,
+      "action": "mouse_down",
+      "button": "left"
+    },
+    {
+      "at_frame": 715,
+      "action": "mouse_up",
+      "button": "left"
+    },
+    {
+      "at_frame": 1107,
+      "action": "wheel",
+      "ticks": 0
+    },
+    {
+      "at_frame": 1107,
+      "action": "key_down",
+      "key": "e"
+    },
+    {
+      "at_frame": 1113,
+      "action": "key_up",
+      "key": "e"
+    },
+    {
+      "at_frame": 1287,
+      "action": "wheel",
+      "ticks": 0
+    }
+  ]
+}

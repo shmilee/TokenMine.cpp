@@ -5,6 +5,64 @@
 > `README.md`「文档地图」。
 > pre-3.x 条目（PITS 1–384）→ `docs/archive/PITS_PRE3X.md`；本文件 = 3.x 时代 PITS 385–486，新条目继续前插于尾部块首。
 
+- **guide_enchant 打怪附魔批 PITS 501（门 262，12-15）**——
+  501 **guide_enchant v1 12501f 03:28（生存章 seq 4，XP + 附魔双系统
+  首演示）十四坑**：① **附魔台无 panel_click 词表面**：16a 的格地址
+  词表无 enchant 面板 → mouse_move x/y 绝对位（timeline parse dx/dy
+  必带 0.0）+ EnchantLayout 镜像钉 640×360@ui2（tools/enchant_offers.py
+  的 compute 面 = 面板点击坐标单源）。② **首 offer roll 种子无关**：
+  首 roll = worldSeed^xpSeed 的 xor 抵消 = kXpSeedInit 常数 →
+  seedhunt 不可调首行内容，**tablePos 才是杠杆**（扫 168 格定点
+  (5,54,-11) 双词条行——offer 流吃台位 hash）。③ **双僵尸同速追同
+  目标 → 间距收敛 ~0**：弓线永远打 index 小者 → 第二只全程贴身 =
+  **甲预穿是双僵尸弓战结构必需**（无甲 13+ 击 = 死）。④ **walk_to
+  2-m 分块 per-leg 开销 420-f**：站位延迟 = 弓距缩水 3-m → 直腿
+  （≤11.16-m 单腿域）。⑤ **0.5-m 微调腿 +5-f 间隙残余惯性 +0.05-m
+  破轴对齐断言** → no-gap 连走。⑥ **r3/r4/r5 三轮零箭 = 战斗前漏
+  select 弓**（RMB 持镐 = 零发射——hhxp held 面捕获：零箭不是弹道
+  问题是输入状态问题）。⑦ **矿 y53 vs aim y55 = 射线飞过 0 矿**
+  （矿层级 = aim 层级，俯角对准矿面非平台面）。⑧ **掉落落位 = 首个
+  空槽动态**：战斗消耗后 h3 空 → lapis 落 h3 非 h6（面板槽 re-pin
+  随实际槽位）。⑨ **「enchant applied: xpCost 0」= 既有日志 quirk**
+  （clear 后读 o）——状态权威 = hhxp 55→7，不改（日志面不动纪律）。
+  ⑩ **Python 镜像 splitmix64 65-bit 中间值不掩码 ≠ C++ uint64
+  回绕**（镜像位级钉 = 逐位掩码纪律）。⑪ **levelForCost 须自最高
+  档向下**（升序取 = 错行）。⑫ **walk_leg 0.09-m 残差 + 横向残余
+  0.7-m/s = 轴 ramp 11-m 超调断言** → bookend = 粗收敛 + 实测偏移
+  一次 re-pin（±0.02-m 带）。⑬ **开场 sweep 150-f + kite f250 = z1
+  接触 f322 的硬时限**（scout 先跑拿接触帧再定 kite 起步帧——开场
+  零伤结构根）。⑭ **zsh 不做 $var 分词**（for 循环参数展开陷阱，
+  门内小坑）。**剑 vs 弓裁决**：项目**无 iron_sword 物品**（近战 =
+  手持 attack_damage：空手 1/弓 1/镐 3，zombie 20hp——数据面 fact
+  非设计缺）：镐近战实测双僵尸 18+ 击 hp 20→9.2 + 镐耐久 −24
+  （词条展示面受损）vs 弓 8 箭双杀（f1211/f2095）7 击 4.2 伤（甲
+  内）镐 0 损 → **定弓 = 记偏离**（剑回退条款触发）。**xp/offer/附魔
+  钉链**：45（lvl4）→50（f1246 z1 orb）→**55（f2163 lvl5 升级帧）**
+  → apply f5798（xp 55→7 扣整级保余数 + lapis 7→5 + 词条
+  {efficiency:1,unbreaking:1} + xpSeed 推进一次）→ 二开 re-roll
+  行差（o0 效率I x5 / o1 效率II+耐久I x12 / o2 效率III+耐久I x16
+  = xpSeedStep 推进实证）+ LMB no-op【已附魔排除面】；**B 7→8 三行
+  全差**（x3/5/14 → x4/7/18 = 书架数影响 poolLevel，Python 镜像
+  4/4 行逐位 + live 双验证）；seedhunt 首候选 260 命中（首批 2 僵尸
+  + 2 被动，补位 0 = cap 满员结构性安全）。**偏离 6 项（主会话全接
+  受）**：①无剑→弓 ②场景预置 xp 45【prepared-start 先例——首行
+  xpCost 4 需 level≥4，纯击杀 11 只 = 2min+ 纯战斗不可行】③netherite
+  四件预穿【guide_dragon 先例】④标题「打怪附魔」【升/经 缺字字形
+  fail-fast 措辞】⑤面包终态 0【实测 7 击 vs spec「0-1 伤」前提不
+  成立 = 进食回血拍保留】⑥弓距 2-6-m 短程弧【双僵尸贴身约束，
+  arrow_aim 全弧面求解】。**门臂（门 262 全绿 11/11）**：3048 + S2 双臂 save RAW
+  A==B c977b660【终态钉独立解析全中：pos (19.479,54,-12.999) ≈P0
+  ±0.02-m / hp 20【谷底 15.8 f2066 → 面包 → 回血满】/ xp 7 / h0 镐
+  {efficiency:1,unbreaking:1} dmg2【词条直接入档 = 强形】/ h1 肉×2 /
+  h2 弓 dmg8 / h3 lapis×5 / 甲 4 件各 dmg7 / hunger 18 / time 0.939
+  夜 2 黎明前 / bookshelf 8 + table 1 + 矿余 2 / entities 0 / format
+  33】+ pacing 四向 RAW 恒等 c977b660 ×4【6××2 + 1× + probe 全
+  --frames 13001>total】+ probe 断言复验【升级帧 f2163 xp55 lvl5 /
+  apply 帧 f5798 xp7+词条】+ canary 4 跨树 save RAW EXACT ×4【hhxp
+  探针面 demo 路径结构冷】+ S1 双锚 EXACT【title ×2 == 249750 全景
+  未动 / game f60 跨树 == 非 demo 路径冷】+ 空闲 416 张 max identical
+  run 1 零静帧 + author ×2 e9a1de27 + 场景 22653182 幂等 ×2 +
+  --list-demos 03:28 交叉检；零 format / sim 3 / banner 3.53.0。
 - **guide_fire 火与熔岩中的护甲批 PITS 500（门 261，12-15）**——
   500 **guide_fire v2 返工 13380f 03:43（生存章 seq 3）七坑 + 主会话
   裁决**：① **2-deep 熔岩池沉底卡死（lava swim 态 step-up 失效）**：

@@ -193,6 +193,21 @@
    "file": "guide_fire.dmo",
    "length_frames": 13380,
    "title": "火与熔岩中的护甲"
+  },
+  {
+   "category": "survival",
+   "seq": 4,
+   "mode": "solo",
+   "tags": [
+    "night",
+    "zombie",
+    "bow",
+    "xp",
+    "enchant"
+   ],
+   "file": "guide_enchant.dmo",
+   "length_frames": 12501,
+   "title": "打怪附魔"
   }
  ]
 }

@@ -1052,6 +1052,50 @@ douse】。PITS 500 七坑。零新玩法 / 零 format / sim 3 / banner
 
 
 
+## ⑬③ guide_enchant 打怪附魔（门 262，12-15）——生存章 seq 4
+
+**12501f 03:28**（目标 3:00-4:20 ✓）。XP（V2-11 整数曲线）+ 附魔
+（V2-12 确定性三行 offer）双系统首演示。夜窗骨架 = guide_night v2
+同款形（40×26 平台 + time 0.55 + day_length 150 pin + **seedhunt
+seed 260 首批 2 僵尸 + 2 被动**【补位 0 = cap 满员结构性安全】）。
+**剑 vs 弓裁决：项目无 iron_sword 物品**（近战 = 手持 attack_damage：
+空手 1/弓 1/镐 3，zombie 20hp——数据面 fact）：镐近战实测 18+ 击
+hp 20→9.2 + 镐耐久 −24 vs 弓 8 箭双杀 7 击 4.2 伤（甲内）镐 0 损
+→ **定弓记偏离**（回退条款触发）。beat 13 拍：P0 → E kite 11-m
+（f250 起步 = z1 接触 f322 前零开场伤）→ 弓 4 箭 ×2 kill f1211/
+f2095 → **orb 双磁吸 45→50→55 = f2163 升级帧 lvl 4→5** → 走工作区
+→ 挖 lapis_ore ×2（0.56-s/格真时长）→ **补第 8 书架** (7,54,-11)
+【B 7→8 = offer 三行全差 x3/5/14→x4/7/18，poolLevel 影响 live +
+Python 镜像双验证】→ RMB 台 → 物槽镐 + lapis 槽 → **LMB 第一行
+f5798：xp 55→7（扣整级保余数）+ lapis 7→5 + 词条 {efficiency:1,
+unbreaking:1} + xpSeed 推进** → 关面板返还（镐→h0 / lapis 5→h3
+合并）→ E 面板词条展示 → 二开 re-roll 行差（xpSeedStep 实证）+
+LMB no-op【已附魔排除面】→ 巡视 + bookend（落点 (19.479,-12.999)
+= P0±0.02-m 一次 re-pin 收敛）→ 终帧 t0.939 夜 2 黎明前。终态钉：
+pos/hp 20【7 击谷底 15.8 f2066 → 面包 → 回血满】/ xp 7 / kill.
+zombie 2 / h0 镐 dmg2+词条 / h1 肉×2 / h2 弓 dmg8 / h3 lapis×5 /
+甲 4 件 dmg7 / hunger 18 / entities [] / 台+书架 8 / 矿余 2 / format
+33。场景 md5 22653182 幂等 ×2（seed 260；mk_scene +player.xp/armor
+两 strict 面——预置 xp 45 + netherite 四件预穿 = prepared-start +
+guide_dragon 先例）。**首 offer roll 种子无关**（worldSeed^xpSeed
+xor 抵消 = kXpSeedInit 常数）→ **tablePos 才是杠杆**（扫 168 格定点
+(5,54,-11) 双词条行——PITS 501②）。工具链增量：**enchant_offers.py**
+（offer roll + EnchantLayout 纯函数 Python 镜像，splitmix64 逐位掩码
+纪律 PITS 501⑩ + levelForCost 最高档向下 ⑪，C++ 4/4 行 +
+xpSeedStep 验证）+ arrow_aim.py（弓弹道 aim 求解器 night_aim 范式，
+2-6-m 短程弧全面）+ vw3_seedhunt.py（编排器单入口）。**偏离 6 项
+全接受**：①无剑→弓 ②xp 45 预置【首行 xpCost 4 需 lvl≥4，纯击杀
+11 只不可行】③甲预穿 ④标题「打怪附魔」【升/经 缺字】⑤面包终态 0
+【实测 7 击 vs spec 0-1 伤前提】⑥短程弓弧【双僵尸贴身约束】。
+hhxp 探针面（+63 行 probe 门内：f/pos/xp/lvl/xpSeed/panel{B,it,lap,
+o0-o2}/hp，非 probe 零面）。**门臂（门 262 全绿 11/11）**：3048 + S2
+双臂 RAW c977b660 + pacing 四向 ×4 + probe 断言（升级 f2163 / apply
+f5798）+ canary 4 跨树 EXACT ×4 + S1 双锚 + 空闲 416 零静帧 + author
+×2 + --list-demos 03:28；终态钉独立解析全中（附魔词条直接入档 =
+强形）。PITS 501 十四坑。
+零新玩法 / 零 format / sim 3 / banner 3.53.0。
+
+
 ## 资产 / 纪律
 
 - dmo 9717f（2:37；初版 11590f 含吃完 360° 巡视 1870f，用户第三轮反馈砍除）/ scene 4675 B（gzip pin 手术 v2）/ index length 重钉。
@@ -1102,7 +1146,16 @@ douse】。PITS 500 七坑。零新玩法 / 零 format / sim 3 / banner
   index survival seq 3 + 工具 gen/build_guide_fire.py + guide_fire.
   json spec + **mk_scene fires 面** + **face_exact 走位 helper**
   （face_to 容差漂移根修）+ hhfire 探针面（game_init.cpp +59）；
-  详见「⑬②」节。  probe 门内）；详见「⑬」节。  = gitignore 本地）。
+
+- **⑬③ survival 章第四支（12-15 新增）** = guide_enchant「打怪附魔」
+  **12501f 03:28**：scene 22653182（40×26 夜窗平台 seed 260 + 附魔台
+  (5,54,-11) + 书架 7（demo 补第 8）+ lapis_ore ×4 + 热栏 镐/弓/箭
+  8/书架 1/面包 + 预穿 netherite 四件 + 预置 xp 45）+ dmo e9a1de27 +
+  index survival seq 4 + 工具 gen/build_guide_enchant.py +
+  arrow_aim.py + vw3_seedhunt.py + 剑弓裁决工具对 + **enchant_offers.py
+  （offer roll + EnchantLayout 纯函数 Python 镜像，逐位验证）** +
+  mk_scene +player.xp/armor 两 strict 面 + hhxp 探针面（game_init.cpp
+  +63）；详见「⑬③」节。  详见「⑬②」节。  probe 门内）；详见「⑬」节。  = gitignore 本地）。
 - 重拍批 ①–⑩ 全完成（⑦ = 测量驱动建造编译首支，门 246；⑧ = 宫殿全修
   重拍 + 节奏族【speed 字段/N 捆绑/去抖】+ 呈现修，门 247；⑨ =
   materials v2 场景参考范式重做 + (c) 合并案，门 249；⑩ = river

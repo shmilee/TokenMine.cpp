@@ -72,10 +72,41 @@ def apply_spec(doc, spec):
         pl = spec['player']
         for k in ('pos', 'yaw', 'pitch', 'health', 'hunger', 'saturation',
                   'respawn', 'inventory', 'inv_grid', 'selected',
-                  'creative'):
+                  'creative', 'xp', 'armor'):
             if k in pl:
                 if k == 'selected':
                     p['inventory']['selected'] = pl['selected']
+                elif k == 'xp':
+                    # gate 262 (the enchant's guide's): the prepared
+                    # experience pool (the players[0].xp's face — the
+                    # format 26's always-written's twin). Strict's int's
+                    # >= 0 (the corrupt's negative's the load's the
+                    # clamp's the belt's the INPUT's reject's twin's).
+                    if not isinstance(pl[k], int) or isinstance(
+                            pl[k], bool) or pl[k] < 0:
+                        raise SystemExit('scene %s: player.xp must be '
+                                         'an int >= 0 (got %r)'
+                                         % (name, pl[k]))
+                    p['xp'] = pl[k]
+                elif k == 'armor':
+                    # gate 262: the pre-worn armor set (the guide_dragon's
+                    # scene's twin's — the players[0].armor's dict face).
+                    # The closed slots' the 4's names' (the save's
+                    # strict's the load's the reject's the input's
+                    # mirror's belt's the).
+                    if not isinstance(pl[k], dict) or not pl[k]:
+                        raise SystemExit('scene %s: player.armor must '
+                                         'be a non-empty dict' % name)
+                    for slot, item in pl[k].items():
+                        if slot not in ('head', 'chest', 'legs', 'feet'):
+                            raise SystemExit('scene %s: armor slot %r '
+                                             'unknown (head/chest/'
+                                             'legs/feet)' % (name, slot))
+                        if not isinstance(item, str) or not item:
+                            raise SystemExit('scene %s: armor %r must '
+                                             'be an item name'
+                                             % (name, slot))
+                    p['armor'] = pl[k]
                 else:
                     p[k] = pl[k]
     if 'clear_entities' in spec and spec['clear_entities']:
